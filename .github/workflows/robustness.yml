@@ -2,7 +2,7 @@ name: Falsify top formula finalists
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/robustness.yml','krykry/robustness.py']
+    paths: ['.github/workflows/robustness.yml','krykry/robustness.py','tests/test_robustness.py']
   workflow_dispatch:
 permissions:
   contents: read

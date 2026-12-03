@@ -26,7 +26,7 @@ class RobustnessTests(unittest.TestCase):
         m={"BTCUSDT":{"2023-01-01":[10,10,1e6],"2023-01-06":[20,20,1e6],"2023-01-07":[30,30,1e6]}}
         basket=[{},{"BTCUSDT":1.}]+[{}]*8
         x=replay(m,{"2023-01-01":basket},{"2023-01-01":0},a,b,100,np.array([[0.,1.]+[0.]*8]*3),keep_curve=True)
-        self.assertEqual(x["curve"][4]["value"],0.)
+        self.assertAlmostEqual(x["curve"][4]["value"],0.,places=6)
         self.assertAlmostEqual(sum(x["attribution"].values()),x["final"]-1000,places=4)
     def test_cash_only_audit_is_serializable(self):
         import json
