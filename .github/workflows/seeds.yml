@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[robustness-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

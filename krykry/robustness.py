@@ -1,66 +1,16 @@
 """Retrospective falsification of locked formulas; no external data acquisition."""
-import json,math,time
+import json,math,time,sys
 from collections import defaultdict
 from datetime import date,timedelta
 import numpy as np
 from .settings import DATA,SITE,days
 from .multiyear import merge_market,merge_news,TRADE_START
 from .formulas import make_data,target_one,eligible_for,exposure_at,FEATURES,verify,save_json
-from .seeds import opening,period_dates,FEE,SLIP,MINIMUM,TRAIN,VALID,TEST
+from .seeds import exact,period_dates,FEE,SLIP,TRAIN,VALID,TEST
 
 def replay(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag=0):
-    cash=1000.; holdings={}; marks={}; stale={}; peak=1000.; dd=0.; trades=0; costs=0.; slipcost=0.; turnover=0.; curve=[]; blocked=0
-    attribution=defaultdict(float); exposure=[]; held=set(); previous_marks={}
-    scheduled=set(period_dates(a,b,cadence)[:-1])
-    for day in days(a,b):
-        for s in holdings:
-            p=opening(market,s,day)
-            if p: marks[s]=p; stale[s]=0
-            else: stale[s]=stale.get(s,0)+1
-        def val(s): return holdings[s]*marks[s] if stale.get(s,0)<=3 else 0.
-        for s in holdings:
-            now=val(s); attribution[s]+=now-previous_marks.get(s,now)
-        equity=cash+sum(val(s) for s in holdings)
-        if day in scheduled:
-            signal_day=(date.fromisoformat(day)-timedelta(days=lag)).isoformat()
-            # Use the earlier signal, but current open for executable prices.
-            want=target(baskets[signal_day],weights[regime[signal_day]],market,day)
-            for s in sorted(holdings):
-                p=opening(market,s,day)
-                if not p: continue
-                excess=holdings[s]*p-equity*want.get(s,0)
-                gross=min(holdings[s]*p,max(0.,excess))
-                if gross*(1-SLIP)<MINIMUM:
-                    if gross>1e-9: blocked+=1
-                    continue
-                proceeds=gross*(1-SLIP); cost=proceeds*fee
-                cash+=proceeds-cost; costs+=cost; slipcost+=gross-proceeds; turnover+=gross; trades+=1
-                attribution[s]-=cost+gross-proceeds
-                holdings[s]-=gross/p
-                if holdings[s]<1e-12: del holdings[s]
-            gaps=sorted(want,key=lambda s:(-(equity*want[s]-(val(s) if s in holdings else 0.)),s))
-            for s in gaps:
-                p=opening(market,s,day)
-                gap=equity*want[s]-(val(s) if s in holdings else 0.)
-                gross=min(max(0.,gap)*(1+SLIP),cash/(1+fee))
-                if gross<MINIMUM or (s not in holdings and len(holdings)>=100):
-                    if gap>1e-9: blocked+=1
-                    continue
-                q=gross/(p*(1+SLIP)); cost=gross*fee
-                cash=max(0.,cash-gross-cost); holdings[s]=holdings.get(s,0.)+q; marks[s]=p; stale[s]=0
-                trades+=1; costs+=cost; slipcost+=gross-q*p; turnover+=gross
-                attribution[s]-=cost+gross-q*p
-        equity=cash+sum(val(s) for s in holdings); peak=max(peak,equity); dd=max(dd,1-equity/peak)
-        previous_marks={s:val(s) for s in holdings}; held.update(holdings)
-        exposure.append((1-cash/equity if equity>0 else 0.,val('BTCUSDT')/equity if equity>0 and 'BTCUSDT' in holdings else 0.))
-        if keep_curve: curve.append({"date":day,"value":round(equity,6),"cash":round(cash,6),"positions":len(holdings)})
-    result={"final":round(equity,6),"return_pct":100*(equity/1000-1),"drawdown_pct":-100*dd,
-            "fees":costs,"slippage":slipcost,"turnover":turnover,"trades":trades,"blocked_orders":blocked}
-    if keep_curve: result["curve"]=curve
-    result["attribution"]=dict(attribution); result["unique_assets"]=len(held)
-    result["average_exposure"]=float(np.mean([x[0] for x in exposure])); result["average_btc_weight"]=float(np.mean([x[1] for x in exposure])); result["maximum_btc_weight"]=max(x[1] for x in exposure)
-    if abs(sum(attribution.values())-(equity-1000))>1e-5*max(1,equity): raise ValueError("attribution does not reconcile")
-    return result
+    """Instrument the shared execution engine; never fork its trading logic."""
+    return exact(market,baskets,regime,a,b,cadence,weights,fee=fee,keep_curve=keep_curve,lag=lag,trace=True)
 
 def cfg(r):
     c=dict(r["config"]); c["weights"]=np.asarray(c["weights"],dtype=np.float32)
@@ -80,7 +30,6 @@ def run(market,data,c,a,b,fee=FEE,lag=0,random_seed=None,trace=False):
         baskets[signal_day]=[want]+[{}]*9;reg[signal_day]=0
     w=np.zeros((3,10));w[:,0]=1
     if trace: return replay(market,baskets,reg,a,b,c["cadence"],w,fee=fee,lag=lag,keep_curve=True)
-    from .seeds import exact
     return exact(market,baskets,reg,a,b,c["cadence"],w,fee=fee,lag=lag)
 
 def daily_log(curve):
@@ -108,9 +57,9 @@ def robustness_stats(trace,btc_curve,seed):
         boot[str(block)]={"relative_low_pct":float(100*np.expm1(np.quantile(sums,.025))),
             "relative_high_pct":float(100*np.expm1(np.quantile(sums,.975))),"positive_fraction":float(np.mean(sums>0))}
     return {"without_best_days":without,"top_days":top,"top_assets":contrib[:10],"worst_assets":contrib[-5:],
-        "top1_positive_pnl_share":float(max(0,contrib[0][1])/positive) if positive else 0.,
+        "top1_positive_pnl_share":float(max(0,contrib[0][1])/positive) if positive and contrib else 0.,
         "top5_positive_pnl_share":float(sum(max(0,v) for _,v in contrib[:5])/positive) if positive else 0.,
-        "bootstrap":boot,"daily_btc_correlation":float(np.corrcoef(logs,btc)[0,1]) if np.std(logs)>0 else None}
+        "bootstrap":boot,"daily_btc_correlation":float(np.corrcoef(logs,btc)[0,1]) if np.std(logs)>0 and np.std(btc)>0 else None}
 
 def compact(r):
     return {k:v for k,v in r.items() if k not in ("curve","attribution")}
@@ -132,6 +81,12 @@ def main():
         if k not in seen: seen.add(k);selected.append(r)
     b0=market["BTCUSDT"][str(a)][0]
     btc_curve=[{"date":d,"value":1000*market["BTCUSDT"][d][0]/b0/(1+FEE)/(1+SLIP)} for d in days(a,end)]
+    if "--preflight" in sys.argv:
+        for r in selected:
+            c=cfg(r); traced=run(market,data,c,a,end,trace=True)
+            if abs(traced["final"]-r["continuous"]["final"])>.02: raise ValueError(f"replay mismatch {c['family']}:{c['seed']}")
+            print("PREFLIGHT",c["family"],c["seed"],traced["final"],flush=True)
+        return
     result=[]
     for index,r in enumerate(selected):
         c=cfg(r); seed=c["seed"]; name=c["family"]

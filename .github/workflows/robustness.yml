@@ -63,6 +63,12 @@ jobs:
             test -n "$found"
             cp "$found" "site/$file"
           done
+      - name: Verify shared engine can reproduce a real locked seed before full audit
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: |
+          python -m krykry.robustness --preflight
       - name: Audit locked strategies with matched random controls and perturbations
         env:
           OPENBLAS_NUM_THREADS: 1

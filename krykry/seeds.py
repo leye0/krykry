@@ -91,8 +91,9 @@ def target(basket,w,market,day):
             if opening(market,s,day): dest[s]+=float(allocation)*p
     return {s:p for s,p in dest.items() if p>1e-12}
 
-def exact(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag=0):
+def exact(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag=0,trace=False):
     cash=1000.; holdings={}; marks={}; stale={}; peak=1000.; dd=0.; trades=0; costs=0.; slipcost=0.; turnover=0.; curve=[]; blocked=0
+    attribution=defaultdict(float); exposure=[]; held=set(); previous_marks={}
     scheduled=set(period_dates(a,b,cadence)[:-1])
     for day in days(a,b):
         for s in holdings:
@@ -100,6 +101,9 @@ def exact(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag
             if p: marks[s]=p; stale[s]=0
             else: stale[s]=stale.get(s,0)+1
         def val(s): return holdings[s]*marks[s] if stale.get(s,0)<=3 else 0.
+        if trace:
+            for s in holdings:
+                now=val(s); attribution[s]+=now-previous_marks.get(s,now)
         equity=cash+sum(val(s) for s in holdings)
         if day in scheduled:
             signal_day=(date.fromisoformat(day)-timedelta(days=lag)).isoformat()
@@ -115,6 +119,7 @@ def exact(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag
                     continue
                 proceeds=gross*(1-SLIP); cost=proceeds*fee
                 cash+=proceeds-cost; costs+=cost; slipcost+=gross-proceeds; turnover+=gross; trades+=1
+                if trace: attribution[s]-=cost+gross-proceeds
                 holdings[s]-=gross/p
                 if holdings[s]<1e-12: del holdings[s]
             gaps=sorted(want,key=lambda s:(-(equity*want[s]-(val(s) if s in holdings else 0.)),s))
@@ -128,11 +133,19 @@ def exact(market,baskets,regime,a,b,cadence,weights,fee=FEE,keep_curve=False,lag
                 q=gross/(p*(1+SLIP)); cost=gross*fee
                 cash=max(0.,cash-gross-cost); holdings[s]=holdings.get(s,0.)+q; marks[s]=p; stale[s]=0
                 trades+=1; costs+=cost; slipcost+=gross-q*p; turnover+=gross
+                if trace: attribution[s]-=cost+gross-q*p
         equity=cash+sum(val(s) for s in holdings); peak=max(peak,equity); dd=max(dd,1-equity/peak)
+        if trace:
+            previous_marks={s:val(s) for s in holdings}; held.update(holdings)
+            exposure.append((1-cash/equity if equity>0 else 0.,val('BTCUSDT')/equity if equity>0 and 'BTCUSDT' in holdings else 0.))
         if keep_curve: curve.append({"date":day,"value":round(equity,6),"cash":round(cash,6),"positions":len(holdings)})
     result={"final":round(equity,6),"return_pct":100*(equity/1000-1),"drawdown_pct":-100*dd,
             "fees":costs,"slippage":slipcost,"turnover":turnover,"trades":trades,"blocked_orders":blocked}
     if keep_curve: result["curve"]=curve
+    if trace:
+        result["attribution"]=dict(attribution); result["unique_assets"]=len(held)
+        result["average_exposure"]=float(np.mean([x[0] for x in exposure])); result["average_btc_weight"]=float(np.mean([x[1] for x in exposure])); result["maximum_btc_weight"]=float(max(x[1] for x in exposure))
+        if abs(sum(attribution.values())-(equity-1000))>1e-5*max(1,equity): raise ValueError("attribution does not reconcile")
     return result
 
 def quality(log,dd,btc_log):

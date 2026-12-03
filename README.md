@@ -56,3 +56,5 @@ V0.6.1: correction des scalaires NumPy à la frontière JSON, test d'exécution 
 
 ## V0.7 — falsification rétrospective
 Audit des trois finalistes les plus réguliers et des trois plus rentables, dédupliqués. Rejeu avec attribution nette par actif (réconciliation avec le capital), retrait hypothétique des jours les plus rentables, 128 sélections aléatoires appariées par période, 32 perturbations de coefficients, ablation par indicateur, inversion du classement, exposition constante, retard, frais doublés, décalage de la date de démarrage, bootstrap circulaire apparié contre BTC (14/30/60 jours). Aucun nouveau téléchargement fournisseur. Ces tests sont descriptifs après sélection et ne fournissent pas de preuve prospective ni de p-value ajustée au nombre de seeds. Résultats sur robustness.html.
+
+V0.7.1: moteur d'exécution unique (`seeds.exact`, option `trace`), sans duplication de la logique d'ordres. Tests d'attribution, de cotation manquante, de portefeuille cash et de contrôle aléatoire. Prévalidation des cinq candidats réels et vérification de leur capital final publié avant l'audit. Les anciens benchmarks ne sont pas relancés pour cette réparation.
