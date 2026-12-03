@@ -73,3 +73,6 @@ Bibliothèque figée des finalistes V0.8/V1.0 sélectionnés en 2023–24, même
 
 ## V1.2 — redécouverte glissante
 20 000 candidats non présélectionnés par leur rendement (10 000 originaux échantillonnés et 10 000 nouveaux), 30 interactions déterministes non apprises, quatre familles. Pré-calcul unique des rendements hebdomadaires indépendants avec coût aller-retour, puis classement à chaque fenêtre 30/60/90/180/365 avec labels terminés avant décision. Moyenne et pire phase, variante régime, top1/top5, cash si score négatif et contrôle top5 forcé. Portefeuilles exacts, 7 phases, frais doublés, référence fixe du même univers. Pas de nouveaux appels fournisseurs. Pas de génération génétique par fenêtre: l'ensemble des candidats est rescanné. Historique déjà étudié, pas de preuve prospective. Voir rolling.html.
+
+## Audit V1.2
+Reproduction des phases global1 30/90/365 avec matrices originales, calcul scalaire indépendant des prix d'ouverture à ouverture et frais, contrôle sans commission, inversion de classement et 24 contrôles aléatoires d'actifs appariés par phase. Journal des prix, capital et rendements hebdomadaires, écarts entre labels et arithmétique, corrélation des rangs. Aucun nouvel entraînement ni acquisition fournisseur. Voir rolling-audit.html.
