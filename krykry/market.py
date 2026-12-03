@@ -9,6 +9,9 @@ from .settings import DATA, START, END, WARMUP, STABLE, days
 BUCKET = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 BASE = "https://data.binance.vision/"
 PREFIX = "data/spot/monthly/klines/"
+def archive_url(key):
+    return BASE+urllib.parse.quote(key,safe="/")
+
 def get(url, missing=False):
     for i in range(4):
         try:
@@ -72,7 +75,7 @@ def load_symbol(s):
     prefix=PREFIX+f"{s}/1d/"
     monthly={key[-11:-4]:key for key in listing(prefix) if key.endswith(".zip")}
     for month in sorted(months & monthly.keys()):
-        raw=get(BASE+monthly[month],missing=True)
+        raw=get(archive_url(monthly[month]),missing=True)
         if raw is None: raise RuntimeError("listed file disappeared: "+monthly[month])
         out.update(parse(raw))
     # Find daily files for ALL incomplete months, including last month when
@@ -82,7 +85,7 @@ def load_symbol(s):
         p=f"data/spot/daily/klines/{s}/1d/{s}-1d-{year}"
         for key in listing(p):
             if key.endswith(".zip") and key[-14:-4] in missing:
-                raw=get(BASE+key,missing=True)
+                raw=get(archive_url(key),missing=True)
                 if raw is None: raise RuntimeError("listed daily file disappeared: "+key)
                 out.update(parse(raw))
     return s,out
