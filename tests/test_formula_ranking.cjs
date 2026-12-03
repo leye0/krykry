@@ -1,0 +1,17 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const {flatten,rank}=require("../site/formula-ranking.js");
+const d=JSON.parse(fs.readFileSync("site/formulas.json","utf8"));
+assert.equal(d.count,100000);
+const rows=flatten(d);assert.equal(rows.length,60);
+assert.equal(new Set(rows.map(r=>r.config.family+":"+r.config.seed)).size,60);
+const r=rows.find(r=>r.config.family==="dynamic_exposure"&&r.config.seed===707);
+assert.ok(r,"seed 707 must be present");assert.equal(r.metrics.positive,4);
+for(const mode of ["stability","total","risk","test","stress","locked"])assert.equal(rank(rows,mode).length,60);
+const stable=rank(rows,"stability"),total=rank(rows,"total");
+assert.equal(stable[0].metrics.positive,Math.max(...rows.map(r=>r.metrics.positive)));
+assert.equal(total[0].metrics.total,Math.max(...rows.map(r=>r.metrics.total)));
+console.log("STABLE",stable.slice(0,5).map(r=>[r.config.family,r.config.seed,r.metrics]));
+console.log("TOTAL",total.slice(0,3).map(r=>[r.config.family,r.config.seed,r.metrics]));
+console.log("707",r.metrics);
+console.log("Dashboard rankings verified on all 60 actual finalists");

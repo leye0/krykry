@@ -1,0 +1,83 @@
+name: Publish formula rankings (dashboard only)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dashboard.yml','site/formulas.html','site/formula-ranking.js','tests/test_formula_ranking.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-pages
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore completed formula results (no simulations)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47162853411 -R "$GITHUB_REPOSITORY" -n formula-results -D "$RUNNER_TEMP/formulas"
+          for file in formulas.json formula-screen.json; do
+            found=$(find "$RUNNER_TEMP/formulas" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - name: Verify rankings against all 60 real finalists
+        run: node tests/test_formula_ranking.cjs
+      - name: Preserve existing one-year dashboard results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n research-results -D "$RUNNER_TEMP/previous"
+          for file in results.json audit.json risk.json; do
+            found=$(find "$RUNNER_TEMP/previous" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - name: Preserve existing multi-year benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47157115370 -R "$GITHUB_REPOSITORY" -n multiyear-results -D "$RUNNER_TEMP/multi"
+          found=$(find "$RUNNER_TEMP/multi" -type f -name multiyear.json -print -quit)
+          test -n "$found"
+          cp "$found" site/multiyear.json
+      - name: Preserve previous seed benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47160310116 -R "$GITHUB_REPOSITORY" -n seed-results -D "$RUNNER_TEMP/seeds"
+          for file in seeds.json seed-screen.json; do
+            found=$(find "$RUNNER_TEMP/seeds" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formula-dashboard-results
+          path: |
+            site/formulas.json
+            site/formula-screen.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: research
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
