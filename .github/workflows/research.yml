@@ -4,6 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      acquire_missing:
+        description: "Explicitly fetch missing input records only (never refresh saved records)"
+        type: boolean
+        default: false
       openrouter_model:
         description: "Optional OpenRouter model ID for 12 headline probe calls (may incur charges)"
         required: false
@@ -11,6 +15,7 @@ on:
         default: ""
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -26,8 +31,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - uses: actions/cache@v4
-        id: market
+      - name: Restore existing market cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             data/market.json
@@ -35,23 +40,59 @@ jobs:
           key: market-archive-v3-2025-12-03-2026-12-03-${{ github.run_id }}
           restore-keys: |
             market-archive-v3-2025-12-03-2026-12-03-
-      - name: Restore validated frozen market snapshot or collect
+      - name: Restore historical input checkpoints
+        id: inputs
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: historical-inputs-v1-${{ github.run_id }}
+          restore-keys: |
+            historical-inputs-v1-
+      - name: Recover backup artifact if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if test -s data/market.json && test -s data/market-meta.json; then
-            python -c 'import json; m=json.load(open("data/market-meta.json")); assert m["actual_end"] >= "2026-12-02" and m["start"] == "2025-12-03"; print(m["actual_end"],m["bars"])'
-          else
-            python -m krykry.market
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=historical-inputs&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+            if test -n "$run_id"; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n historical-inputs -D "$RUNNER_TEMP/historical-inputs"
+              cp -an "$RUNNER_TEMP/historical-inputs/." data/
+            fi
           fi
-      - run: python -m krykry.news
-        timeout-minutes: 20
-        continue-on-error: true
-      - name: Optional bounded OpenRouter probe
+      - name: Acquire only missing historical inputs (explicit authorization)
+        id: acquire
+        if: (github.event_name == 'workflow_dispatch' && inputs.acquire_missing) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[bootstrap-data]'))
+        run: |
+          python -m krykry.market --acquire
+          python -m krykry.news --acquire
+        timeout-minutes: 30
+      - name: Verify frozen market snapshot (offline)
+        run: python -m krykry.market
+      - name: Rebuild news signals from saved days (offline)
+        run: python -m krykry.news
+      - name: Optional bounded OpenRouter probe (cached by exact request)
+        id: llm
         if: github.event_name == 'workflow_dispatch' && inputs.openrouter_model != ''
         env:
           OPENROUTER_MODEL: ${{ inputs.openrouter_model }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python -m krykry.llm
         continue-on-error: true
+      - name: Save acquired checkpoints before simulations
+        if: always() && (steps.acquire.outcome != 'skipped' || steps.llm.outcome != 'skipped')
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: historical-inputs-v1-${{ github.run_id }}
+      - name: Backup historical checkpoints independently of research
+        if: always() && (steps.acquire.outcome != 'skipped' || steps.llm.outcome != 'skipped')
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-inputs
+          path: data/
+          retention-days: 90
+          if-no-files-found: error
       - run: python -m krykry.backtest
       - run: python -m krykry.audit
       - run: python -m krykry.risk

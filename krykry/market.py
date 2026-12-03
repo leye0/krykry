@@ -1,10 +1,11 @@
 """Download point-in-time daily bars from Binance public archives (spot)."""
-import csv, io, json, time, math, zipfile, urllib.request, urllib.parse, urllib.error
+import argparse, csv, io, json, time, math, zipfile, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timezone, timedelta
 from collections import Counter
 from .settings import DATA, START, END, WARMUP, STABLE, days
+from .storage import atomic_bytes, atomic_json, market_ready, digest
 
 BUCKET = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 BASE = "https://data.binance.vision/"
@@ -68,6 +69,15 @@ def parse(raw):
                     result[d.isoformat()] = [o,c,q]
     return result
 
+def archive_blob(key):
+    path=DATA/"market-blobs"/(digest(key)+".zip")
+    if path.exists(): return path.read_bytes()
+    raw=get(archive_url(key),missing=True)
+    if raw is not None:
+        parse(raw)  # validate before checkpointing
+        atomic_bytes(path,raw)
+    return raw
+
 def load_symbol(s):
     out={}
     wanted=set(days(WARMUP,END))
@@ -75,7 +85,7 @@ def load_symbol(s):
     prefix=PREFIX+f"{s}/1d/"
     monthly={key[-11:-4]:key for key in listing(prefix) if key.endswith(".zip")}
     for month in sorted(months & monthly.keys()):
-        raw=get(archive_url(monthly[month]),missing=True)
+        raw=archive_blob(monthly[month])
         if raw is None: raise RuntimeError("listed file disappeared: "+monthly[month])
         out.update(parse(raw))
     # Find daily files for ALL incomplete months, including last month when
@@ -85,13 +95,20 @@ def load_symbol(s):
         p=f"data/spot/daily/klines/{s}/1d/{s}-1d-{year}"
         for key in listing(p):
             if key.endswith(".zip") and key[-14:-4] in missing:
-                raw=get(archive_url(key),missing=True)
+                raw=archive_blob(key)
                 if raw is None: raise RuntimeError("listed daily file disappeared: "+key)
                 out.update(parse(raw))
     return s,out
 
 def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--acquire",action="store_true")
+    args=p.parse_args()
     DATA.mkdir(exist_ok=True)
+    if market_ready(DATA):
+        print("Market: frozen snapshot reused; zero source requests")
+        return
+    if not args.acquire: raise SystemExit("No valid frozen market snapshot; explicit --acquire required")
     syms = symbols()
     print("Historical pairs:",len(syms),flush=True)
     market={}
@@ -119,7 +136,7 @@ def main():
     meta={"source":"Binance public spot archives","catalog_pairs":len(syms),"pairs_with_data":len(market),
           "start":START.isoformat(),"requested_end":END.isoformat(),"actual_end":actual_end,
           "daily_coverage":dict(sorted(counts.items())),"bars":sum(counts.values())}
-    (DATA/"market.json").write_text(json.dumps(market,separators=(",",":")))
-    (DATA/"market-meta.json").write_text(json.dumps(meta,indent=2))
+    atomic_json(DATA/"market.json",market)
+    atomic_json(DATA/"market-meta.json",meta)
     print({k:v for k,v in meta.items() if k!="daily_coverage"})
 if __name__=="__main__": main()

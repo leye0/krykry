@@ -26,6 +26,6 @@ class MarketTests(unittest.TestCase):
             return iter([])
         def get(url,missing=False):
             return raw_bar("2026-10-01" if url.endswith("2026-10.zip") else "2026-11-30")
-        with patch("krykry.market.listing",listing),patch("krykry.market.get",get):
+        with patch("krykry.market.listing",listing),patch("krykry.market.archive_blob",lambda key: get(key)):
             _,bars=load_symbol("BTCUSDT")
         self.assertEqual(set(bars),{"2026-10-01","2026-11-30"})
