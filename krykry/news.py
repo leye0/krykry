@@ -1,12 +1,21 @@
 """Optional historical headline signal; provider schema/coverage is audited."""
-import json, urllib.parse, time, os
+import json, urllib.parse, time
+from datetime import datetime, timezone
 from collections import defaultdict
 from .market import get
 from .settings import DATA, START, END, days
 
+def utc_day(v):
+    if not v: return ""
+    try:
+        t=datetime.fromisoformat(str(v).replace("Z","+00:00"))
+        return (t if t.tzinfo is None else t.astimezone(timezone.utc)).date().isoformat()
+    except ValueError: return ""
+
 def normalize(a):
-    d=str(a.get("pub_date") or a.get("publishedAt") or a.get("pubDate") or a.get("published_at") or a.get("date") or "")[:10]
-    first=str(a.get("first_seen") or "")[:10]
+    d=utc_day(a.get("pub_date") or a.get("publishedAt") or a.get("pubDate") or a.get("published_at") or a.get("date"))
+    if not d: return []
+    first=utc_day(a.get("first_seen") or a.get("firstSeen") or a.get("captured_at"))
     if first: d=max(d,first)
     tags=a.get("tickers") or a.get("currencies") or []
     if not isinstance(tags,list): return []
@@ -25,7 +34,7 @@ def main():
     scores=defaultdict(list); seen=set(); success=0; failures=[]; truncated=[]; article_count=0; covered=set(); sample=[]; with_first_seen=0
     for d in days(START,END):
         try:
-            obj=json.loads(get("https://cryptocurrency.cv/api/archive?"+urllib.parse.urlencode({"start_date":d,"end_date":d,"limit":100})))
+            obj=json.loads(get("https://cryptocurrency.cv/api/archive?"+urllib.parse.urlencode({"date":d,"start_date":d,"end_date":d,"limit":100})))
             items=obj.get("articles",obj.get("data",[]))
             if isinstance(items,dict): items=items.get("articles",[])
             if not isinstance(items,list): raise ValueError("unknown schema")
@@ -38,7 +47,7 @@ def main():
                 seen.add(str(ident)); article_count+=1
                 if a.get("first_seen"): with_first_seen+=1
                 for dd,s,v in normalize(a):
-                    if d<=dd<=END.isoformat():
+                    if d<=dd<=END.isoformat() and utc_day(a.get("pub_date") or a.get("publishedAt") or a.get("pubDate") or a.get("published_at") or a.get("date"))==d:
                         scores[(dd,s)].append(v); covered.add(dd)
                         if len(sample)<12 and a.get("title"):
                             sample.append({"date":dd,"ticker":s[:-4],"title":str(a["title"])[:500]})

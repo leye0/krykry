@@ -32,7 +32,7 @@ jobs:
           path: |
             data/market.json
             data/market-meta.json
-          key: market-archive-v2-2025-12-03-2026-12-03
+          key: market-archive-v3-2025-12-03-2026-12-03-${{ github.run_id }}
       - if: steps.market.outputs.cache-hit != 'true'
         run: python -m krykry.market
       - run: python -m krykry.news

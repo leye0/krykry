@@ -1,7 +1,7 @@
 """Download point-in-time daily bars from Binance public archives (spot)."""
-import csv, io, json, time, zipfile, urllib.request, urllib.parse, urllib.error
+import csv, io, json, time, math, zipfile, urllib.request, urllib.parse, urllib.error
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timezone, timedelta
 from collections import Counter
 from .settings import DATA, START, END, WARMUP, STABLE, days
@@ -22,20 +22,30 @@ def get(url, missing=False):
         time.sleep(2**i)
     raise RuntimeError("request retries exhausted: " + url)
 
-def symbols():
-    params = {"list-type":"2","prefix":PREFIX,"delimiter":"/"}
-    found = set()
+def listing(prefix, delimiter=None):
+    params={"list-type":"2","prefix":prefix}
+    if delimiter: params["delimiter"]=delimiter
     while True:
-        root = ET.fromstring(get(BUCKET+"?"+urllib.parse.urlencode(params)))
-        for node in root.findall("{*}CommonPrefixes/{*}Prefix"):
-            s = node.text.rstrip("/").split("/")[-1]
-            base = s[:-4]
+        root=ET.fromstring(get(BUCKET+"?"+urllib.parse.urlencode(params)))
+        if root.tag.split("}")[-1]!="ListBucketResult":
+            raise ValueError("unexpected archive catalog schema")
+        for node in root.findall("{*}CommonPrefixes/{*}Prefix"): yield node.text
+        for node in root.findall("{*}Contents/{*}Key"): yield node.text
+        token=root.findtext("{*}NextContinuationToken")
+        if not token:
+            if root.findtext("{*}IsTruncated")=="true": raise ValueError("truncated catalog without token")
+            break
+        params["continuation-token"]=token
+
+def symbols():
+    found=set()
+    for prefix in (PREFIX,"data/spot/daily/klines/"):
+        for key in listing(prefix,"/"):
+            s=key.rstrip("/").split("/")[-1]
+            base=s[:-4]
             if s.endswith("USDT") and base not in STABLE and not base.endswith(("UP","DOWN","BULL","BEAR")):
                 found.add(s)
-        token = root.findtext("{*}NextContinuationToken")
-        if not token: break
-        params["continuation-token"] = token
-    if len(found) < 100: raise ValueError("historical catalog too small")
+    if len(found)<100: raise ValueError("historical catalog too small")
     return sorted(found)
 
 def parse(raw):
@@ -51,25 +61,30 @@ def parse(raw):
                 d = datetime.fromtimestamp(ts, timezone.utc).date()
                 if not WARMUP <= d <= END: continue
                 o,c,q = float(row[1]), float(row[4]), float(row[7])
-                if o>0 and c>0 and q>=0:
+                if all(math.isfinite(x) for x in (o,c,q)) and o>0 and c>0 and q>=0:
                     result[d.isoformat()] = [o,c,q]
     return result
 
 def load_symbol(s):
-    out = {}
-    d = WARMUP.replace(day=1)
-    while d <= END:
-        nxt = (d.replace(day=28)+timedelta(days=4)).replace(day=1)
-        month = d.strftime("%Y-%m")
-        path = PREFIX + f"{s}/1d/{s}-1d-{month}.zip"
-        raw = get(BASE+path, missing=True) if nxt <= END else None
+    out={}
+    wanted=set(days(WARMUP,END))
+    months={dd[:7] for dd in wanted}
+    prefix=PREFIX+f"{s}/1d/"
+    monthly={key[-11:-4]:key for key in listing(prefix) if key.endswith(".zip")}
+    for month in sorted(months & monthly.keys()):
+        raw=get(BASE+monthly[month],missing=True)
+        if raw is None: raise RuntimeError("listed file disappeared: "+monthly[month])
         out.update(parse(raw))
-        # For a missing monthly file, check daily files only in final month.
-        # Historical absent months are reported through coverage.
-        if nxt > END:
-            for dd in days(max(d,WARMUP), min(END,nxt-timedelta(days=1))):
-                out.update(parse(get(BASE+f"data/spot/daily/klines/{s}/1d/{s}-1d-{dd}.zip",missing=True)))
-        d = nxt
+    # Find daily files for ALL incomplete months, including last month when
+    # its monthly archive is not published yet and pairs introduced recently.
+    missing=wanted-out.keys()
+    for year in sorted({dd[:4] for dd in missing}):
+        p=f"data/spot/daily/klines/{s}/1d/{s}-1d-{year}"
+        for key in listing(p):
+            if key.endswith(".zip") and key[-14:-4] in missing:
+                raw=get(BASE+key,missing=True)
+                if raw is None: raise RuntimeError("listed daily file disappeared: "+key)
+                out.update(parse(raw))
     return s,out
 
 def main():
@@ -78,16 +93,24 @@ def main():
     print("Historical pairs:",len(syms),flush=True)
     market={}
     with ThreadPoolExecutor(max_workers=20) as pool:
-        for i,(s,bars) in enumerate(pool.map(load_symbol, syms)):
+        futures=[pool.submit(load_symbol,s) for s in syms]
+        for i,future in enumerate(as_completed(futures)):
+            s,bars=future.result()
             if bars: market[s]=bars
             if i%50==0: print("Downloaded",i+1,"/",len(syms),flush=True)
     counts=Counter(d for bars in market.values() for d in bars)
     # End date daily archive can be unavailable on the day itself. Use the last
     # available opening, explicitly shortened, not a fabricated closing.
     available=[d for d in days(START,END) if counts[d]>=100]
-    if not available or available[0]!=START.isoformat() or len(available)<350:
+    if not available or available[0]!=START.isoformat() or len(available)<350 or (END-date.fromisoformat(available[-1])).days>3:
         raise RuntimeError("insufficient data coverage")
     actual_end=available[-1]
+    # Check major pair continuity and market-wide sudden coverage loss.
+    expected=list(days(START,date.fromisoformat(actual_end)))
+    if any(d not in market.get("BTCUSDT",{}) for d in expected): raise RuntimeError("BTC coverage gap")
+    for i,d in enumerate(expected[7:],7):
+        baseline=sorted(counts[k] for k in expected[i-7:i])[3]
+        if counts[d]<0.8*baseline: raise RuntimeError("market-wide coverage collapse on "+d)
     if any(counts[d]<100 for d in days(START,date.fromisoformat(actual_end))):
         raise RuntimeError("interior coverage gap")
     meta={"source":"Binance public spot archives","catalog_pairs":len(syms),"pairs_with_data":len(market),

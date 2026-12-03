@@ -28,6 +28,18 @@ class Backtest(unittest.TestCase):
     def test_news_first_seen(self):
         a={"pub_date":"2025-12-03T00:00:00Z","first_seen":"2025-12-04T00:00:00Z","tickers":["BTC"],"sentiment":{"label":"positive"}}
         self.assertEqual(normalize(a),[("2025-12-04","BTCUSDT",1)])
+    def test_minimum_and_cash(self):
+        r=simulate(self.market,{},"A06_price_volume",self.start,self.end,n=100,min_order=11)
+        self.assertEqual(r["trades"],0)
+        self.assertEqual(r["final"],1000)
+    def test_random_reproducible(self):
+        f=features(self.market,self.start,{})
+        self.assertEqual(rankings(f,"A11_random"),rankings(dict(reversed(list(f.items()))),"A11_random"))
+    def test_cache_equivalent(self):
+        cache={d:features(self.market,date.fromisoformat(d),{}) for d in days(self.start,self.end)}
+        a=simulate(self.market,{},"A06_price_volume",self.start,self.end,n=2)
+        b=simulate(self.market,{},"A06_price_volume",self.start,self.end,n=2,feature_cache=cache)
+        self.assertEqual(a,b)
     def test_stale_mark(self):
         for d in days(self.start+timedelta(days=1),self.end):
             del self.market["BTCUSDT"][d]

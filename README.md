@@ -21,3 +21,9 @@ GitHub Actions lance les tests, télécharge les archives publiques, puis publie
 - À venir: données de capitalisation point-in-time, Kraken/Canada, simulation des carnets et minimums par paire, CAD, corpus news avec date de première disponibilité, modèle LLM antérieur à la période, périodes train/validation/test, stress tests et rapprochement des delistings.
 
 Sources: https://github.com/binance/binance-public-data ; https://data.binance.vision/ ; https://cryptocurrency.cv/api/archive ; https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data .
+
+## V0.2 — contrôles préenregistrés
+- Catalogue mensuel ET quotidien, inventaire S3 avant téléchargement, secours quotidien pour tout mois incomplet (y compris novembre). Garde-fous de couverture BTC, couverture transversale et retard maximum de trois jours.
+- Contrôles supplémentaires : faible volatilité, inversion du momentum, sélection pseudo-aléatoire déterministe conservée, rotation par liquidité, zone tampon de 25 % du nombre de positions, rotation hebdomadaire.
+- Matrice de sensibilité fixée avant résultats : 25/50/100 positions × 1/3/10 rotations par jour × ordre minimum 1/5 USDT, sur A06 seulement. Tous les résultats sont publiés, pas seulement le meilleur.
+- Le contrôle pseudo-aléatoire utilise un unique seed fixe, et n'est pas un test de significativité. Aucune conclusion de prédiction hors échantillon possible sur une seule année.
