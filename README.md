@@ -1,3 +1,23 @@
-# KryKry
+# KryKry — crypto research lab
 
-Laboratoire de recherche crypto : portefeuille de 100 actifs, 1 000 $ de capital initial, simulation sans levier ni ordres réels. Les résultats sont des expériences et non des promesses de rendement.
+Backtest spot, sans levier ni ordres réels. Capital initial 1000 unités USDT (approximation du CAD à change constant), 100 positions cibles, période 2025-12-03 → 2026-12-03 UTC (ouverture à ouverture). Ce n'est pas un conseil financier.
+
+## Exécution
+Python 3.12, bibliothèque standard uniquement.
+```sh
+python -m unittest discover -s tests -v
+python -m krykry.market
+python -m krykry.news
+python -m krykry.backtest
+```
+GitHub Actions lance les tests, télécharge les archives publiques, puis publie le tableau de bord Pages et les résultats JSON. Workflow manuel pour relancer. Les appels OpenRouter sont **optionnels**, uniquement lors d'un lancement manuel avec un identifiant de modèle explicite; maximum 12 requêtes, 512 tokens de sortie chacune. Aucun secret dans les fichiers ou Pages.
+
+## Protocole V0.1
+- Archives spot USDT Binance, catalogue historique S3, pas le catalogue de cotation actuel. On exclut les stablecoins connus et tokens à levier nommés UP/DOWN/BULL/BEAR. Univers dynamique par volume médian quotidien des 30 jours précédents, maximum 500. Liquidité ≠ capitalisation. Marché international de recherche, **pas une validation d'accessibilité au Québec**.
+- Signaux uniquement sur clôtures antérieures, exécution à l'ouverture suivante. Portefeuille initial équipondéré; remplacements maximum 3/jour; aucune vente à un prix futur. Pas de rééquilibrage forcé des positions conservées. Frais 40 pb et glissement 10 pb par côté, ordre minimum 1 USDT. Liquidité minimale 100k USDT/jour. Pas de conversion CAD/USDT, taxes ou fiscalité.
+- Positions sans cotation: pas d'exécution, dernière valeur connue pendant 3 jours puis provision intégrale; récupération possible si cotation reprend. Hypothèse conservatrice, pas une preuve de delisting. Les erreurs réseau non-404 arrêtent la collecte. Couverture publiée; jours insuffisants bloquent le benchmark.
+- News: archive cryptocurrency.cv, dates de publication, ticker explicite, sentiment du fournisseur; pas de données enrichies de prix. Les scores ne sont utilisables que le lendemain UTC; couverture et biais de révision non garantis. Pas de score = neutre, jamais inventé. Stratégies news omises si aucune donnée exploitable. Module OpenRouter expérimental indépendant, pas inclus dans les résultats de la stratégie news.
+- Stratégies: hold liquide, BTC, momentum 7/30, mix volume, news, hybride, filtre BTC. Sensibilité frais 20/40/80 pb; aucune optimisation sur la période test. Comparer les résultats, pas sélectionner a posteriori une stratégie comme preuve.
+- À venir: données de capitalisation point-in-time, Kraken/Canada, simulation des carnets et minimums par paire, CAD, corpus news avec date de première disponibilité, modèle LLM antérieur à la période, périodes train/validation/test, stress tests et rapprochement des delistings.
+
+Sources: https://github.com/binance/binance-public-data ; https://data.binance.vision/ ; https://cryptocurrency.cv/api/archive ; https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data .

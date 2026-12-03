@@ -1,0 +1,54 @@
+name: KryKry research and Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-pages
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/cache@v4
+        id: market
+        with:
+          path: |
+            data/market.json
+            data/market-meta.json
+          key: market-archive-v1-2025-12-03-2026-12-03
+      - if: steps.market.outputs.cache-hit != 'true'
+        run: python -m krykry.market
+      - run: python -m krykry.news
+        timeout-minutes: 20
+        continue-on-error: true
+      - run: python -m krykry.backtest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-results
+          path: |
+            site/results.json
+            data/*-meta.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: research
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
