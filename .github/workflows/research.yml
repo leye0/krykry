@@ -33,8 +33,15 @@ jobs:
             data/market.json
             data/market-meta.json
           key: market-archive-v3-2025-12-03-2026-12-03-${{ github.run_id }}
-      - if: steps.market.outputs.cache-hit != 'true'
-        run: python -m krykry.market
+          restore-keys: |
+            market-archive-v3-2025-12-03-2026-12-03-
+      - name: Restore validated frozen market snapshot or collect
+        run: |
+          if test -s data/market.json && test -s data/market-meta.json; then
+            python -c 'import json; m=json.load(open("data/market-meta.json")); assert m["actual_end"] >= "2026-12-02" and m["start"] == "2025-12-03"; print(m["actual_end"],m["bars"])'
+          else
+            python -m krykry.market
+          fi
       - run: python -m krykry.news
         timeout-minutes: 20
         continue-on-error: true
@@ -47,12 +54,14 @@ jobs:
         continue-on-error: true
       - run: python -m krykry.backtest
       - run: python -m krykry.audit
+      - run: python -m krykry.risk
       - uses: actions/upload-artifact@v4
         with:
           name: research-results
           path: |
             site/results.json
             site/audit.json
+            site/risk.json
             data/*-meta.json
             data/llm-probe.json
       - uses: actions/configure-pages@v5
