@@ -15,6 +15,8 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
+    outputs:
+      dashboard: ${{ steps.dashboard.outcome }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +55,20 @@ jobs:
           path: data
           key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
         continue-on-error: true
+      - name: Execute global BTC regime variants
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.trend_regime
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trend-regime-results
+          path: |
+            site/trend-regime.json
+          if-no-files-found: error
       - name: Restore previous complete dashboard datasets
+        id: dashboard
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -67,23 +82,15 @@ jobs:
             test -n "$found"
             cp "$found" "site/$file"
           done
-      - name: Execute global BTC regime variants
-        env:
-          OPENBLAS_NUM_THREADS: 1
-          OMP_NUM_THREADS: 1
-        run: python -m krykry.trend_regime
-      - uses: actions/upload-artifact@v4
-        with:
-          name: trend-regime-results
-          path: |
-            site/trend-regime.json
-          if-no-files-found: error
       - uses: actions/configure-pages@v5
+        if: steps.dashboard.outcome == 'success'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.dashboard.outcome == 'success'
         with:
           path: site
   deploy:
     needs: audit
+    if: needs.audit.outputs.dashboard == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
