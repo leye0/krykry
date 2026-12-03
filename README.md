@@ -76,3 +76,6 @@ Bibliothèque figée des finalistes V0.8/V1.0 sélectionnés en 2023–24, même
 
 ## Audit V1.2
 Reproduction des phases global1 30/90/365 avec matrices originales, calcul scalaire indépendant des prix d'ouverture à ouverture et frais, contrôle sans commission, inversion de classement et 24 contrôles aléatoires d'actifs appariés par phase. Journal des prix, capital et rendements hebdomadaires, écarts entre labels et arithmétique, corrélation des rangs. Aucun nouvel entraînement ni acquisition fournisseur. Voir rolling-audit.html.
+
+## V1.3 — diversification et validation locale
+Même univers de 20 000 formules, au moins dix positions cibles (maximum 10 % chacune), comparaison cap seul vs garde de liquidité 1M et quatre exclusions Binance connues dès le 18 février 2025. Catalogue de delisting partiel. Fenêtres 90/180/365, top cinq, filtre global vs shortlist de 100 avec validation locale 42 jours purgée; cash si scores non positifs. 12 variantes, sept phases, 12 contrôles aléatoires appariés par phase, stress frais, pas de nouvelle acquisition. Pas de preuve prospective. Voir defensive.html.
