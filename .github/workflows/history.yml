@@ -1,0 +1,109 @@
+name: Historical acquisition 2023-2025 (cache only)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: krykry-historical-acquisition
+  cancel-in-progress: false
+jobs:
+  market:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        year: [2023, 2024, 2025]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/history/market/${{ matrix.year }}
+          key: history-market-v1-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            history-market-v1-${{ matrix.year }}-
+      - name: Recover backup when cache absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YEAR: ${{ matrix.year }}
+        run: |
+          root="data/history/market/$YEAR"
+          if ! test -d "$root"; then
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=history-market-$YEAR&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+            if test -n "$run_id"; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "history-market-$YEAR" -D "$root"
+            fi
+          fi
+      - name: Acquire missing market archives
+        run: python -m krykry.history market ${{ matrix.year }}
+        timeout-minutes: 45
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/history/market/${{ matrix.year }}
+          key: history-market-v1-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-market-${{ matrix.year }}
+          path: data/history/market/${{ matrix.year }}/
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
+  news:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        year: [2023, 2024, 2025]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/history/news/${{ matrix.year }}
+          key: history-news-v1-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            history-news-v1-${{ matrix.year }}-
+      - name: Recover backup when cache absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YEAR: ${{ matrix.year }}
+        run: |
+          root="data/history/news/$YEAR"
+          if ! test -d "$root"; then
+            run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=history-news-$YEAR&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
+            if test -n "$run_id"; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "history-news-$YEAR" -D "$root"
+            fi
+          fi
+      - name: Acquire missing news dates
+        run: python -m krykry.history news ${{ matrix.year }}
+        timeout-minutes: 30
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/history/news/${{ matrix.year }}
+          key: history-news-v1-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-news-${{ matrix.year }}
+          path: data/history/news/${{ matrix.year }}/
+          retention-days: 90
+          if-no-files-found: error
+          overwrite: true
