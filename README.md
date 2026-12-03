@@ -85,3 +85,6 @@ Deux laboratoires séparés. Inventaire des rendements par cohorte de départ, p
 
 ## Corpus de recherche
 [Corpus documenté et indexé](docs/corpus/README.md) : sources, mécanismes, hypothèses, données, contradictions et protocole commun. Recherche exploratoire, aucune rentabilité validée.
+
+## Recettes rapides du corpus
+32 recettes concrètes fixes, approximations d'idées scientifiques/communautaires et combinaisons. Implémentées dans krykry/recipes.py, résultats sur recipes.html. Pas de nouvelle acquisition ni recherche de seeds. Pas de réplication exacte, données rétrospectives déjà explorées.
