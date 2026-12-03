@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   market:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[repair-news]')
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -67,7 +68,7 @@ jobs:
       matrix:
         year: [2023, 2024, 2025]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -85,20 +86,37 @@ jobs:
           YEAR: ${{ matrix.year }}
         run: |
           root="data/history/news/$YEAR"
-          if ! test -d "$root"; then
+          mkdir -p "$root"
+          if ! python -c 'import json,sys; from pathlib import Path; p=Path(sys.argv[1])/"manifest.json"; sys.exit(0 if p.exists() and json.loads(p.read_text()).get("complete") else 1)' "$root"; then
             run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=history-news-$YEAR&per_page=100" --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | last | .workflow_run.id // empty')
             if test -n "$run_id"; then
-              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "history-news-$YEAR" -D "$root"
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "history-news-$YEAR" -D "$RUNNER_TEMP/news-backup-$YEAR"
+              cp -an "$RUNNER_TEMP/news-backup-$YEAR/." "$root/"
             fi
           fi
-      - name: Acquire missing news dates
+      - run: python -m unittest discover -s tests -v
+      - name: Acquire missing news dates (automatic recovery)
         run: python -m krykry.history news ${{ matrix.year }}
-        timeout-minutes: 30
+        timeout-minutes: 45
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: data/history/news/${{ matrix.year }}
           key: history-news-v1-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Report coverage in workflow summary
+        if: always()
+        env:
+          YEAR: ${{ matrix.year }}
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          year=os.environ["YEAR"]; p=Path("data/history/news")/year/"manifest.json"
+          if p.exists():
+              m=json.loads(p.read_text()); print(f"### News {year}: {m['saved_days']} saved; {len(m['missing_days'])} missing; {m['downloaded_days']} new; {m['reused_days']} reused")
+              for err in m["failures"]: print(f"- {err['date']}: {err['error']}")
+          else: print(f"### News {year}: no manifest produced")
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

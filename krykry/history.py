@@ -1,5 +1,6 @@
 """Acquisition only: disjoint frozen historical shards, no strategy execution."""
-import argparse,json,math,csv,io,zipfile
+import argparse,json,math,csv,io,zipfile,time,urllib.request,urllib.error
+from email.utils import parsedate_to_datetime
 from datetime import date,datetime,timezone,timedelta
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor,as_completed
@@ -100,31 +101,97 @@ def acquire_market(year,root):
     print(f"MARKET {year}: bars={m['bars']} pairs={len(result)} missing_days={len(missing)} failures={len(failures)}",flush=True)
     if not complete: raise RuntimeError("incomplete shard; saved checkpoints can be resumed")
 
-def acquire_news(year,root):
+def news_get(url):
+    # One request per attempt: retry policy belongs to the resumable coordinator.
+    req=urllib.request.Request(url,headers={"User-Agent":"KryKry-research/1.1"})
+    with urllib.request.urlopen(req,timeout=25) as r: return r.read()
+
+def retry_delay(error):
+    if isinstance(error,urllib.error.HTTPError):
+        v=error.headers.get("Retry-After") if error.headers else None
+        if v:
+            try: seconds=float(v)
+            except ValueError:
+                try: seconds=(parsedate_to_datetime(v)-datetime.now(timezone.utc)).total_seconds()
+                except (ValueError,TypeError,OverflowError): seconds=0
+            # Do not hammer a provider that requests a longer wait.
+            return max(1.,seconds)
+        if error.code==429: return 60.
+        if error.code in (500,502,503,504): return 5.
+    return 1.1
+
+def acquire_news(year,root,rounds=4,sleeper=time.sleep,getter=news_get,clock=time.monotonic,max_seconds=2400):
     start,end=bounds(year,"news"); records=root/"days"; records.mkdir(parents=True,exist_ok=True)
-    failures=[]; new=0; reused=0; scored=0; articles=0; empty=0; truncated=[]; hashes={}
-    import time
-    for i,d in enumerate(days(start,end),1):
+    wanted=list(days(start,end)); saved={}; failures={}; attempts=Counter(); new=0
+    deadline=clock()+max_seconds
+    # Inventory existing records first. A bad saved record is never silently
+    # overwritten; report it separately and let the operator restore a backup.
+    for d in wanted:
         try:
-            items,downloaded=fetch_day(d,records,True)
-            new+=downloaded; reused+=not downloaded
-            hashes[d]=digest(items)
+            items,_=fetch_day(d,records,False)
+            if items is not None: saved[d]=items
+        except Exception as e:
+            failures[d]={"date":d,"error":str(e)[:300],"type":type(e).__name__,"cached_invalid":True}
+    reused=len(saved)
+    def manifest():
+        hashes={d:digest(items) for d,items in sorted(saved.items())}
+        articles=0; empty=0; scored=0; truncated=[]
+        for d,items in saved.items():
             valid=[a for a in items if publication(a)==d]
             articles+=len(valid); empty+=not valid
             scored+=any(normalize(a) for a in valid)
             if len(items)>=100: truncated.append(d)
-        except Exception as e:
-            failures.append({"date":d,"error":str(e)[:300]})
-            time.sleep(1.1)
-            if len(failures)>=10 and not hashes: break
-        if i%30==0: print(f"NEWS {year}: {i} days checked, downloaded={new}, reused={reused}, failures={len(failures)}",flush=True)
-    missing=[d for d in days(start,end) if d not in hashes]
-    atomic_json(root/"manifest.json",{"kind":"news","year":year,"start":start.isoformat(),"end":end.isoformat(),
-        "saved_days":len(hashes),"missing_days":missing,"failures":failures,"scored_publication_days":scored,
-        "empty_days":empty,"articles":articles,"possibly_truncated_days":truncated,
-        "downloaded_days":new,"reused_days":reused,"complete":not missing,"sha256":digest(hashes)})
-    print(f"NEWS {year}: saved={len(hashes)} new={new} reused={reused} articles={articles} scored_days={scored} empty={empty} missing={len(missing)}",flush=True)
-    if missing: raise RuntimeError("incomplete shard; saved checkpoints can be resumed")
+        missing=[d for d in wanted if d not in saved]
+        m={"kind":"news","year":year,"start":start.isoformat(),"end":end.isoformat(),
+           "saved_days":len(saved),"missing_days":missing,"failures":[failures[d] for d in missing if d in failures],
+           "scored_publication_days":scored,"empty_days":empty,"articles":articles,
+           "possibly_truncated_days":sorted(truncated),"downloaded_days":new,"reused_days":reused,
+           "complete":not missing,"sha256":digest(hashes),"attempts":dict(attempts)}
+        atomic_json(root/"manifest.json",m)
+        return m
+    print(f"NEWS {year}: restored={reused}/{len(wanted)}, only {len(wanted)-reused} missing dates eligible",flush=True)
+    manifest()
+    stopped=False
+    for round_no in range(1,rounds+1):
+        pending=[d for d in wanted if d not in saved and not failures.get(d,{}).get("cached_invalid")]
+        if not pending or stopped: break
+        if round_no>1:
+            pause=15*(2**(round_no-2))
+            if clock()+pause>=deadline: break
+            print(f"NEWS {year}: retry pass {round_no}, {len(pending)} missing dates, cooldown={pause}s",flush=True)
+            sleeper(pause)
+        consecutive=0
+        for i,d in enumerate(pending,1):
+            if clock()+30>=deadline: stopped=True; break
+            attempts[d]+=1
+            try:
+                items,downloaded=fetch_day(d,records,True,getter,sleeper)
+                saved[d]=items; new+=downloaded; failures.pop(d,None); consecutive=0
+            except Exception as e:
+                consecutive+=1
+                delay=retry_delay(e)
+                failures[d]={"date":d,"error":str(e)[:300],"type":type(e).__name__,"attempts":attempts[d]}
+                if isinstance(e,urllib.error.HTTPError): failures[d]["http_status"]=e.code
+                print(f"NEWS {year}: {d} attempt={attempts[d]} {type(e).__name__}: {str(e)[:300]}",flush=True)
+                if consecutive>=3: delay=max(delay,30.)
+                if clock()+delay+30>=deadline:
+                    stopped=True; break
+                sleeper(delay)
+                if consecutive>=5:
+                    print(f"NEWS {year}: circuit breaker; deferring remaining dates to next pass",flush=True)
+                    break
+            if i%30==0:
+                print(f"NEWS {year}: saved={len(saved)}/{len(wanted)} new={new} pass={round_no}",flush=True)
+                manifest()
+        manifest()
+    m=manifest()
+    print(f"NEWS {year}: saved={m['saved_days']} new={new} reused={reused} articles={m['articles']} scored_days={m['scored_publication_days']} empty={m['empty_days']} missing={len(m['missing_days'])}",flush=True)
+    if not m["complete"]:
+        print(f"::warning title=Partial historical archive::{year}: {len(m['missing_days'])} dates remain unavailable after bounded retries. All successful records persisted. See manifest.json.",flush=True)
+        # Do not represent partial coverage as complete or waste a retry on
+        # already successful dates. Exit nonzero only after all bounded passes.
+        raise RuntimeError("historical coverage incomplete after retries; resume missing dates only")
+    return m
 
 def main():
     p=argparse.ArgumentParser()
