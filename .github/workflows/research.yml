@@ -46,11 +46,13 @@ jobs:
         run: python -m krykry.llm
         continue-on-error: true
       - run: python -m krykry.backtest
+      - run: python -m krykry.audit
       - uses: actions/upload-artifact@v4
         with:
           name: research-results
           path: |
             site/results.json
+            site/audit.json
             data/*-meta.json
             data/llm-probe.json
       - uses: actions/configure-pages@v5

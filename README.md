@@ -27,3 +27,6 @@ Sources: https://github.com/binance/binance-public-data ; https://data.binance.v
 - Contrôles supplémentaires : faible volatilité, inversion du momentum, sélection pseudo-aléatoire déterministe conservée, rotation par liquidité, zone tampon de 25 % du nombre de positions, rotation hebdomadaire.
 - Matrice de sensibilité fixée avant résultats : 25/50/100 positions × 1/3/10 rotations par jour × ordre minimum 1/5 USDT, sur A06 seulement. Tous les résultats sont publiés, pas seulement le meilleur.
 - Le contrôle pseudo-aléatoire utilise un unique seed fixe, et n'est pas un test de significativité. Aucune conclusion de prédiction hors échantillon possible sur une seule année.
+
+### Audit de robustesse
+`python -m krykry.audit` ajoute 100 portefeuilles passifs pseudo-aléatoires (seeds 0–99), un retard supplémentaire d'un jour sur les signaux, deux sous-périodes avec capital réinitialisé et un bootstrap circulaire par blocs de 14 jours (500 réplications) des rendements log relatifs au témoin liquide. Les intervalles excluent le coût d'entrée initial et ne corrigent pas les tests multiples. Les deux moitiés sont descriptives, pas une preuve hors échantillon. Les portefeuilles aléatoires ne sont pas appariés sur la rotation. Le rapport complet `site/audit.json` est publié avec les résultats.

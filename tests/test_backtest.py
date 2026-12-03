@@ -40,6 +40,13 @@ class Backtest(unittest.TestCase):
         a=simulate(self.market,{},"A06_price_volume",self.start,self.end,n=2)
         b=simulate(self.market,{},"A06_price_volume",self.start,self.end,n=2,feature_cache=cache)
         self.assertEqual(a,b)
+    def test_delayed_signal(self):
+        signal=self.start-timedelta(days=1)
+        self.market["AAAUSDT"][(self.start-timedelta(days=1)).isoformat()][1]=1000
+        cache={d:features(self.market,date.fromisoformat(d),{}) for d in days(signal,self.end)}
+        self.assertEqual(rankings(cache[self.start.isoformat()],"A02_momentum7")[0],"AAAUSDT")
+        r=simulate(self.market,{},"A02_momentum7",self.start,self.end,n=1,signal_lag=1,feature_cache=cache)
+        self.assertEqual(r["transactions"][0][1],rankings(cache[signal.isoformat()],"A02_momentum7")[0])
     def test_stale_mark(self):
         for d in days(self.start+timedelta(days=1),self.end):
             del self.market["BTCUSDT"][d]

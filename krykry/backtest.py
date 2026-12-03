@@ -17,10 +17,10 @@ def features(market,d,news):
               "stability":-statistics.stdev(math.log(b[prev[i]][1]/b[prev[i+1]][1]) for i in range(30))}
     return dict(sorted(f.items(),key=lambda a:(-a[1]["liquid"],a[0]))[:500])
 
-def rankings(f,mode):
+def rankings(f,mode,seed=0):
     if mode=="BTC": return ["BTCUSDT"]
     if mode in ("A01_hold_liquid","A12_liquid_rotation"): return list(f)
-    if mode=="A11_random": return sorted(f,key=lambda s:hashlib.sha256(("krykry-v1:"+s).encode()).hexdigest())
+    if mode=="A11_random": return sorted(f,key=lambda s:hashlib.sha256(("krykry-v1:"+str(seed)+":"+s).encode()).hexdigest())
     keys=["m7","m30","volume","news","stability"]
     ranks={}
     for k in keys:
@@ -38,8 +38,8 @@ def rankings(f,mode):
              "A13_buffered":(.4,.4,.2,0,0),"A14_weekly":(.4,.4,.2,0,0)}[mode]
     return sorted(f,key=lambda s:(-sum(ranks[s][k]*w for k,w in zip(keys,weights)), -f[s]["liquid"],s))
 
-def simulate(market,news,mode,start,end,fee=.004,slip=.001,n=100,initial=1000,rotation=3,min_order=1,feature_cache=None):
-    if not (0<=fee<1 and 0<=slip<1 and n>0 and initial>0 and rotation>0 and min_order>0): raise ValueError("invalid simulation configuration")
+def simulate(market,news,mode,start,end,fee=.004,slip=.001,n=100,initial=1000,rotation=3,min_order=1,feature_cache=None,signal_lag=0,seed=0):
+    if not (0<=fee<1 and 0<=slip<1 and n>0 and initial>0 and rotation>0 and min_order>0 and isinstance(signal_lag,int) and signal_lag>=0): raise ValueError("invalid simulation configuration")
     cash=initial; holdings={}; marks={}; stale={}; fees=0.; slippage=0.; trades=0; turnover=0.; curve=[]; log=[]; impairments=0
     fixed=mode in ("BTC","A01_hold_liquid","A11_random")
     n=1 if mode=="BTC" else n
@@ -77,8 +77,9 @@ def simulate(market,news,mode,start,end,fee=.004,slip=.001,n=100,initial=1000,ro
             return True
         # No rebalance at terminal mark; no final day's future information.
         if d!=end and (not fixed or d==start) and (mode!="A14_weekly" or (d-start).days%7==0):
-            f=feature_cache[day] if feature_cache is not None else features(market,d,news)
-            rank=rankings(f,mode)
+            signal_day=d-timedelta(days=signal_lag)
+            f=feature_cache[signal_day.isoformat()] if feature_cache is not None else features(market,signal_day,news)
+            rank=rankings(f,mode,seed)
             target=rank[:n]
             risk_off=mode=="A07_regime" and f.get("BTCUSDT",{}).get("m30",0)<0
             if risk_off: target=target[:n//2]
@@ -105,7 +106,7 @@ def simulate(market,news,mode,start,end,fee=.004,slip=.001,n=100,initial=1000,ro
         if i>0 and last>0: rets.append(v/last-1)
         last=v
     sd=statistics.stdev(rets) if len(rets)>1 else 0.
-    return {"strategy":mode,"fee_bps":round(fee*10000),"rotation":rotation,"min_order":min_order,"target_positions":n,"final":last,"return_pct":(last/initial-1)*100,
+    return {"strategy":mode,"fee_bps":round(fee*10000),"rotation":rotation,"min_order":min_order,"signal_lag":signal_lag,"seed":seed,"target_positions":n,"final":last,"return_pct":(last/initial-1)*100,
             "drawdown_pct":dd*100,"sharpe_zero_rf":statistics.mean(rets)/sd*math.sqrt(365) if sd else None,
             "fees":round(fees,6),"slippage":round(slippage,6),"trades":trades,"turnover":round(turnover,6),
             "stale_impairments":impairments,"average_positions":statistics.mean(p["positions"] for p in curve),
