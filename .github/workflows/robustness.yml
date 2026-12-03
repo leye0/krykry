@@ -1,0 +1,119 @@
+name: Falsify top formula finalists
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/robustness.yml','krykry/robustness.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-pages
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore frozen inputs from GitHub storage only
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - name: Restore completed formula results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47162853411 -R "$GITHUB_REPOSITORY" -n formula-results -D "$RUNNER_TEMP/formulas"
+          for file in formulas.json formula-screen.json; do
+            found=$(find "$RUNNER_TEMP/formulas" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - name: Audit locked strategies with matched random controls and perturbations
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.robustness
+      - name: Verify complete audit
+        run: |
+          python -c 'import json; a=json.load(open("site/robustness.json")); assert a["completed"]==a["planned"]==len(a["rows"]); print("AUDIT VERIFIED",a["completed"])'
+      - name: Preserve existing one-year dashboard results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n research-results -D "$RUNNER_TEMP/previous"
+          for file in results.json audit.json risk.json; do
+            found=$(find "$RUNNER_TEMP/previous" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - name: Preserve existing multi-year benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47157115370 -R "$GITHUB_REPOSITORY" -n multiyear-results -D "$RUNNER_TEMP/multi"
+          found=$(find "$RUNNER_TEMP/multi" -type f -name multiyear.json -print -quit)
+          test -n "$found"
+          cp "$found" site/multiyear.json
+      - name: Preserve previous seed benchmark
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47160310116 -R "$GITHUB_REPOSITORY" -n seed-results -D "$RUNNER_TEMP/seeds"
+          for file in seeds.json seed-screen.json; do
+            found=$(find "$RUNNER_TEMP/seeds" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robustness-results
+          path: site/robustness.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: research
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
