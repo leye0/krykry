@@ -24,3 +24,8 @@ class HybridTests(unittest.TestCase):
         r=run(p,e,np.zeros_like(p),e,0,np.ones(6,bool),0,5,"btc80_shock20")
         self.assertGreater(r["curve"][-1],1700)
         self.assertEqual(r["trades"],1)
+    def test_due_at_end_is_sold(self):
+        p=np.full((4,2),10.);e=np.zeros_like(p,bool);e[0,1]=True
+        r=engine(p,e,np.zeros_like(p),np.zeros_like(e),0,np.zeros(4,bool),0,3,mode="alt")
+        self.assertEqual(r["alt_sells"],1)
+        self.assertAlmostEqual(r["curve"][-1],900+100*COST)

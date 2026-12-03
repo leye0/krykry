@@ -43,10 +43,10 @@ def engine(op,events,score,forced,btc,btc_gate,start,end,capital=1000.,mode="dyn
             if j!=btc:due[j]=i+3
             if trace:log.append([i,int(j),"buy",float(stake),int(due[j])])
             return True
+        sell_mask=held&((due>=0)&((due<=i)|forced[i]))
+        sell_mask[btc]=i<end and held[btc] and not btc_gate[i]
+        for j in np.flatnonzero(sell_mask&quoted):sell(j)
         if i<end:
-            sell_mask=held&((due>=0)&((due<=i)|forced[i]))
-            sell_mask[btc]=held[btc] and not btc_gate[i]
-            for j in np.flatnonzero(sell_mask&quoted):sell(j)
             # BTC may absorb newly released cash; no daily target rebalancing.
             if mode in ("btc","dynamic") and btc_gate[i] and quoted[btc] and cash>=MINIMUM*(1+fee):
                 if mode=="dynamic" or qty[btc]==0:buy(btc,cash)
@@ -130,6 +130,6 @@ def main():
         for r in rows:r["paired_btc_gain"]=float(np.median([p["final"]-q["final"] for p,q in zip(r["phases"],btcrow["phases"])]))
         periods.append({"start":str(first),"end":str(end),"rows":rows})
         print("HYBRID SUMMARY",str(first),json.dumps([{k:v for k,v in r.items() if k!="phases"} for r in rows]),flush=True)
-    save_json(SITE/"shock-hybrid.json",{"periods":periods,"market":meta,"methodology":"Fixed original 90 validated 2025-26 severe shock events, no BTC alt entries. Filter original fresh 2-sigma events for >=3 sigma, >=5% decline in 3 days, >=20M USDT pre-shock mean daily quote volume. Start alt events May 1 2023, hold exactly 3 calendar days to open (earlier known forced delist exit; missing/dust exit retries). 10 positions max, each 10% wallet equity, severity ranking, no same-day reentry, no leverage. Fixed allocations are separate starting capital sleeves, no rebalancing between sleeves; BTC EMA65 +5/-2 or passive benchmark. Dynamic BTC priority invests available cash while gate on, shock buys from available cash otherwise; held shocks finish before proceeds join BTC. Final marked open, no forced liquidation; no new 3-day entries whose exit exceeds endpoint. 3 start offsets, 0.4% fee and 0.1% slip each side, doubled-fee stress. No source downloads. Historical selected subgroup, no holdout. Annual returns marked on January 1 opens; median metrics may refer to different phases."})
+    save_json(SITE/"shock-hybrid.json",{"periods":periods,"market":meta,"methodology":"Fixed original 90 validated 2025-26 severe shock events, no BTC alt entries. Filter original fresh 2-sigma events for >=3 sigma, >=5% decline in 3 days, >=20M USDT pre-shock mean daily quote volume. Start alt events May 1 2023, hold exactly 3 calendar days to open (earlier known forced delist exit; missing/dust exit retries). 10 positions max, each 10% wallet equity, severity ranking, no same-day reentry, no leverage. Fixed allocations are separate starting capital sleeves, no rebalancing between sleeves; BTC EMA65 +5/-2 or passive benchmark. Dynamic BTC priority invests available cash while gate on, shock buys from available cash otherwise; held shocks finish before proceeds join BTC. BTC final marked open, due shocks sold at final open; no forced liquidation of remaining positions; no new 3-day entries whose exit exceeds endpoint. 3 start offsets, 0.4% fee and 0.1% slip each side, doubled-fee stress. No source downloads. Historical selected subgroup, no holdout. Annual returns marked on January 1 opens; median metrics may refer to different phases."})
     print("HYBRID VERIFIED",len(periods)*len(NAMES),"comparisons",round(time.monotonic()-started,2),"seconds",flush=True)
 if __name__=="__main__":main()
