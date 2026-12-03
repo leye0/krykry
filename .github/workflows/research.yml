@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      openrouter_model:
+        description: "Optional OpenRouter model ID for 12 headline probe calls (may incur charges)"
+        required: false
+        type: string
+        default: ""
 permissions:
   contents: read
   pages: write
@@ -26,11 +32,18 @@ jobs:
           path: |
             data/market.json
             data/market-meta.json
-          key: market-archive-v1-2025-12-03-2026-12-03
+          key: market-archive-v2-2025-12-03-2026-12-03
       - if: steps.market.outputs.cache-hit != 'true'
         run: python -m krykry.market
       - run: python -m krykry.news
         timeout-minutes: 20
+        continue-on-error: true
+      - name: Optional bounded OpenRouter probe
+        if: github.event_name == 'workflow_dispatch' && inputs.openrouter_model != ''
+        env:
+          OPENROUTER_MODEL: ${{ inputs.openrouter_model }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -m krykry.llm
         continue-on-error: true
       - run: python -m krykry.backtest
       - uses: actions/upload-artifact@v4
@@ -39,6 +52,7 @@ jobs:
           path: |
             site/results.json
             data/*-meta.json
+            data/llm-probe.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

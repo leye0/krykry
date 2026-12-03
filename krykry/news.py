@@ -5,7 +5,9 @@ from .market import get
 from .settings import DATA, START, END, days
 
 def normalize(a):
-    d=str(a.get("publishedAt") or a.get("pubDate") or a.get("published_at") or a.get("date") or "")[:10]
+    d=str(a.get("pub_date") or a.get("publishedAt") or a.get("pubDate") or a.get("published_at") or a.get("date") or "")[:10]
+    first=str(a.get("first_seen") or "")[:10]
+    if first: d=max(d,first)
     tags=a.get("tickers") or a.get("currencies") or []
     if not isinstance(tags,list): return []
     sent=a.get("sentiment")
@@ -20,10 +22,10 @@ def normalize(a):
 
 def main():
     DATA.mkdir(exist_ok=True)
-    scores=defaultdict(list); seen=set(); success=0; failures=[]; truncated=[]; article_count=0; covered=set()
+    scores=defaultdict(list); seen=set(); success=0; failures=[]; truncated=[]; article_count=0; covered=set(); sample=[]; with_first_seen=0
     for d in days(START,END):
         try:
-            obj=json.loads(get("https://cryptocurrency.cv/api/archive?"+urllib.parse.urlencode({"date":d,"limit":100})))
+            obj=json.loads(get("https://cryptocurrency.cv/api/archive?"+urllib.parse.urlencode({"start_date":d,"end_date":d,"limit":100})))
             items=obj.get("articles",obj.get("data",[]))
             if isinstance(items,dict): items=items.get("articles",[])
             if not isinstance(items,list): raise ValueError("unknown schema")
@@ -34,9 +36,12 @@ def main():
                 ident=a.get("id") or a.get("url") or a.get("link") or a.get("title")
                 if not ident or str(ident) in seen: continue
                 seen.add(str(ident)); article_count+=1
+                if a.get("first_seen"): with_first_seen+=1
                 for dd,s,v in normalize(a):
-                    if dd==d:
+                    if d<=dd<=END.isoformat():
                         scores[(dd,s)].append(v); covered.add(dd)
+                        if len(sample)<12 and a.get("title"):
+                            sample.append({"date":dd,"ticker":s[:-4],"title":str(a["title"])[:500]})
         except Exception as e:
             failures.append({"date":d,"type":type(e).__name__})
             if success==0 and len(failures)>=5: break
@@ -44,7 +49,8 @@ def main():
     result={}
     for (d,s),vs in scores.items(): result.setdefault(d,{})[s]=sum(vs)/len(vs)
     meta={"successful_days":success,"scored_days":len(covered),"articles":article_count,"failures":failures,
-          "possibly_truncated_days":truncated,"source":"cryptocurrency.cv archive, provider labels","first_seen_verified":False}
+          "possibly_truncated_days":truncated,"source":"cryptocurrency.cv archive, provider labels","articles_with_first_seen":with_first_seen,"first_seen_verified":False}
+    (DATA/"headline-sample.json").write_text(json.dumps(sample))
     (DATA/"news.json").write_text(json.dumps(result))
     (DATA/"news-meta.json").write_text(json.dumps(meta,indent=2))
     print("News days with score:",len(covered))

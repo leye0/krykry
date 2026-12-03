@@ -2,6 +2,7 @@ import unittest
 from datetime import date,timedelta
 from krykry.backtest import simulate,features,rankings
 from krykry.settings import days
+from krykry.news import normalize
 
 class Backtest(unittest.TestCase):
     def setUp(self):
@@ -24,6 +25,9 @@ class Backtest(unittest.TestCase):
     def test_news_ties(self):
         f=features(self.market,self.start,{})
         self.assertEqual(rankings(f,"A04_news"),sorted(f))
+    def test_news_first_seen(self):
+        a={"pub_date":"2025-12-03T00:00:00Z","first_seen":"2025-12-04T00:00:00Z","tickers":["BTC"],"sentiment":{"label":"positive"}}
+        self.assertEqual(normalize(a),[("2025-12-04","BTCUSDT",1)])
     def test_stale_mark(self):
         for d in days(self.start+timedelta(days=1),self.end):
             del self.market["BTCUSDT"][d]
