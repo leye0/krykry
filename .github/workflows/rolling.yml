@@ -1,0 +1,164 @@
+name: Rolling brute-force formula rediscovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rolling.yml','krykry/rolling.py','tests/test_rolling.py','site/rolling.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-rolling
+  cancel-in-progress: false
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [no_btc, btc_cap5, free, dynamic_exposure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore frozen inputs from GitHub storage only
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - uses: actions/cache/restore@v4
+        id: scores
+        with:
+          path: rolling-output
+          key: rolling-v12-15746769874-${{ matrix.family }}-${{ hashFiles('krykry/rolling.py','krykry/formulas.py','krykry/evolution.py','krykry/signals.py','krykry/multiyear.py') }}
+      - name: Compute all completed weekly labels
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+          FAMILY: ${{ matrix.family }}
+        run: python -m krykry.rolling "$FAMILY"
+      - uses: actions/cache/save@v4
+        if: steps.scores.outputs.cache-hit != 'true'
+        with:
+          path: rolling-output
+          key: rolling-v12-15746769874-${{ matrix.family }}-${{ hashFiles('krykry/rolling.py','krykry/formulas.py','krykry/evolution.py','krykry/signals.py','krykry/multiyear.py') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rolling-${{ matrix.family }}
+          path: rolling-output/
+          if-no-files-found: error
+  publish:
+    needs: screen
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Restore frozen inputs from GitHub storage only
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - name: Restore previous complete dashboard datasets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in "47147208033:research-results" "47157115370:multiyear-results" "47160310116:seed-results" "47162853411:formula-results" "47168746448:robustness-results" "47169489904:phase-results" "47171984337:signal-results" "47173033489:evolution-results" "47174659137:adaptive-results"; do
+            id=${pair%%:*}; name=${pair#*:}
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$name" -D "$RUNNER_TEMP/$name"
+          done
+          for file in results.json audit.json risk.json multiyear.json seeds.json seed-screen.json formulas.json formula-screen.json robustness.json phases.json phase-screen-no_btc.json phase-screen-btc_cap5.json phase-screen-free.json phase-screen-low_correlation.json phase-screen-dynamic_exposure.json signals.json signal-screen-1.json signal-screen-3.json signal-screen-7.json signal-screen-14.json signal-screen-30.json evolution.json evolution-screen-no_btc.json evolution-screen-btc_cap5.json evolution-screen-free.json evolution-screen-dynamic_exposure.json adaptive.json; do
+            found=$(find "$RUNNER_TEMP" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rolling-*
+          path: rolling-artifacts
+      - name: Rescreen each rolling window and execute exact portfolios
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.rolling combine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rolling-results
+          path: site/rolling.json
+          if-no-files-found: error
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency:
+      group: krykry-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
