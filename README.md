@@ -79,3 +79,6 @@ Reproduction des phases global1 30/90/365 avec matrices originales, calcul scala
 
 ## V1.3 — diversification et validation locale
 Même univers de 20 000 formules, au moins dix positions cibles (maximum 10 % chacune), comparaison cap seul vs garde de liquidité 1M et quatre exclusions Binance connues dès le 18 février 2025. Catalogue de delisting partiel. Fenêtres 90/180/365, top cinq, filtre global vs shortlist de 100 avec validation locale 42 jours purgée; cash si scores non positifs. 12 variantes, sept phases, 12 contrôles aléatoires appariés par phase, stress frais, pas de nouvelle acquisition. Pas de preuve prospective. Voir defensive.html.
+
+## V1.4 — cartographie et oracle
+Deux laboratoires séparés. Inventaire des rendements par cohorte de départ, prix final manquant explicitement distingué, références achat-conservation causales. Oracle volontairement rétrospectif 7/30/90 jours, trois contraintes de risque futur, maximum 10% cible par actif. Régression ridge imitant les choix oracle sur 2023–24 seulement, test 2025–26 avec contrôles aléatoire, momentum, liquidité et BTC. Aucun nouveau fournisseur. Voir opportunity.html et oracle.html. L'oracle ne constitue pas un plafond mathématique ni une stratégie exploitable.
