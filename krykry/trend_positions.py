@@ -42,7 +42,7 @@ def simulate(op,eligible,gate,score,forced,start,end,mode,n=10,fee=FEE,trace=Fal
                 candidates=gate[i]&~previous
             else:
                 candidates=gate[i]
-            ok=eligible[i]&quoted&candidates&~forced[i]&(qty==0)
+            ok=eligible[i]&quoted&candidates&~forced[i]&(qty==0)&~held
             ids=np.flatnonzero(ok);ids=ids[np.lexsort((ids,-score[i,ids]))]
             slots=n-int(np.count_nonzero(qty))
             # Entry stake = 1/n of current marked equity, no renormalizing or selling winners.
