@@ -15,10 +15,12 @@ SELECTORS=("liquid","momentum30","lowvol","lowvol_mom","quiet_breakout","news_mo
 MODES=("fresh","active")
 PHASES=(0,3,6)
 
-def simulate(op,eligible,gate,score,forced,start,end,mode,n=10,fee=FEE,trace=False):
+def simulate(op,eligible,gate,score,forced,start,end,mode,n=10,fee=FEE,trace=False,stake_fraction=None):
     """Current open execution; signal arrays already lagged. Fixed units until exit.
     Cap at entry only; winning positions may grow above 1/n. No synthetic sale on missing prices.
     """
+    fraction=1/n if stake_fraction is None else stake_fraction
+    if not 0<fraction<=1:raise ValueError('invalid entry stake')
     m=op.shape[1];cash=1000.;qty=np.zeros(m);marks=np.zeros(m);stale=np.zeros(m,dtype=int)
     pending=np.zeros(m,bool);basis=np.zeros(m);peak=1000.;dd=0.;fees=slip=turnover=0.
     buys=sells=winning=0;closed_pnl=0.;exposure=[];curve=[];counts=[];events=[];skipped=0
@@ -47,7 +49,7 @@ def simulate(op,eligible,gate,score,forced,start,end,mode,n=10,fee=FEE,trace=Fal
             slots=n-int(np.count_nonzero(qty))
             # Entry stake = 1/n of current marked equity, no renormalizing or selling winners.
             for j in ids[:max(0,slots)]:
-                stake=min(equity/n,cash);gross=stake/(1+fee)
+                stake=min(equity/n if stake_fraction is None else equity*fraction,cash);gross=stake/(1+fee)
                 if gross<MINIMUM:break
                 cost=gross*fee;q=gross/(px[j]*(1+SLIP));cash-=gross+cost
                 qty[j]=q;basis[j]=gross+cost;marks[j]=px[j];stale[j]=0
