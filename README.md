@@ -82,3 +82,6 @@ Même univers de 20 000 formules, au moins dix positions cibles (maximum 10 % ch
 
 ## V1.4 — cartographie et oracle
 Deux laboratoires séparés. Inventaire des rendements par cohorte de départ, prix final manquant explicitement distingué, références achat-conservation causales. Oracle volontairement rétrospectif 7/30/90 jours, trois contraintes de risque futur, maximum 10% cible par actif. Régression ridge imitant les choix oracle sur 2023–24 seulement, test 2025–26 avec contrôles aléatoire, momentum, liquidité et BTC. Aucun nouveau fournisseur. Voir opportunity.html et oracle.html. L'oracle ne constitue pas un plafond mathématique ni une stratégie exploitable.
+
+## Corpus de recherche
+[Corpus documenté et indexé](docs/corpus/README.md) : sources, mécanismes, hypothèses, données, contradictions et protocole commun. Recherche exploratoire, aucune rentabilité validée.

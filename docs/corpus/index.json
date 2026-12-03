@@ -1,0 +1,802 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-03",
+  "source_status": "bibliographic and abstract-level triage, not full-text extraction",
+  "sources": [
+    {
+      "id": "A01",
+      "title": "Common Risk Factors in Cryptocurrency",
+      "date": "2022",
+      "type": "article",
+      "url": "https://doi.org/10.1111/jofi.13119",
+      "access": "abstract vérifié",
+      "group": "factors",
+      "finding": "Facteurs marché, taille, momentum; dix caractéristiques long-short expliquées par ces facteurs.",
+      "inspiration": "Distinguer exposition systématique et alpha; taille = capitalisation historique, non volume.",
+      "requirements": "Capitalisations point-in-time et rendements ajustés des retraits; jambes long et short séparées.",
+      "hypotheses": [
+        "H01",
+        "H02"
+      ]
+    },
+    {
+      "id": "A02",
+      "title": "Up or down? Short-term reversal, momentum, and liquidity effects",
+      "date": "2021",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1057521921002349",
+      "access": "résumé vérifié",
+      "group": "factors",
+      "finding": "Le dernier rendement journalier prédit un retournement pour les moins liquides et une continuation pour les plus négociables.",
+      "inspiration": "Interaction signe × liquidité; ne pas fusionner les populations.",
+      "requirements": "Cours/volume décalés; définition exacte des tris à extraire du texte intégral.",
+      "hypotheses": [
+        "H02"
+      ]
+    },
+    {
+      "id": "A03",
+      "title": "Cross-cryptocurrency return predictability",
+      "date": "2024",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0165188924000551",
+      "access": "résumé et détails accessibles",
+      "group": "propagation",
+      "finding": "Rendements retardés des autres cryptos prédictifs; LASSO adaptatif et PCA, portefeuilles long-short minute.",
+      "inspiration": "Construire un graphe orienté retardé, contrôler BTC et facteur commun.",
+      "requirements": "Minutes synchronisées, spreads et latence; expérience quotidienne seulement inspirée.",
+      "hypotheses": [
+        "H03"
+      ]
+    },
+    {
+      "id": "A04",
+      "title": "A seesaw effect in the cryptocurrency market",
+      "date": "2024",
+      "type": "article",
+      "url": "https://doi.org/10.1016/j.jempfin.2023.101428",
+      "access": "résumé vérifié",
+      "group": "propagation",
+      "finding": "Prédictibilité intrajournalière croisée négative; stratégie LASSO rapportée profitable après coûts.",
+      "inspiration": "Tester signes positifs et négatifs séparément; ne pas présumer une diffusion positive.",
+      "requirements": "Minutes, univers historique, coûts exécutables; fenêtres de l'article à vérifier.",
+      "hypotheses": [
+        "H03"
+      ]
+    },
+    {
+      "id": "A05",
+      "title": "Machine learning and the cross-section of cryptocurrency returns",
+      "date": "2024",
+      "type": "article",
+      "url": "https://doi.org/10.1016/j.irfa.2024.103244",
+      "access": "résumé vérifié",
+      "group": "factors",
+      "finding": "Les gains de complexité sont limités; prix, alpha passé, illiquidité et momentum figurent parmi les caractéristiques utiles.",
+      "inspiration": "Comparer modèle linéaire parcimonieux aux non-linéaires et aux tris.",
+      "requirements": "Définitions originales, univers, alpha, prix et liquidité; pas de reproduction exacte sans méthodes.",
+      "hypotheses": [
+        "H01",
+        "H04"
+      ]
+    },
+    {
+      "id": "A06",
+      "title": "Cross-sectional interactions in cryptocurrency returns",
+      "date": "2025",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1057521924007415",
+      "access": "résumé vérifié",
+      "group": "factors",
+      "finding": "Interactions particulièrement fortes entre liquidité, risque et rendements passés.",
+      "inspiration": "Doubles tris prédéfinis plutôt que millions de conjonctions.",
+      "requirements": "Caractéristiques originales; contrôler le nombre de tests et les coûts.",
+      "hypotheses": [
+        "H02",
+        "H04"
+      ]
+    },
+    {
+      "id": "A07",
+      "title": "Cryptocurrency anomalies and economic constraints",
+      "date": "2024",
+      "type": "article",
+      "url": "https://doi.org/10.1016/j.irfa.2024.103218",
+      "access": "résumé vérifié",
+      "group": "validation",
+      "finding": "Les contraintes économiques modifient la prédictibilité des rendements.",
+      "inspiration": "Filtrer les conclusions par liquidité, capacité, coûts, jambes accessibles.",
+      "requirements": "Extraire précisément les filtres et l'univers de l'article.",
+      "hypotheses": [
+        "H01",
+        "H10"
+      ]
+    },
+    {
+      "id": "A08",
+      "title": "Survivorship and Delisting Bias in Cryptocurrency Markets",
+      "date": "2022",
+      "type": "working paper",
+      "url": "https://ssrn.com/abstract=4287573",
+      "access": "résumé vérifié",
+      "group": "validation",
+      "finding": "Après correction, taille moins forte; momentum et bêta ne montrent plus la relation positive initiale.",
+      "inspiration": "Ne pas confondre une paire disparue avec une perte intégrale; tester les hypothèses de récupération.",
+      "requirements": "Identité token/paire, événements datés, prix et produits réellement récupérables.",
+      "hypotheses": [
+        "H02",
+        "H10"
+      ]
+    },
+    {
+      "id": "A09",
+      "title": "Crypto carry",
+      "date": "2023",
+      "type": "working paper BIS",
+      "url": "https://www.bis.org/publications/working-paper-1087-crypto-carry",
+      "access": "résumé vérifié",
+      "group": "derivatives",
+      "finding": "Basis futures-spot variable; carry élevé associé à des chutes futures.",
+      "inspiration": "Tester carry comme indicateur de risque et, séparément, stratégie couverte.",
+      "requirements": "Spot et futures synchronisés, échéance, marge, financement et coûts.",
+      "hypotheses": [
+        "H07"
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Cross-listings of blockchain-based tokens",
+      "date": "2021",
+      "type": "article",
+      "url": "https://doi.org/10.1007/s10203-021-00323-0",
+      "access": "page article vérifiée",
+      "group": "events",
+      "finding": "250 événements, 135 tokens ICO, rendement anormal moyen de 6,51 % le jour de la cotation.",
+      "inspiration": "Séparer annonce, ouverture de marché et hausse déjà réalisée.",
+      "requirements": "Annonces horodatées, autres venues, premier prix exécutable et témoins.",
+      "hypotheses": [
+        "H06"
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Order flow analysis of cryptocurrency markets",
+      "date": "2019",
+      "type": "article",
+      "url": "https://doi.org/10.1007/s42521-019-00007-w",
+      "access": "résumé vérifié",
+      "group": "microstructure",
+      "finding": "Le déséquilibre des transactions explique mieux les variations contemporaines que le déséquilibre agrégé des ordres.",
+      "inspiration": "Prédiction retardée à tester; relation simultanée ne suffit pas.",
+      "requirements": "Trades signés, quotes, spread, latence, carnet pour OFI.",
+      "hypotheses": [
+        "H08"
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "Crypto factor zoo (.Zip)",
+      "date": "2026",
+      "type": "article + données",
+      "url": "https://doi.org/10.1016/j.irfa.2026.105137",
+      "access": "résumé et catalogue données vérifiés",
+      "group": "factors",
+      "finding": "36 facteurs construits sur janvier 2018–juillet 2024; compression et sensibilité aux coûts.",
+      "inspiration": "Référence externe; comparer les séries et les définitions avant de les reproduire.",
+      "requirements": "Données CC0 https://doi.org/10.18150/IIVQQE ; catalogue: 75 variables, 327 observations. Fichier non téléchargé ni inspecté.",
+      "hypotheses": [
+        "H01",
+        "H10"
+      ]
+    },
+    {
+      "id": "A13",
+      "title": "Predictability on the Move: The Cryptocurrency Cross-Section",
+      "date": "2026",
+      "type": "prépublication",
+      "url": "https://ssrn.com/abstract=7556359",
+      "access": "notice retrouvée; conclusions détaillées à revérifier",
+      "group": "validation",
+      "finding": "Le registre antérieur rapporte des difficultés de significativité après correction du data snooping.",
+      "inspiration": "Prendre en compte toute la recherche et non seulement le gagnant.",
+      "requirements": "Lire méthodologie et code avant de reproduire; aucune conclusion définitive.",
+      "hypotheses": [
+        "H10"
+      ]
+    },
+    {
+      "id": "A14",
+      "title": "The Cryptocurrency Trend Factor Revisited",
+      "date": "2026",
+      "type": "prépublication + code annoncé",
+      "url": "https://arxiv.org/abs/2611.01951",
+      "access": "résumé et dépôt vérifiés",
+      "group": "validation",
+      "finding": "Réexamen de cinq affirmations sur CTREND, distinguant prédiction, prime et substitution de facteur.",
+      "inspiration": "Auditer le calcul des indicateurs et leur temporalité; reproduire original et révision.",
+      "requirements": "Code et spécifications: https://zenodo.org/records/23889762 ; inspection à faire.",
+      "hypotheses": [
+        "H05",
+        "H10"
+      ]
+    },
+    {
+      "id": "A15",
+      "title": "Risks and Returns of Cryptocurrency",
+      "date": "2018/2021",
+      "type": "working paper / article",
+      "url": "https://www.nber.org/papers/w24877",
+      "access": "résumé vérifié",
+      "group": "attention",
+      "finding": "Momentum temporel et proxys d'attention prédisent les rendements dans l'échantillon des auteurs.",
+      "inspiration": "Mesurer attention distinctement du sentiment et de la hausse récente.",
+      "requirements": "Attention historique horodatée, rendements, contrôle volume et momentum.",
+      "hypotheses": [
+        "H05",
+        "H09"
+      ]
+    },
+    {
+      "id": "A16",
+      "title": "Agentic AI Nowcasting",
+      "date": "2026",
+      "type": "prépublication à vérifier",
+      "url": "https://ssrn.com/abstract=7231679",
+      "access": "hérité du registre; source non revérifiée",
+      "group": "attention",
+      "finding": "Piste de scores web prospectifs; détails et identification à confirmer.",
+      "inspiration": "Prédictions réellement archivées avant observation; éviter connaissance rétrospective du LLM.",
+      "requirements": "Collecte prospective et journal des sources/prompts; pas de résultats citables à ce stade.",
+      "hypotheses": [
+        "H09"
+      ]
+    },
+    {
+      "id": "A17",
+      "title": "Trading and arbitrage in cryptocurrency markets",
+      "date": "2020",
+      "type": "article",
+      "url": "https://dspace.mit.edu/entities/publication/7f91bfb5-ba77-4d0e-9c79-ec75e104e6cc",
+      "access": "notice vérifiée",
+      "group": "microstructure",
+      "finding": "Écarts de prix récurrents entre marchés et composantes commune/idiosyncratique des flux.",
+      "inspiration": "Mesurer la segmentation et la friction de transfert, pas arbitrer un prix non exécutable.",
+      "requirements": "Quotes multivenues simultanées, devises, soldes prépositionnés, frais, risques.",
+      "hypotheses": [
+        "H08",
+        "H11"
+      ]
+    },
+    {
+      "id": "A18",
+      "title": "Crypto Wash Trading",
+      "date": "2022/2023",
+      "type": "working paper / article",
+      "url": "https://www.nber.org/papers/w30783",
+      "access": "résumé vérifié",
+      "group": "validation",
+      "finding": "Les auteurs estiment une part importante de faux volumes sur les exchanges non régulés étudiés.",
+      "inspiration": "Volume rapporté n'est pas nécessairement profondeur ni demande réelle.",
+      "requirements": "Trades, qualité venue, spreads et profondeur; ne pas extrapoler l'estimation à Binance.",
+      "hypotheses": [
+        "H10"
+      ]
+    },
+    {
+      "id": "A19",
+      "title": "Intraday return predictability in cryptocurrency markets: momentum, reversal, or both",
+      "date": "2022",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1062940822000833",
+      "access": "résumé vérifié",
+      "group": "propagation",
+      "finding": "Motifs intrajournaliers BTC varient selon sauts, liquidité, annonces FOMC et périodes.",
+      "inspiration": "Tester états de marché séparément avec événements observables avant décision.",
+      "requirements": "Minutes, calendrier annonces, rendements et volume.",
+      "hypotheses": [
+        "H03",
+        "H06"
+      ]
+    },
+    {
+      "id": "A20",
+      "title": "Tokenomics: Dynamic Adoption and Valuation",
+      "date": "2020",
+      "type": "working paper / modèle théorique",
+      "url": "https://www.nber.org/papers/w27222",
+      "access": "résumé vérifié",
+      "group": "onchain",
+      "finding": "Modèle de valorisation avec adoption endogène et externalités de réseau.",
+      "inspiration": "Hypothèse: évolution de l'usage peut être informative au-delà du prix.",
+      "requirements": "Adresses actives, activité économique, offre et catégories historiques; le modèle ne prouve pas une stratégie.",
+      "hypotheses": [
+        "H12"
+      ]
+    },
+    {
+      "id": "A21",
+      "title": "Risk factors in cryptocurrency pricing",
+      "date": "2025",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1057521925004764",
+      "access": "résumé vérifié",
+      "group": "onchain",
+      "finding": "Onze familles de facteurs incluant offre, activité réseau, technologie et attention.",
+      "inspiration": "Élargir l'espace informationnel au-delà des indicateurs techniques.",
+      "requirements": "Données spécifiques aux tokens à date; définitions exactes à extraire.",
+      "hypotheses": [
+        "H01",
+        "H12"
+      ]
+    },
+    {
+      "id": "A22",
+      "title": "Predictability of funding rates",
+      "date": "2026",
+      "type": "article",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1057521926003911",
+      "access": "résumé vérifié",
+      "group": "derivatives",
+      "finding": "Modèle DAR annoncé supérieur à la prévision naïve du funding BTC Binance/Bybit.",
+      "inspiration": "Prévoir d'abord le taux payé, non le rendement du token.",
+      "requirements": "Funding réalisé/annoncé, horaires, baseline persistance et coûts de couverture.",
+      "hypotheses": [
+        "H07"
+      ]
+    },
+    {
+      "id": "A23",
+      "title": "Anatomy of a Crypto Cascade",
+      "date": "2026",
+      "type": "prépublication",
+      "url": "https://ssrn.com/abstract=6579278",
+      "access": "résumé vérifié",
+      "group": "derivatives",
+      "finding": "Étude du crash octobre 2025: futures, basis, mark et volume montrent des divergences.",
+      "inspiration": "Détection de stress, pas généralisation à partir d'un crash.",
+      "requirements": "Spot/perp/mark minute, liquidations; autres crises et fenêtres témoins.",
+      "hypotheses": [
+        "H07",
+        "H13"
+      ]
+    },
+    {
+      "id": "A24",
+      "title": "Order flow and cryptocurrency returns",
+      "date": "2026",
+      "type": "article",
+      "url": "https://doi.org/10.1016/j.finmar.2026.101047",
+      "access": "résumé vérifié",
+      "group": "microstructure",
+      "finding": "Compare prédiction nulle, transitoire et persistante à partir de flux; régressions et ML.",
+      "inspiration": "Test d'horizons et de persistance, coûts d'arbitrage comme modérateurs.",
+      "requirements": "Flux retardés, définition originale et périodes à extraire.",
+      "hypotheses": [
+        "H08"
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "Dual Signal Trend Sentinel",
+      "date": "2026",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/algotrading/comments/1qgcq2h/",
+      "access": "publication retrouvée, revendication non auditée",
+      "group": "factors",
+      "finding": "EMA 65 jours; rendement annualisé revendiqué de 65,92 %, 53 transactions selon registre.",
+      "inspiration": "Approximation à hystérésis, pas reproduction du code privé.",
+      "requirements": "BTC quotidien; seuils privés, concentration des gains et comparaison buy-and-hold.",
+      "hypotheses": [
+        "H05"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "400 000 stratégies crypto",
+      "date": "2026",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/Daytrading/comments/1xx3xkr/",
+      "access": "publication retrouvée, résultats non auditables ici",
+      "group": "validation",
+      "finding": "Recherche massive; l'auteur rapporte des difficultés à obtenir un edge directionnel.",
+      "inspiration": "Étudier magnitude et limites de l'optimisation; conserver les échecs.",
+      "requirements": "Protocole complet et exécutions non vérifiés; ne pas reprendre les résultats comme faits.",
+      "hypotheses": [
+        "H10",
+        "H13"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Crypto Strategy Graveyard",
+      "date": "2026",
+      "type": "Reddit + GitHub",
+      "url": "https://www.reddit.com/r/algotradingcrypto/comments/1xmtp8s/",
+      "access": "publication retrouvée, code non inspecté",
+      "group": "validation",
+      "finding": "748 stratégies et autopsies annoncées; https://github.com/CacheCarti/Crypto-Strategies",
+      "inspiration": "Corpus de contre-exemples et tests de robustesse, non bibliothèque de profits.",
+      "requirements": "Vérifier licence, commit, fichiers et protocole avant réutilisation.",
+      "hypotheses": [
+        "H10"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Volume, OI, funding et amplitude",
+      "date": "2026",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/algotradingcrypto/comments/1xhg9v3/",
+      "access": "hérité du registre; source non revérifiée",
+      "group": "derivatives",
+      "finding": "Affirmation que l'amplitude est mieux prévisible que le signe.",
+      "inspiration": "Cibles séparées volatilité / direction / downside.",
+      "requirements": "OI, funding, volume normalisé selon heure; aucune rentabilité vérifiée.",
+      "hypotheses": [
+        "H13"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Order book imbalance bot",
+      "date": "2025",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/algotrading/comments/1pgsphr/",
+      "access": "hérité du registre; source non revérifiée",
+      "group": "microstructure",
+      "finding": "Hypothèse de régime OFI et exécution limit.",
+      "inspiration": "Tester adverse selection et probabilité de fill.",
+      "requirements": "Carnets, trades, queue, latence; aucun résultat établi.",
+      "hypotheses": [
+        "H08"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Listing announcements",
+      "date": "2025",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/CryptoCurrency/comments/1irj4yy/",
+      "access": "hérité du registre; source non revérifiée",
+      "group": "events",
+      "finding": "Surveillance des annonces et achat sur venue préexistante.",
+      "inspiration": "Événement observable vs prix déjà déplacé; test de latence.",
+      "requirements": "Autres venues, timestamps et exécution; contre-exemple https://www.reddit.com/r/CryptoCurrency/comments/pf5008/ à vérifier.",
+      "hypotheses": [
+        "H06"
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Funding carry measurement",
+      "date": "2026",
+      "type": "Reddit",
+      "url": "https://www.reddit.com/r/CryptoMarkets/comments/1ve6jqg/",
+      "access": "hérité du registre; source non revérifiée",
+      "group": "derivatives",
+      "finding": "Registre rapporte une expérience courte où coûts annulent le carry.",
+      "inspiration": "Calculer revenu net des deux jambes et duration minimale.",
+      "requirements": "Données et exécutions originales non vérifiées.",
+      "hypotheses": [
+        "H07"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Dépôts indépendants et postmortems",
+      "date": "date non établie",
+      "type": "GitHub",
+      "url": "https://github.com/EstebanSP23/crypto_systematic_research",
+      "access": "hérité du registre; code non inspecté",
+      "group": "validation",
+      "finding": "Pistes complémentaires https://github.com/zwmjj/funding-rate-arb et https://github.com/francisx1999/crypto-trading-bot-postmortem.",
+      "inspiration": "Examiner les implémentations et les erreurs avant toute adaptation.",
+      "requirements": "Licence, SHA, tests, dépendances, résultats; aucun code importé.",
+      "hypotheses": [
+        "H07",
+        "H10"
+      ]
+    },
+    {
+      "id": "K01",
+      "title": "Audit KryKry V1.2",
+      "date": "2026",
+      "type": "expérience interne",
+      "url": "https://leye0.github.io/krykry/rolling-audit.html",
+      "access": "résultats du workflow vérifiés auparavant",
+      "group": "validation",
+      "finding": "30j: 1,04 USDT, labels concordants; concentration et cotations manquantes.",
+      "inspiration": "Réconcilier prix, poids, frais, capital avant toute interprétation.",
+      "requirements": "Registre d'événements exhaustif absent; valorisation manquante incertaine.",
+      "hypotheses": [
+        "H10"
+      ]
+    },
+    {
+      "id": "K02",
+      "title": "KryKry V1.3 diversification et validation",
+      "date": "2026",
+      "type": "expérience interne",
+      "url": "https://leye0.github.io/krykry/defensive.html",
+      "access": "résultats du workflow vérifiés auparavant",
+      "group": "validation",
+      "finding": "Meilleure médiane 854,67 USDT, exposition cible 9,15%; aucune variante médiane profitable.",
+      "inspiration": "Comparer à exposition identique et à liquidités; ne pas confondre réduction de risque et alpha.",
+      "requirements": "Sept phases chevauchantes non indépendantes; même historique déjà étudié.",
+      "hypotheses": [
+        "H10"
+      ]
+    },
+    {
+      "id": "K03",
+      "title": "KryKry V1.4 inventaire et oracle",
+      "date": "2026",
+      "type": "expérience interne",
+      "url": "https://leye0.github.io/krykry/oracle.html",
+      "access": "résultats du workflow vérifiés auparavant",
+      "group": "oracle",
+      "finding": "Occasions historiques considérables; imitation non rentable; oracle sans impact de marché.",
+      "inspiration": "Distinguer signal de volatilité, direction, capacité et décisions futures interdites.",
+      "requirements": "Étiquettes oracle seulement en recherche; pas de rendement réalisable attribué à l'oracle.",
+      "hypotheses": [
+        "H14"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H01",
+      "title": "Facteurs et rendement résiduel",
+      "group": "factors",
+      "availability": "partiel",
+      "sources": [
+        "A01",
+        "A05",
+        "A12",
+        "A21"
+      ],
+      "method": "Calculer rendement de marché équipondéré sur univers disponible; bêta sur 90 jours antérieurs, résidu futur. Tris quintiles de momentum 7/30/90 préfixés. Taille seulement lorsque capitalisation disponible.",
+      "metrics": "Moyenne résiduelle top moins bottom, long top vs marché et cash; régression par date.",
+      "reject": "Absence d'effet stable ou jambe longue non rentable net; taille non testable sans cap.",
+      "data": "Daily OHLC volume; capitalisation historique pour taille; benchmark factor zoo",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H02",
+      "title": "Retournement conditionnel à la liquidité",
+      "group": "factors",
+      "availability": "existant",
+      "sources": [
+        "A02",
+        "A06",
+        "A08"
+      ],
+      "method": "Au close t: rendement close-close 1j et moyenne volume quote 30j strictement passée; terciles liquidité, quintiles rendement dans chaque tercile. Entrée open t+1, sortie open t+2, frais.",
+      "metrics": "Interaction entre pente de rendement et liquidité; top/bottom, long et cash; comparer sensibilité cotations manquantes.",
+      "reject": "Signes contraires à l'hypothèse, effet absent net, ou dépendant des seules disparitions.",
+      "data": "Daily open close volume; ledger delisting partiel",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H03",
+      "title": "Transmission retardée entre cryptos",
+      "group": "propagation",
+      "availability": "partiel",
+      "sources": [
+        "A03",
+        "A04",
+        "A19"
+      ],
+      "method": "Construire rendements retardés et résidus BTC; graphe par corrélation décalée estimé en fenêtre passée; ridge/LASSO vs BTC seul, persistance et zéro. Tester daily comme pilote distinct des minutes.",
+      "metrics": "IC par date, MAE, top-bottom futur; coût des rotations; comparer signe des coefficients par bloc.",
+      "reject": "Pas de valeur incrémentale hors bloc ou coût supérieur au spread; pas de conclusion minute à partir du daily.",
+      "data": "Daily existant; minutes synchronisées à acquérir une fois si justifié",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H04",
+      "title": "Complexité et interactions",
+      "group": "factors",
+      "availability": "existant",
+      "sources": [
+        "A05",
+        "A06"
+      ],
+      "method": "Même univers et mêmes cibles pour tris simples, régression ridge, interactions prédéfinies liquidité×momentum et risque×momentum; pas de nouvelle recherche aléatoire.",
+      "metrics": "IC, erreur, rendement net apparié, turnover; évaluer tous les essais.",
+      "reject": "Non-linéaire ne bat pas linéaire ou avantage dépend d'une seule période.",
+      "data": "Features causales existantes",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H05",
+      "title": "Tendance temporelle et hystérésis",
+      "group": "factors",
+      "availability": "existant",
+      "sources": [
+        "A14",
+        "A15",
+        "C01"
+      ],
+      "method": "BTC puis univers liquide: EMA 65j, écart close/EMA; seuils fixés avant calcul (0/0, +2/-2%, +5/-5%); signal au close, exécution open suivant. Comparaison EMA simple.",
+      "metrics": "Rendement net vs buy-and-hold, cash et exposition égale; suppression meilleure transaction; 2025/26 séparés.",
+      "reject": "Effet disparaît après coûts, changement de seuil ou retrait d'une transaction.",
+      "data": "Daily; historique avant 2023 absent, approximation C01",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H06",
+      "title": "Annonces et événements",
+      "group": "events",
+      "availability": "partiel",
+      "sources": [
+        "A10",
+        "A19",
+        "C06"
+      ],
+      "method": "Ledger horodaté de listing/delisting, source officielle et moment connu; fenêtre pré/post, entrée seulement au premier prix exécutable après latence. Événement FOMC séparé.",
+      "metrics": "Rendement anormal vs marché/contrôles appariés, délai 1m/5m/1h/1j si données disponibles.",
+      "reject": "Hausse déjà réalisée avant entrée, absence d'effet net ou biais de couverture.",
+      "data": "News archivées à auditer; annonces et prix multivenues manquants",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H07",
+      "title": "Basis, funding et carry",
+      "group": "derivatives",
+      "availability": "manquant",
+      "sources": [
+        "A09",
+        "A22",
+        "A23",
+        "C07"
+      ],
+      "method": "Séparer prédiction du funding, probabilité de crash et simulation delta-neutre; utiliser basis observable, funding publié, persistance et coût des deux jambes. Pas de levier par défaut en recherche.",
+      "metrics": "Erreur forecast vs persistance, calibration risque, P&L net des jambes avec financement et marge.",
+      "reject": "Revenu brut absorbé par coûts, liquidation, divergence venue ou risque de collatéral.",
+      "data": "Perp, spot, funding, mark/index, frais, marge; acquisition justifiée séparément",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H08",
+      "title": "Flux et microstructure",
+      "group": "microstructure",
+      "availability": "manquant",
+      "sources": [
+        "A11",
+        "A17",
+        "A24",
+        "C05"
+      ],
+      "method": "Trade imbalance = (volume acheteur agressif − vendeur)/(total); OFI distinct des trades. Lags stricts, baselines zéro et retour récent; simulation maker uniquement si données carnet permettent fills.",
+      "metrics": "Prédiction mid futur, spread, adverse selection post-fill, P&L net avec file d'attente et inventaire.",
+      "reject": "Association contemporaine seulement ou disparition après spread/latence/fills.",
+      "data": "Trades signés, bid/ask, carnet L2, timestamps, frais et latence",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H09",
+      "title": "Attention, sentiment et IA prospective",
+      "group": "attention",
+      "availability": "partiel",
+      "sources": [
+        "A15",
+        "A16"
+      ],
+      "method": "Audit du taux de couverture news par actif/date, volume d'articles vs score de sentiment; contrôles prix/volume. LLM uniquement prédictions gelées et horodatées prospectivement, sources archivées.",
+      "metrics": "Gain incrémental IC/erreur, calibration, baseline aucune news et attention brute.",
+      "reject": "Pas de gain au-delà de momentum/volume; informations publiées après décision ou modèle rétrospectivement contaminé.",
+      "data": "News archivées; attention externe et collecte prospective à définir",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H10",
+      "title": "Falsification et validité économique",
+      "group": "validation",
+      "availability": "existant",
+      "sources": [
+        "A07",
+        "A08",
+        "A12",
+        "A13",
+        "A14",
+        "A18",
+        "C02",
+        "C03",
+        "C08",
+        "K01",
+        "K02"
+      ],
+      "method": "Registre de toutes variantes et hashes; vérifier causalité, P&L, missing quotes, frais 40bps et stress 80bps plus slippage. Bootstrap par blocs temporels et correction multiplicité; prospective gelée.",
+      "metrics": "Écart net à contrôles appariés et cash; IC/turnover/DD, intervalles; contribution des 5 meilleures transactions.",
+      "reject": "Aucune preuve en prospective, résultat fragile aux hypothèses économiques, ou divergence arithmétique.",
+      "data": "Snapshots existants, ledger événements, benchmark externe; nouvelle période intacte",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H11",
+      "title": "Segmentation et écarts multivenues",
+      "group": "microstructure",
+      "availability": "manquant",
+      "sources": [
+        "A17"
+      ],
+      "method": "Comparer bid/ask simultanés même actif/quote; calculer écart réellement exécutable avec inventaire préfinancé; mesurer durée et convergence.",
+      "metrics": "Spread net, fréquence, capacité et coût de rééquilibrage.",
+      "reject": "Écarts non exécutables, coûts de transfert ou risques de plateforme supérieurs au gain.",
+      "data": "Quotes synchronisées, frais, balances, réseaux et délais",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H12",
+      "title": "Adoption et offre token",
+      "group": "onchain",
+      "availability": "manquant",
+      "sources": [
+        "A20",
+        "A21"
+      ],
+      "method": "Point-in-time: croissance adresses actives et transactions, émission et unlocks annoncés, catégorie; contrôler prix et liquidité. Ne pas assimiler activité brute à adoption.",
+      "metrics": "Prédiction résiduelle 30/90j, effets par catégorie et stabilité, tests de données manquantes.",
+      "reject": "Effet prix préalable, métriques contaminées par bots, disponibilité rétrospective seulement.",
+      "data": "On-chain historique, supply, unlocks, mapping et révisions",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H13",
+      "title": "Amplitude et risque de baisse",
+      "group": "derivatives",
+      "availability": "partiel",
+      "sources": [
+        "A09",
+        "A23",
+        "C02",
+        "C04"
+      ],
+      "method": "Cibles séparées |log-return|, downside et signe; daily: volatilité 7/30, quantile historique, volume; comparer forecast persistance et modèle parcimonieux; derivatives plus tard.",
+      "metrics": "MAE magnitude, Brier événements downside, calibration, couverture quantiles; stratégie cash gate séparée.",
+      "reject": "Prévision sans gain de calibration ni réduction de risque à exposition égale; ne pas confondre avec alpha directionnel.",
+      "data": "Daily existant; OI/funding/liquidations manquants",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    },
+    {
+      "id": "H14",
+      "title": "Oracle: imitation conditionnelle et asymétrie",
+      "group": "oracle",
+      "availability": "existant",
+      "sources": [
+        "K03"
+      ],
+      "method": "Étudier les labels top futur vs autres, appariés sur volatilité/liquidité; distinguer sélection de gagnants et probabilité de perte. Modèle simple figé, validation temporelle; oracle jamais dans entrée causale.",
+      "metrics": "Lift précision vs hasard conditionnel, rendement net, rappel, calibration et capacité; benchmark faible volatilité.",
+      "reject": "Lift expliqué par volatilité seule ou performance hors période négative.",
+      "data": "Prix historiques, 20 features et labels oracle internes",
+      "status": "proposed",
+      "prospective_status": "not_started"
+    }
+  ],
+  "mechanisms": {
+    "factors": "Facteurs, tris et tendances",
+    "propagation": "Propagation et retards",
+    "derivatives": "Dérivés, funding et risque",
+    "events": "Événements et annonces",
+    "microstructure": "Microstructure et segmentation",
+    "onchain": "Adoption, offre et on-chain",
+    "attention": "Attention et IA",
+    "validation": "Validité économique et falsification",
+    "oracle": "Oracle et apprentissage inverse"
+  }
+}
