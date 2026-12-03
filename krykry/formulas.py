@@ -1,5 +1,5 @@
 """V0.6: 100,000 seeded cross-sectional selection formulas, offline only."""
-import math,time
+import math,time,json
 from datetime import date,timedelta
 from collections import defaultdict
 import numpy as np
@@ -181,8 +181,40 @@ def verify(market,data,c,a,b,fee=FEE,lag=0,curve=False):
 def score_exact(r):
     return math.log(max(1e-9,r["final"])/1000)+.005*r["drawdown_pct"]
 
+def native(value):
+    """Normalize NumPy scalars/arrays recursively; reject unknown types in JSON."""
+    if isinstance(value,np.generic): return native(value.item())
+    if isinstance(value,np.ndarray): return native(value.tolist())
+    if isinstance(value,dict): return {k:native(v) for k,v in value.items()}
+    if isinstance(value,(list,tuple)): return [native(v) for v in value]
+    return value
+
 def serial(c):
-    return {**c,"weights":c["weights"].tolist()}
+    return native(c)
+
+def save_json(path,value):
+    atomic_json(path,native(value))
+
+def restore_progress(root,meta,nmeta):
+    p=root/"formulas.json"; q=root/"formula-screen.json"
+    if not p.exists() and not q.exists(): return [],[]
+    if not p.exists() or not q.exists(): raise ValueError("incomplete checkpoint pair; refusing silent recomputation")
+    x=json.loads(p.read_text()); y=json.loads(q.read_text())
+    families=x["families"]; rows=y["rows"]; count=len(families)*PER_FAMILY
+    if (x["version"]!="0.6" or x["planned_count"]!=PER_FAMILY*len(FAMILIES)
+        or x["features"]!=list(FEATURES) or x["market"]!=meta or x["news"]!=nmeta
+        or x["count"]!=count or y["count"]!=count or len(rows)!=count
+        or [f["family"] for f in families]!=list(FAMILIES[:len(families)])):
+        raise ValueError("checkpoint does not match frozen inputs or formula protocol")
+    for i,f in enumerate(families):
+        group=rows[i*PER_FAMILY:(i+1)*PER_FAMILY]
+        if len(f["locked"])!=12 or len(f["checked"])!=48 or any(r["family"]!=f["family"] or r["seed"]!=s for s,r in enumerate(group)):
+            raise ValueError("invalid family checkpoint")
+        for r in f["locked"]:
+            if not all(k in r for k in ("train","validation","test","observed_2026","continuous","test_delay","test_high_fee")):
+                raise ValueError("incomplete finalist")
+    return families,rows
+
 
 def main():
     t=time.monotonic()
@@ -194,8 +226,9 @@ def main():
     for name,(a,b) in periods.items():
         x=market["BTCUSDT"][str(a)][0]; y=market["BTCUSDT"][str(b)][0]
         btc[name]=1000*y/x/(1+FEE)/(1+SLIP)
-    output=[]; all_rows=[]
-    for family in FAMILIES:
+    output,all_rows=restore_progress(SITE,meta,nmeta)
+    print("RESUME",len(output),"completed families,",len(all_rows),"saved scores",flush=True)
+    for family in FAMILIES[len(output):]:
         started=time.monotonic()
         cfg=[config(family,s) for s in range(PER_FAMILY)]
         tr=screen(data,cfg,*TRAIN)
@@ -215,15 +248,18 @@ def main():
                 r[name]=verify(market,data,c,*periods[name],curve=name=="continuous")
             r["test_delay"]=verify(market,data,c,*TEST,lag=1)
             r["test_high_fee"]=verify(market,data,c,*TEST,fee=.008)
-            r["beats_btc_test"]=r["test"]["final"]>btc["test"]
+            r["beats_btc_test"]=bool(r["test"]["final"]>btc["test"])
             print("FORMULA",family,c["seed"],"train",round(r["train"]["final"],2),"validation",round(r["validation"]["final"],2),
                   "test",round(r["test"]["final"],2),"2026",round(r["observed_2026"]["final"],2),"full",round(r["continuous"]["final"],2),flush=True)
         output.append({"family":family,"checked":checked,"locked":locked,"seconds":time.monotonic()-started})
         print("FAMILY",family,"screened",len(tr),"seconds",round(time.monotonic()-started,2),flush=True)
         # Persist after each family, without selecting on the test outcomes.
         SITE.mkdir(exist_ok=True)
-        atomic_json(SITE/"formulas.json",{"version":"0.6","count":PER_FAMILY*len(output),"planned_count":PER_FAMILY*len(FAMILIES),
+        save_json(SITE/"formulas.json",{"version":"0.6","count":PER_FAMILY*len(output),"planned_count":PER_FAMILY*len(FAMILIES),
              "features":FEATURES,"families":output,"btc":btc,"market":meta,"news":nmeta,"elapsed_seconds":time.monotonic()-t,
              "methodology":"20k independent formulas per family; prior-close cross-sectional ranks; train 2023, validation 2024, locked test 2025 and observed 2026. 5% BTC target cap at rebalances, not a continuous hard cap; low correlation uses past absolute 30-day correlation; dynamic family excludes BTC. Screen approximates turnover from targets (no drift), exact verification includes minimum orders, fees, slippage. Missing long-history features are neutral; no prospective proof."})
-        atomic_json(SITE/"formula-screen.json",{"count":len(all_rows),"rows":all_rows})
+        save_json(SITE/"formula-screen.json",{"count":len(all_rows),"rows":all_rows})
+    if len(output)!=len(FAMILIES) or len(all_rows)!=PER_FAMILY*len(FAMILIES): raise RuntimeError("incomplete search")
+    restore_progress(SITE,meta,nmeta)
+    print("VERIFIED",len(all_rows),"scores",sum(len(f["locked"]) for f in output),"finalists; JSON round-trip passed",flush=True)
 if __name__=="__main__": main()

@@ -53,11 +53,31 @@ jobs:
           path: data
           key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
         continue-on-error: true
-      - name: Screen 100000 direct selection formulas and verify finalists
+      - name: Restore completed 80000 formulas from failed publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 47161576719 -R "$GITHUB_REPOSITORY" -n formula-results -D "$RUNNER_TEMP/formula-checkpoint"
+          for file in formulas.json formula-screen.json; do
+            found=$(find "$RUNNER_TEMP/formula-checkpoint" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - name: Resume missing formula family and verify final JSON
         env:
           OPENBLAS_NUM_THREADS: 2
           OMP_NUM_THREADS: 1
         run: python -m krykry.formulas
+      - name: Verify all 100000 scores before publication
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("site/formulas.json").read_text()); b=json.loads(Path("site/formula-screen.json").read_text())
+          assert a["count"]==a["planned_count"]==b["count"]==len(b["rows"])==100000
+          assert len(a["families"])==5 and sum(len(f["locked"]) for f in a["families"])==60
+          print("All 100000 scores and 60 finalists verified")
+          PY
       - name: Preserve existing one-year dashboard results
         env:
           GH_TOKEN: ${{ github.token }}
