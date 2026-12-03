@@ -1,14 +1,9 @@
 name: 100,000 direct crypto selection formulas
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/formulas.yml','krykry/formulas.py']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: krykry-pages
   cancel-in-progress: false
@@ -24,6 +19,7 @@ jobs:
       - run: pip install numpy==2.2.6
       - run: python -m unittest discover -s tests -v
       - name: Restore frozen inputs from GitHub storage only
+        id: frozen-cache
         uses: actions/cache/restore@v4
         with:
           path: data
@@ -48,6 +44,7 @@ jobs:
             fi
           done
       - name: Save frozen source cache before computing
+        if: steps.frozen-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: data
@@ -78,34 +75,8 @@ jobs:
           assert len(a["families"])==5 and sum(len(f["locked"]) for f in a["families"])==60
           print("All 100000 scores and 60 finalists verified")
           PY
-      - name: Preserve existing one-year dashboard results
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n research-results -D "$RUNNER_TEMP/previous"
-          for file in results.json audit.json risk.json; do
-            found=$(find "$RUNNER_TEMP/previous" -type f -name "$file" -print -quit)
-            test -n "$found"
-            cp "$found" "site/$file"
-          done
-      - name: Preserve existing multi-year benchmark
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 47157115370 -R "$GITHUB_REPOSITORY" -n multiyear-results -D "$RUNNER_TEMP/multi"
-          found=$(find "$RUNNER_TEMP/multi" -type f -name multiyear.json -print -quit)
-          test -n "$found"
-          cp "$found" site/multiyear.json
-      - name: Preserve previous seed benchmark
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh run download 47160310116 -R "$GITHUB_REPOSITORY" -n seed-results -D "$RUNNER_TEMP/seeds"
-          for file in seeds.json seed-screen.json; do
-            found=$(find "$RUNNER_TEMP/seeds" -type f -name "$file" -print -quit)
-            test -n "$found"
-            cp "$found" "site/$file"
-          done
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/formulas.json site/formula-screen.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -113,16 +84,3 @@ jobs:
           path: |
             site/formulas.json
             site/formula-screen.json
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: research
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment

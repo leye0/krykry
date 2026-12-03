@@ -1,0 +1,42 @@
+name: Static dashboard only (persistent results)
+on:
+  push:
+    branches: [main]
+    paths: ['site/**','scripts/results_store.py','scripts/results-manifest.json','.github/workflows/static-pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-static-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migrate only missing published results
+        run: python scripts/results_store.py bootstrap https://leye0.github.io/krykry
+      - name: Verify persistent results
+        run: python scripts/results_store.py verify
+      - name: Prepare HTML and JavaScript only
+        run: |
+          mkdir -p static-pages
+          cp site/*.html site/*.js static-pages/
+          touch static-pages/.nojekyll
+          test -z "$(find static-pages -name '*.json' -print)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: static-pages
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

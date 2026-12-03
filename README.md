@@ -88,3 +88,6 @@ Deux laboratoires séparés. Inventaire des rendements par cohorte de départ, p
 
 ## Recettes rapides du corpus
 32 recettes concrètes fixes, approximations d'idées scientifiques/communautaires et combinaisons. Implémentées dans krykry/recipes.py, résultats sur recipes.html. Pas de nouvelle acquisition ni recherche de seeds. Pas de réplication exacte, données rétrospectives déjà explorées.
+
+## Résultats persistants
+[Architecture de stockage](docs/results-storage.md) — calculs indépendants, branche `results-store`, publication statique sans anciens artefacts.

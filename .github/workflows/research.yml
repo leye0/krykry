@@ -1,7 +1,5 @@
 name: KryKry research and Pages
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       acquire_missing:
@@ -14,10 +12,8 @@ on:
         type: string
         default: ""
 permissions:
-  contents: read
+  contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: krykry-pages
   cancel-in-progress: false
@@ -97,6 +93,8 @@ jobs:
       - run: python -m krykry.backtest
       - run: python -m krykry.audit
       - run: python -m krykry.risk
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/results.json site/audit.json site/risk.json
       - uses: actions/upload-artifact@v4
         with:
           name: research-results
@@ -106,16 +104,3 @@ jobs:
             site/risk.json
             data/*-meta.json
             data/llm-probe.json
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: research
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment

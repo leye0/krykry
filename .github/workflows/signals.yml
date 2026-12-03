@@ -1,14 +1,9 @@
 name: Discover nonlinear predictive crypto signals
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/signals.yml','krykry/signals.py','krykry/signal_publish.py','tests/test_signals.py','site/signals.html']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: krykry-signal-search
   cancel-in-progress: false
@@ -29,6 +24,7 @@ jobs:
       - run: pip install numpy==2.2.6
       - run: python -m unittest discover -s tests -v
       - name: Restore frozen inputs from GitHub storage only
+        id: frozen-cache
         uses: actions/cache/restore@v4
         with:
           path: data
@@ -53,6 +49,7 @@ jobs:
             fi
           done
       - name: Save frozen source cache before computing
+        if: steps.frozen-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: data
@@ -97,39 +94,11 @@ jobs:
           pattern: signal-*
           path: signal-artifacts
       - run: python -m krykry.signal_publish
-      - name: Restore previous complete dashboard datasets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for pair in "47147208033:research-results" "47157115370:multiyear-results" "47160310116:seed-results" "47162853411:formula-results" "47168746448:robustness-results" "47169489904:phase-results"; do
-            id=${pair%%:*}; name=${pair#*:}
-            gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$name" -D "$RUNNER_TEMP/$name"
-          done
-          for file in results.json audit.json risk.json multiyear.json seeds.json seed-screen.json formulas.json formula-screen.json robustness.json phases.json phase-screen-no_btc.json phase-screen-btc_cap5.json phase-screen-free.json phase-screen-low_correlation.json phase-screen-dynamic_exposure.json; do
-            found=$(find "$RUNNER_TEMP" -type f -name "$file" -print -quit)
-            test -n "$found"
-            cp "$found" "site/$file"
-          done
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/signals.json site/signal-screen-*.json
       - uses: actions/upload-artifact@v4
         with:
           name: signal-results
           path: |
             site/signals.json
             site/signal-screen-*.json
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: publish
-    runs-on: ubuntu-latest
-    concurrency:
-      group: krykry-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment

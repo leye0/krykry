@@ -1,14 +1,9 @@
 name: Trend bands and portfolio combinations
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/trend-combo.yml','krykry/trend_combo.py','tests/test_trend_combo.py','site/trend-combo.html']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: krykry-pages
   cancel-in-progress: false
@@ -24,6 +19,7 @@ jobs:
       - run: pip install numpy==2.2.6
       - run: python -m unittest discover -s tests -v
       - name: Restore frozen inputs from GitHub storage only
+        id: frozen-cache
         uses: actions/cache/restore@v4
         with:
           path: data
@@ -48,46 +44,16 @@ jobs:
             fi
           done
       - name: Save frozen source cache before computing
+        if: steps.frozen-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: data
           key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
         continue-on-error: true
-      - name: Restore previous complete dashboard datasets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          for pair in "47147208033:research-results" "47157115370:multiyear-results" "47160310116:seed-results" "47162853411:formula-results" "47168746448:robustness-results" "47169489904:phase-results" "47171984337:signal-results" "47173033489:evolution-results" "47174659137:adaptive-results" "47179200199:rolling-results" "47180804869:rolling-audit-results" "47182611209:defensive-results" "47185479628:opportunity-results" "47191019652:recipes-results" "47196086439:btc-trend-history-results" "47197308892:transfer-results"; do
-            id=${pair%%:*}; name=${pair#*:}
-            gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$name" -D "$RUNNER_TEMP/$name"
-          done
-          for file in results.json audit.json risk.json multiyear.json seeds.json seed-screen.json formulas.json formula-screen.json robustness.json phases.json phase-screen-no_btc.json phase-screen-btc_cap5.json phase-screen-free.json phase-screen-low_correlation.json phase-screen-dynamic_exposure.json signals.json signal-screen-1.json signal-screen-3.json signal-screen-7.json signal-screen-14.json signal-screen-30.json evolution.json evolution-screen-no_btc.json evolution-screen-btc_cap5.json evolution-screen-free.json evolution-screen-dynamic_exposure.json adaptive.json rolling.json rolling-audit.json defensive.json opportunity.json oracle.json recipes.json btc-trend-history.json transfer.json; do
-            found=$(find "$RUNNER_TEMP" -type f -name "$file" -print -quit)
-            test -n "$found"
-            cp "$found" "site/$file"
-          done
       - name: Execute trend gate and selection combinations
         env:
           OPENBLAS_NUM_THREADS: 1
           OMP_NUM_THREADS: 1
         run: python -m krykry.trend_combo
-      - uses: actions/upload-artifact@v4
-        with:
-          name: trend-combo-results
-          path: |
-            site/trend-combo.json
-          if-no-files-found: error
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-  deploy:
-    needs: audit
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v4
-        id: deployment
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/trend-combo.json
