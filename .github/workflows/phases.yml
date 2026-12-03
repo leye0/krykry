@@ -1,0 +1,135 @@
+name: Phase-robust 100000 formula search
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/phases.yml','krykry/phases.py','krykry/phase_publish.py','tests/test_phases.py','site/phases.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: krykry-phase-search
+  cancel-in-progress: false
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        family: [no_btc, btc_cap5, free, low_correlation, dynamic_exposure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore frozen inputs from GitHub storage only
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - name: Restore completed family search
+        id: phase-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: phase-output
+          key: phase-v08-15746769874-15749914491-15751487948-15749799463-${{ matrix.family }}-${{ hashFiles('krykry/phases.py','krykry/formulas.py','krykry/seeds.py','krykry/multiyear.py') }}
+      - name: Search all phases of each seed and verify finalists
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+          FAMILY: ${{ matrix.family }}
+        run: python -m krykry.phases "$FAMILY" --output phase-output/phase-family.json
+      - name: Save completed family
+        if: steps.phase-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: phase-output
+          key: phase-v08-15746769874-15749914491-15751487948-15749799463-${{ matrix.family }}-${{ hashFiles('krykry/phases.py','krykry/formulas.py','krykry/seeds.py','krykry/multiyear.py') }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-${{ matrix.family }}
+          path: phase-output/phase-family.json
+          retention-days: 90
+          if-no-files-found: error
+  publish:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase-*
+          path: phase-artifacts
+      - run: python -m krykry.phase_publish
+      - name: Restore previous complete dashboard datasets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for pair in "47147208033:research-results" "47157115370:multiyear-results" "47160310116:seed-results" "47162853411:formula-results" "47168746448:robustness-results"; do
+            id=${pair%%:*}; name=${pair#*:}
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n "$name" -D "$RUNNER_TEMP/$name"
+          done
+          for file in results.json audit.json risk.json multiyear.json seeds.json seed-screen.json formulas.json formula-screen.json robustness.json; do
+            found=$(find "$RUNNER_TEMP" -type f -name "$file" -print -quit)
+            test -n "$found"
+            cp "$found" "site/$file"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-results
+          path: |
+            site/phases.json
+            site/phase-screen-*.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency:
+      group: krykry-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
