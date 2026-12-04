@@ -31,7 +31,7 @@ def choice(mask,liquid,vol,required,quorum):
     ok=liquid&(n>=quorum)&((mask&required)==required)
     score=np.where(ok,n,-1)
     best=score.max(axis=1)
-    rank=np.where(ok&(score==best[:,None]),vol,-1)
+    rank=np.where(ok&(score==best[:,None]),np.asarray(vol,dtype=np.float32),-1.)
     return np.where(best>=0,rank.argmax(axis=1),-1).astype(np.int16)
 
 
