@@ -1,0 +1,32 @@
+name: Microtrading sequential portfolio replay
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['krykry/micro_portfolio.py','tests/test_micro_portfolio.py','.github/workflows/micro-portfolio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-micro-portfolio
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p 'test_micro*.py' -v
+      - name: Restore immutable feature cache and screen
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin cea37d13b56b081831a7a0fbbf204b8f8bb668c5
+          mkdir -p micro-features
+          git archive FETCH_HEAD:minute-v1/2026-11-04--2026-11-28 | tar -x -C micro-features
+          git fetch --depth=1 origin 25d8f070904811e2c21ac5dcaa3dbe8aff23afe6
+          git show FETCH_HEAD:micro-screen-v1.json > micro-screen-v1.json
+      - run: python -m krykry.micro_portfolio
+      - run: python scripts/results_store.py write site/micro-portfolio-v1.json
