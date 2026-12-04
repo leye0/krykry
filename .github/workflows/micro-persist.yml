@@ -1,0 +1,81 @@
+name: Persist micro market snapshot
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['.github/workflows/micro-persist.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: krykry-micro-source-store
+  cancel-in-progress: false
+jobs:
+  persist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: micro-2026-11-04--2026-12-03
+          run-id: '47394964762'
+          github-token: ${{ github.token }}
+          path: micro-data
+      - name: Validate and persist immutable snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, pathlib, re
+          root=pathlib.Path('micro-data')
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['start']=='2026-11-04' and manifest['end_exclusive']=='2026-12-04'
+          assert len(manifest['symbols'])==100 and len(manifest['records'])==200
+          assert manifest['total_rows']==8251200
+          assert sum(r['rows'] for r in manifest['records'])==8251200
+          expected={r['market'].replace('/','_')+'-'+r['symbol']+'.npz' for r in manifest['records'] if r['rows']}
+          assert len(expected)==191
+          assert {p.name for p in root.iterdir()}==expected|{'manifest.json'}
+          files={}
+          for p in sorted(root.iterdir()):
+              assert p.is_file() and not p.is_symlink() and re.fullmatch(r'[A-Za-z0-9_.-]+',p.name)
+              assert 0<p.stat().st_size<95*1024*1024
+              files[p.name]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+          (root/'snapshot-checksums.json').write_text(json.dumps({'source_run':47394964762,'artifact_id':15871733595,'files':files},indent=2)+'\n')
+          print('Validated',len(expected),'market files and',manifest['total_rows'],'rows')
+          PY
+          ref=refs/heads/source-micro-market
+          prefix=2026-11-04--2026-12-03
+          git config user.name 'krykry-source'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=$(git ls-remote origin "$ref" | cut -f1)
+          export GIT_INDEX_FILE=$(mktemp)
+          rm "$GIT_INDEX_FILE"
+          if [ -n "$base" ]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            git read-tree "$base"
+          else
+            git read-tree --empty
+          fi
+          for file in micro-data/*; do
+            name="$prefix/$(basename "$file")"
+            blob=$(git hash-object -w "$file")
+            old=$(git ls-files -s -- "$name" | awk '{print $2}')
+            if [ -n "$old" ] && [ "$old" != "$blob" ]; then
+              echo "Immutable snapshot conflict: $name"; exit 1
+            fi
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done
+          tree=$(git write-tree)
+          if [ -n "$base" ] && [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then
+            commit="$base"
+          elif [ -n "$base" ]; then
+            commit=$(git commit-tree "$tree" -p "$base" -m "Persist verified micro market snapshot $prefix")
+          else
+            commit=$(git commit-tree "$tree" -m "Persist verified micro market snapshot $prefix")
+          fi
+          git push origin "$commit:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$commit"
+          echo "PERSISTED $commit"
+          echo "Persistent snapshot: $commit" >> "$GITHUB_STEP_SUMMARY"
