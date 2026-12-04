@@ -1,0 +1,35 @@
+name: Three venue paper portfolios
+on:
+  schedule:
+    - cron: '20 0 * * *'
+  push:
+    branches: [main]
+    paths: ['krykry/venue_compare.py','tests/test_venue_compare.py','.github/workflows/venue-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-paper
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p test_venue_compare.py -v
+      - name: Restore persistent state
+        run: |
+          set -euo pipefail
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin results-store
+          for file in venue-comparison.json venue-comparison-candles.json paper-candles.json; do
+            if git cat-file -e "FETCH_HEAD:$file"; then git show "FETCH_HEAD:$file" > "site/$file"; fi
+          done
+      - run: python -m krykry.venue_compare
+      - run: python scripts/results_store.py write site/venue-comparison.json site/venue-comparison-candles.json
