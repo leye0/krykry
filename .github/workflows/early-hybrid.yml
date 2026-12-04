@@ -2,7 +2,7 @@ name: Locked hybrid evaluation 2020-2022
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/early-hybrid.yml','krykry/early_hybrid.py','tests/test_early_hybrid.py']
+    paths: ['.github/workflows/early-hybrid.yml','krykry/early_hybrid.py','tests/test_early_hybrid.py','krykry/defensive.py','krykry/formulas.py']
   workflow_dispatch:
 permissions:
   contents: write

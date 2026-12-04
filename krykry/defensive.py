@@ -24,9 +24,12 @@ def protect(data,variant):
     if variant=="guard":
         d["eligible"] &= np.isfinite(data["liquidity"])&(data["liquidity"]>=1e6)
         for s,day in EVENTS.items():
-            if s in d["symbols"] and day<=d["dates"][-1]:
-                i=d["di"][day] if day>=d["dates"][0] else 0
-                d["eligible"][i:,d["symbols"].index(s)]=False
+            if s not in d["symbols"]:continue
+            if day in d["di"]:i=d["di"][day]
+            elif d["di"] and day<min(d["di"]):i=0
+            elif d["di"] and day>max(d["di"]):continue
+            else:raise ValueError("missing announcement date "+day)
+            d["eligible"][i:,d["symbols"].index(s)]=False
     return d
 
 def configs(family,size):
