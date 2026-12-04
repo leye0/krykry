@@ -1,0 +1,62 @@
+name: Microtrading multiscale detector exploration
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['krykry/micro_variants.py','tests/test_micro_variants.py','.github/workflows/micro-variants.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-micro-variants
+  cancel-in-progress: false
+jobs:
+  variants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p 'test_micro*.py' -v
+      - name: Restore frozen source
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 8ab8416dd18d9f4198183965de764f263f6dec89
+          mkdir -p micro-data
+          git archive FETCH_HEAD:2026-11-04--2026-12-03 | tar -x -C micro-data
+      - run: python -m krykry.micro_variants
+      - name: Persist result
+        run: python scripts/results_store.py write site/micro-variants-v2.json
+      - name: Persist immutable variants
+        run: |
+          set -euo pipefail
+          ref=refs/heads/source-micro-features
+          prefix=minute-v2/2026-11-04--2026-11-28
+          git config user.name krykry-source
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --depth=1 --filter=blob:none origin "$ref"
+          base=$(git rev-parse FETCH_HEAD)
+          export GIT_INDEX_FILE=$(mktemp)
+          rm "$GIT_INDEX_FILE"
+          git read-tree "$base"
+          for file in micro-variants/*; do
+            test "$(stat -c%s "$file")" -lt 99614720
+            name="$prefix/$(basename "$file")"
+            blob=$(git hash-object -w "$file")
+            old=$(git ls-files -s -- "$name" | awk '{print $2}')
+            if [ -n "$old" ] && [ "$old" != "$blob" ]; then
+              echo "Immutable feature conflict: $name"; exit 1
+            fi
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done
+          tree=$(git write-tree --missing-ok)
+          if [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then
+            echo "Already persisted"; exit 0
+          fi
+          commit=$(git commit-tree "$tree" -p "$base" -m "Persist minute-v2 variant cache")
+          git push origin "$commit:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$commit"
