@@ -1,0 +1,28 @@
+name: Microtrading data acquisition
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['krykry/micro_acquire.py','tests/test_micro_acquire.py','.github/workflows/micro-acquire.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p 'test_micro*.py' -v
+      - name: Acquire fixed 30-day market panel
+        run: python -m krykry.micro_acquire --start 2026-11-04 --end 2026-12-04
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: micro-2026-11-04--2026-12-03
+          path: micro-data/
+          retention-days: 7
+          compression-level: 0
