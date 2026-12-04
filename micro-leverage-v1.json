@@ -1,0 +1,3562 @@
+{
+  "version": "leverage-v1",
+  "banks": [
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 10
+    }
+  ],
+  "signals": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "selected_policies": [
+    {
+      "bank": 26,
+      "side": -1,
+      "required": 128,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -7.7780256887715815,
+      "screen_n": 9598
+    },
+    {
+      "bank": 24,
+      "side": -1,
+      "required": 0,
+      "quorum": 4,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -8.555110732948078,
+      "screen_n": 340
+    },
+    {
+      "bank": 26,
+      "side": -1,
+      "required": 0,
+      "quorum": 5,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -8.557397215316692,
+      "screen_n": 672
+    },
+    {
+      "bank": 23,
+      "side": -1,
+      "required": 128,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -9.096006147155325,
+      "screen_n": 10296
+    },
+    {
+      "bank": 6,
+      "side": -1,
+      "required": 0,
+      "quorum": 3,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -9.118995544245786,
+      "screen_n": 391
+    },
+    {
+      "bank": 20,
+      "side": -1,
+      "required": 128,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -9.298764160134963,
+      "screen_n": 10797
+    },
+    {
+      "bank": 24,
+      "side": 1,
+      "required": 0,
+      "quorum": 4,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -11.704458986544141,
+      "screen_n": 255
+    },
+    {
+      "bank": 16,
+      "side": 1,
+      "required": 0,
+      "quorum": 4,
+      "band": "10-30",
+      "screen_horizon": 30,
+      "screen_score_bps": -13.994209351349461,
+      "screen_n": 326
+    },
+    {
+      "bank": 17,
+      "side": -1,
+      "required": 0,
+      "quorum": 5,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -14.233960076881822,
+      "screen_n": 314
+    },
+    {
+      "bank": 6,
+      "side": 1,
+      "required": 0,
+      "quorum": 3,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -14.615862108291463,
+      "screen_n": 329
+    },
+    {
+      "bank": 13,
+      "side": 1,
+      "required": 0,
+      "quorum": 5,
+      "band": "10-30",
+      "screen_horizon": 10,
+      "screen_score_bps": -15.175515687900033,
+      "screen_n": 247
+    },
+    {
+      "bank": 1,
+      "side": -1,
+      "required": 0,
+      "quorum": 5,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -15.670662950077196,
+      "screen_n": 1370
+    },
+    {
+      "bank": 13,
+      "side": -1,
+      "required": 0,
+      "quorum": 5,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -15.982230791054318,
+      "screen_n": 279
+    },
+    {
+      "bank": 17,
+      "side": -1,
+      "required": 128,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -16.172172486977328,
+      "screen_n": 13632
+    },
+    {
+      "bank": 7,
+      "side": -1,
+      "required": 2,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -16.17772863594062,
+      "screen_n": 7520
+    },
+    {
+      "bank": 16,
+      "side": -1,
+      "required": 64,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -16.252454200452668,
+      "screen_n": 17008
+    },
+    {
+      "bank": 22,
+      "side": 1,
+      "required": 0,
+      "quorum": 5,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -16.66058216940972,
+      "screen_n": 558
+    },
+    {
+      "bank": 16,
+      "side": 1,
+      "required": 1,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 15,
+      "screen_score_bps": -16.80452791026406,
+      "screen_n": 3514
+    },
+    {
+      "bank": 21,
+      "side": 1,
+      "required": 0,
+      "quorum": 4,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -16.8346566362485,
+      "screen_n": 1513
+    },
+    {
+      "bank": 15,
+      "side": 1,
+      "required": 1,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 15,
+      "screen_score_bps": -16.86509693807377,
+      "screen_n": 2195
+    },
+    {
+      "bank": 8,
+      "side": 1,
+      "required": 1,
+      "quorum": 1,
+      "band": "10-30",
+      "screen_horizon": 15,
+      "screen_score_bps": -17.22811876972011,
+      "screen_n": 4639
+    },
+    {
+      "bank": 3,
+      "side": 1,
+      "required": 2,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -17.34261446306906,
+      "screen_n": 14385
+    },
+    {
+      "bank": 4,
+      "side": 1,
+      "required": 2,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 5,
+      "screen_score_bps": -17.477172544574206,
+      "screen_n": 14429
+    },
+    {
+      "bank": 1,
+      "side": 1,
+      "required": 2,
+      "quorum": 1,
+      "band": "1-5",
+      "screen_horizon": 2,
+      "screen_score_bps": -17.477298403715466,
+      "screen_n": 15512
+    }
+  ],
+  "prescreen_policies": 1228,
+  "grid_per_policy": 11520,
+  "tested": 276480,
+  "discovery_eligible": 54,
+  "validated": 30,
+  "shortlist": [
+    {
+      "policy": 12,
+      "lev": 20,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 103.42342,
+        "return_pct": 106.84684,
+        "realized_drawdown_pct": -53.75366,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 73.409211,
+        "funding_stress_cad": 16.037579,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 29.018393,
+        "daily_realized_cad": [
+          36.534597,
+          28.91494,
+          37.689824,
+          50.834593,
+          43.306948,
+          32.987314,
+          23.659264,
+          33.541083,
+          57.94611,
+          74.779237,
+          99.020332,
+          112.023831,
+          103.42342
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 7.791906,
+        "return_pct": -84.416188,
+        "realized_drawdown_pct": -87.080523,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 27.709573,
+        "funding_stress_cad": 6.937793,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -43.316656,
+        "daily_realized_cad": [
+          43.838572,
+          44.947133,
+          26.53091,
+          9.683514,
+          7.791906
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 20,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 86.088631,
+        "return_pct": 72.177262,
+        "realized_drawdown_pct": -35.657234,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 44.958916,
+        "funding_stress_cad": 10.25,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 20.818649,
+        "daily_realized_cad": [
+          43.194385,
+          37.615825,
+          45.547017,
+          55.010214,
+          50.980682,
+          44.720989,
+          38.159942,
+          47.938278,
+          63.20826,
+          71.76654,
+          83.887087,
+          90.388836,
+          86.088631
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 12.849942,
+        "return_pct": -74.300115,
+        "realized_drawdown_pct": -76.754659,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 21.562699,
+        "funding_stress_cad": 5.600227,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -38.648517,
+        "daily_realized_cad": [
+          47.084272,
+          48.582731,
+          37.313435,
+          15.969468,
+          12.849942
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 10,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 81.704402,
+        "return_pct": 63.408805,
+        "realized_drawdown_pct": -30.989869,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 41.196197,
+        "funding_stress_cad": 9.199051,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 17.213641,
+        "daily_realized_cad": [
+          43.189279,
+          38.527619,
+          44.53838,
+          52.732029,
+          48.729787,
+          42.761023,
+          36.868359,
+          44.33327,
+          58.824031,
+          67.382311,
+          79.502858,
+          86.004608,
+          81.704402
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 21.058447,
+        "return_pct": -57.883106,
+        "realized_drawdown_pct": -61.862243,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 17.863501,
+        "funding_stress_cad": 4.528694,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -29.957008,
+        "daily_realized_cad": [
+          46.995,
+          48.010455,
+          37.610305,
+          23.408048,
+          21.058447
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 20,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 80.082607,
+        "return_pct": 60.165213,
+        "realized_drawdown_pct": -51.111156,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 73.453035,
+        "funding_stress_cad": 16.634867,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.963691,
+        "daily_realized_cad": [
+          38.622175,
+          30.567133,
+          34.326787,
+          60.582402,
+          52.523338,
+          40.121133,
+          33.533922,
+          31.935,
+          60.053916,
+          85.818014,
+          95.696084,
+          109.978063,
+          80.082607
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 8.479889,
+        "return_pct": -83.040222,
+        "realized_drawdown_pct": -85.982157,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 25.534147,
+        "funding_stress_cad": 6.994232,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -39.461484,
+        "daily_realized_cad": [
+          44.018132,
+          39.700171,
+          26.39773,
+          10.538516,
+          8.479889
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 20,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 77.489582,
+        "return_pct": 54.979163,
+        "realized_drawdown_pct": -32.200021,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 43.163706,
+        "funding_stress_cad": 10.0,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 9.116127,
+        "daily_realized_cad": [
+          44.922991,
+          39.344432,
+          43.117183,
+          61.490638,
+          57.461106,
+          51.201412,
+          49.642615,
+          49.546216,
+          67.475236,
+          80.357285,
+          85.29632,
+          92.43731,
+          77.489582
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 13.650133,
+        "return_pct": -72.699734,
+        "realized_drawdown_pct": -75.348895,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 20.884453,
+        "funding_stress_cad": 5.884241,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -34.354579,
+        "daily_realized_cad": [
+          47.177938,
+          45.18265,
+          35.912526,
+          16.963918,
+          13.650133
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 10,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 71.96625,
+        "return_pct": 43.932501,
+        "realized_drawdown_pct": -28.830838,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 40.687289,
+        "funding_stress_cad": 9.31728,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 4.75029,
+        "daily_realized_cad": [
+          44.540487,
+          39.732983,
+          42.461669,
+          58.598836,
+          54.569304,
+          48.171026,
+          45.33042,
+          44.735944,
+          61.951905,
+          74.833954,
+          79.772989,
+          86.913979,
+          71.96625
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 21.789194,
+        "return_pct": -56.421612,
+        "realized_drawdown_pct": -60.604733,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 16.814386,
+        "funding_stress_cad": 4.635745,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -26.095719,
+        "daily_realized_cad": [
+          47.086863,
+          44.971775,
+          37.021497,
+          24.220328,
+          21.789194
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 20,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 71.653179,
+        "return_pct": 43.306357,
+        "realized_drawdown_pct": -21.39434,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 26.97535,
+        "funding_stress_cad": 6.15,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 12.491189,
+        "daily_realized_cad": [
+          45.916631,
+          42.569495,
+          47.32821,
+          53.006128,
+          50.588409,
+          46.832593,
+          42.895965,
+          48.762967,
+          57.924956,
+          63.059924,
+          70.332252,
+          74.233302,
+          71.653179
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 25.891253,
+        "return_pct": -48.217494,
+        "realized_drawdown_pct": -51.302745,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 14.312788,
+        "funding_stress_cad": 3.6,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -25.007822,
+        "daily_realized_cad": [
+          48.250563,
+          49.149639,
+          42.388061,
+          28.97924,
+          25.891253
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 10,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 68.044316,
+        "return_pct": 36.088631,
+        "realized_drawdown_pct": -17.828617,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 22.479458,
+        "funding_stress_cad": 5.125,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 10.409324,
+        "daily_realized_cad": [
+          46.597192,
+          43.807913,
+          47.773509,
+          52.505107,
+          50.490341,
+          47.360494,
+          44.079971,
+          48.969139,
+          56.60413,
+          60.88327,
+          66.943544,
+          70.194418,
+          68.044316
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 29.909378,
+        "return_pct": -40.181245,
+        "realized_drawdown_pct": -43.181082,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 11.927323,
+        "funding_stress_cad": 3.0,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -20.839852,
+        "daily_realized_cad": [
+          48.542136,
+          49.291366,
+          43.656718,
+          32.4827,
+          29.909378
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 5,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 66.990843,
+        "return_pct": 33.981686,
+        "realized_drawdown_pct": -16.628352,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 21.598043,
+        "funding_stress_cad": 4.873533,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 9.466607,
+        "daily_realized_cad": [
+          46.590006,
+          44.033205,
+          47.501497,
+          51.946169,
+          49.931871,
+          46.837834,
+          43.67846,
+          48.026422,
+          55.550657,
+          59.829797,
+          65.890071,
+          69.140945,
+          66.990843
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 32.954258,
+        "return_pct": -34.091484,
+        "realized_drawdown_pct": -37.377893,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 10.282422,
+        "funding_stress_cad": 2.602736,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -17.673333,
+        "daily_realized_cad": [
+          48.518952,
+          49.146543,
+          43.704657,
+          34.719303,
+          32.954258
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 10,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 63.744791,
+        "return_pct": 27.489582,
+        "realized_drawdown_pct": -16.100011,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 21.581853,
+        "funding_stress_cad": 5.0,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 4.558063,
+        "daily_realized_cad": [
+          47.461496,
+          44.672216,
+          46.558591,
+          55.745319,
+          53.730553,
+          50.600706,
+          49.821308,
+          49.773108,
+          58.737618,
+          65.178643,
+          67.64816,
+          71.218655,
+          63.744791
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 30.615806,
+        "return_pct": -38.768389,
+        "realized_drawdown_pct": -41.890778,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 11.477152,
+        "funding_stress_cad": 3.125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -18.386551,
+        "daily_realized_cad": [
+          48.588969,
+          47.591325,
+          42.956263,
+          33.189128,
+          30.615806
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 5,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 62.577457,
+        "return_pct": 25.154914,
+        "realized_drawdown_pct": -15.2591,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 21.040673,
+        "funding_stress_cad": 4.842729,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 3.696203,
+        "daily_realized_cad": [
+          47.355175,
+          44.756383,
+          46.37034,
+          55.089953,
+          53.075187,
+          49.910204,
+          48.83107,
+          48.68903,
+          57.570284,
+          64.011309,
+          66.480826,
+          70.051321,
+          62.577457
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 33.467082,
+        "return_pct": -33.065836,
+        "realized_drawdown_pct": -36.459542,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 9.786545,
+        "funding_stress_cad": 2.68703,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -15.500236,
+        "daily_realized_cad": [
+          48.565353,
+          47.532671,
+          43.226428,
+          35.259594,
+          33.467082
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 10,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 60.826589,
+        "return_pct": 21.653179,
+        "realized_drawdown_pct": -10.69717,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 13.487675,
+        "funding_stress_cad": 3.075,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 6.245595,
+        "daily_realized_cad": [
+          47.958315,
+          46.284748,
+          48.664105,
+          51.503064,
+          50.294205,
+          48.416297,
+          46.447982,
+          49.381483,
+          53.962478,
+          56.529962,
+          60.166126,
+          62.116651,
+          60.826589
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 37.945627,
+        "return_pct": -24.108747,
+        "realized_drawdown_pct": -26.439003,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 7.156394,
+        "funding_stress_cad": 1.8,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -12.503911,
+        "daily_realized_cad": [
+          49.125281,
+          49.574819,
+          46.194031,
+          39.48962,
+          37.945627
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 3,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 60.450717,
+        "return_pct": 20.901434,
+        "realized_drawdown_pct": -10.260409,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 13.179114,
+        "funding_stress_cad": 2.986423,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 5.902591,
+        "daily_realized_cad": [
+          47.954825,
+          46.365351,
+          48.563341,
+          51.303944,
+          50.095145,
+          48.224713,
+          46.292891,
+          49.03848,
+          53.586606,
+          56.154089,
+          59.790254,
+          61.740778,
+          60.450717
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 39.076721,
+        "return_pct": -21.846557,
+        "realized_drawdown_pct": -24.237885,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 6.541471,
+        "funding_stress_cad": 1.652509,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -11.328934,
+        "daily_realized_cad": [
+          49.116809,
+          49.522465,
+          46.207257,
+          40.312504,
+          39.076721
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 5,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 59.022158,
+        "return_pct": 18.044316,
+        "realized_drawdown_pct": -8.914308,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 11.239729,
+        "funding_stress_cad": 2.5625,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 5.204662,
+        "daily_realized_cad": [
+          48.298596,
+          46.903956,
+          48.886754,
+          51.252553,
+          50.245171,
+          48.680247,
+          47.039985,
+          49.484569,
+          53.302065,
+          55.441635,
+          58.471772,
+          60.097209,
+          59.022158
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 39.954689,
+        "return_pct": -20.090622,
+        "realized_drawdown_pct": -22.145834,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 5.963662,
+        "funding_stress_cad": 1.5,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -10.419926,
+        "daily_realized_cad": [
+          49.271068,
+          49.645683,
+          46.828359,
+          41.24135,
+          39.954689
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 3,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 57.853264,
+        "return_pct": 15.706528,
+        "realized_drawdown_pct": -9.654041,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 12.762821,
+        "funding_stress_cad": 2.944847,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 2.494803,
+        "daily_realized_cad": [
+          48.437,
+          46.831544,
+          47.863751,
+          53.214654,
+          52.005795,
+          50.115257,
+          49.54303,
+          49.4905,
+          54.84896,
+          58.713575,
+          60.195286,
+          62.337582,
+          57.853264
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 39.427145,
+        "return_pct": -21.14571,
+        "realized_drawdown_pct": -23.599931,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 6.253586,
+        "funding_stress_cad": 1.712069,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -9.9609,
+        "daily_realized_cad": [
+          49.144756,
+          48.532802,
+          45.869789,
+          40.674009,
+          39.427145
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 2,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 57.051618,
+        "return_pct": 14.103236,
+        "realized_drawdown_pct": -6.936312,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 8.856686,
+        "funding_stress_cad": 2.01109,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 4.010642,
+        "daily_realized_cad": [
+          48.63712,
+          47.558865,
+          49.063991,
+          50.914065,
+          50.108162,
+          48.858349,
+          47.560746,
+          49.434567,
+          52.475544,
+          54.187199,
+          56.611309,
+          57.911659,
+          57.051618
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 42.474303,
+        "return_pct": -15.051395,
+        "realized_drawdown_pct": -16.804143,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.492427,
+        "funding_stress_cad": 1.133432,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -7.805869,
+        "daily_realized_cad": [
+          49.413061,
+          49.693233,
+          47.467647,
+          43.362675,
+          42.474303
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 5,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 56.872395,
+        "return_pct": 13.744791,
+        "realized_drawdown_pct": -8.298592,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 10.790927,
+        "funding_stress_cad": 2.5,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 2.279032,
+        "daily_realized_cad": [
+          48.730748,
+          47.336108,
+          48.279296,
+          52.872659,
+          51.865276,
+          50.300353,
+          49.910654,
+          49.886554,
+          54.368809,
+          57.589321,
+          58.82408,
+          60.609327,
+          56.872395
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 40.307903,
+        "return_pct": -19.384194,
+        "realized_drawdown_pct": -21.493397,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 5.738576,
+        "funding_stress_cad": 1.5625,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -9.193275,
+        "daily_realized_cad": [
+          49.294484,
+          48.795662,
+          46.478131,
+          41.594564,
+          40.307903
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 3,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 55.413295,
+        "return_pct": 10.826589,
+        "realized_drawdown_pct": -5.348585,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 6.743837,
+        "funding_stress_cad": 1.5375,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 3.122797,
+        "daily_realized_cad": [
+          48.979158,
+          48.142374,
+          49.332053,
+          50.751532,
+          50.147102,
+          49.208148,
+          48.223991,
+          49.690742,
+          51.981239,
+          53.264981,
+          55.083063,
+          56.058325,
+          55.413295
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 43.972813,
+        "return_pct": -12.054373,
+        "realized_drawdown_pct": -13.42562,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 3.578197,
+        "funding_stress_cad": 0.9,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -6.251956,
+        "daily_realized_cad": [
+          49.562641,
+          49.78741,
+          48.097015,
+          44.74481,
+          43.972813
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 5,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 55.413295,
+        "return_pct": 10.826589,
+        "realized_drawdown_pct": -5.348585,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 6.743837,
+        "funding_stress_cad": 1.5375,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 3.122797,
+        "daily_realized_cad": [
+          48.979158,
+          48.142374,
+          49.332053,
+          50.751532,
+          50.147102,
+          49.208148,
+          48.223991,
+          49.690742,
+          51.981239,
+          53.264981,
+          55.083063,
+          56.058325,
+          55.413295
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 43.972813,
+        "return_pct": -12.054373,
+        "realized_drawdown_pct": -13.42562,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 3.578197,
+        "funding_stress_cad": 0.9,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -6.251956,
+        "daily_realized_cad": [
+          49.562641,
+          49.78741,
+          48.097015,
+          44.74481,
+          43.972813
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 2,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 55.328545,
+        "return_pct": 10.65709,
+        "realized_drawdown_pct": -6.920131,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 8.551783,
+        "funding_stress_cad": 1.975806,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.724108,
+        "daily_realized_cad": [
+          48.966498,
+          47.880941,
+          48.590883,
+          52.19532,
+          51.389414,
+          50.131874,
+          49.77443,
+          49.746841,
+          53.325676,
+          55.902086,
+          56.889893,
+          58.318091,
+          55.328545
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 42.72336,
+        "return_pct": -14.55328,
+        "realized_drawdown_pct": -16.346915,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.304151,
+        "funding_stress_cad": 1.176389,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -6.871471,
+        "daily_realized_cad": [
+          49.431727,
+          49.026558,
+          47.224892,
+          43.616941,
+          42.72336
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 3,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 54.123437,
+        "return_pct": 8.246874,
+        "realized_drawdown_pct": -5.387504,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 6.474556,
+        "funding_stress_cad": 1.5,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.367419,
+        "daily_realized_cad": [
+          49.238449,
+          48.401665,
+          48.967577,
+          51.723596,
+          51.119166,
+          50.180212,
+          49.946392,
+          49.931932,
+          52.621285,
+          54.553593,
+          55.294448,
+          56.365596,
+          54.123437
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 44.184742,
+        "return_pct": -11.630517,
+        "realized_drawdown_pct": -13.032428,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 3.443146,
+        "funding_stress_cad": 0.9375,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -5.515965,
+        "daily_realized_cad": [
+          49.576691,
+          49.277397,
+          47.886879,
+          44.956738,
+          44.184742
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 2,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 53.608863,
+        "return_pct": 7.217726,
+        "realized_drawdown_pct": -3.655713,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.495892,
+        "funding_stress_cad": 1.025,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 2.081865,
+        "daily_realized_cad": [
+          49.319438,
+          48.761583,
+          49.554702,
+          50.501021,
+          50.098068,
+          49.472099,
+          48.815994,
+          49.793828,
+          51.320826,
+          52.176654,
+          53.388709,
+          54.038884,
+          53.608863
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 45.981876,
+        "return_pct": -8.036249,
+        "realized_drawdown_pct": -8.997174,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.385465,
+        "funding_stress_cad": 0.6,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.16797,
+        "daily_realized_cad": [
+          49.708427,
+          49.858273,
+          48.731344,
+          46.49654,
+          45.981876
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 1,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 53.567648,
+        "return_pct": 7.135295,
+        "realized_drawdown_pct": -3.658482,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.46262,
+        "funding_stress_cad": 1.015378,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 2.043503,
+        "daily_realized_cad": [
+          49.318947,
+          48.770474,
+          49.543192,
+          50.479166,
+          50.076213,
+          49.450514,
+          48.797654,
+          49.755466,
+          51.27961,
+          52.135438,
+          53.347493,
+          53.997668,
+          53.567648
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.111498,
+        "return_pct": -7.777004,
+        "realized_drawdown_pct": -8.739489,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.314512,
+        "funding_stress_cad": 0.583101,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -4.033479,
+        "daily_realized_cad": [
+          49.707472,
+          49.852449,
+          48.732364,
+          46.589906,
+          46.111498
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 3,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 53.247977,
+        "return_pct": 6.495954,
+        "realized_drawdown_pct": -3.317371,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.046302,
+        "funding_stress_cad": 0.9225,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.873678,
+        "daily_realized_cad": [
+          49.387495,
+          48.885424,
+          49.599232,
+          50.450919,
+          50.088261,
+          49.524889,
+          48.934395,
+          49.814445,
+          51.188743,
+          51.958989,
+          53.049838,
+          53.634995,
+          53.247977
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 46.383688,
+        "return_pct": -7.232624,
+        "realized_drawdown_pct": -8.105927,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.146918,
+        "funding_stress_cad": 0.54,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.751173,
+        "daily_realized_cad": [
+          49.737584,
+          49.872446,
+          48.858209,
+          46.846886,
+          46.383688
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 2,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 52.748958,
+        "return_pct": 5.497916,
+        "realized_drawdown_pct": -3.745247,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.316371,
+        "funding_stress_cad": 1.0,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 0.911613,
+        "daily_realized_cad": [
+          49.492299,
+          48.934443,
+          49.311718,
+          51.149064,
+          50.746111,
+          50.120141,
+          49.964262,
+          49.954622,
+          51.747524,
+          53.035729,
+          53.529632,
+          54.243731,
+          52.748958
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 46.123161,
+        "return_pct": -7.753678,
+        "realized_drawdown_pct": -8.734474,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.29543,
+        "funding_stress_cad": 0.625,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.67731,
+        "daily_realized_cad": [
+          49.717794,
+          49.518265,
+          48.591253,
+          46.637826,
+          46.123161
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 1,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 50.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 52.708314,
+        "return_pct": 5.416627,
+        "realized_drawdown_pct": -3.748033,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 4.296558,
+        "funding_stress_cad": 0.994031,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 0.888182,
+        "daily_realized_cad": [
+          49.48768,
+          48.937332,
+          49.303374,
+          51.123505,
+          50.720552,
+          50.093238,
+          49.926406,
+          49.915229,
+          51.706879,
+          52.995084,
+          53.488987,
+          54.203086,
+          52.708314
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 46.244164,
+        "return_pct": -7.511672,
+        "realized_drawdown_pct": -8.493865,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.222351,
+        "funding_stress_cad": 0.606293,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -3.554736,
+        "daily_realized_cad": [
+          49.716822,
+          49.515722,
+          48.601772,
+          46.723949,
+          46.244164
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 2,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 52.165318,
+        "return_pct": 4.330636,
+        "realized_drawdown_pct": -2.267887,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.697535,
+        "funding_stress_cad": 0.615,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.249119,
+        "daily_realized_cad": [
+          49.591663,
+          49.25695,
+          49.732821,
+          50.300613,
+          50.058841,
+          49.683259,
+          49.289596,
+          49.876297,
+          50.792496,
+          51.305992,
+          52.033225,
+          52.42333,
+          52.165318
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 47.589125,
+        "return_pct": -4.821749,
+        "realized_drawdown_pct": -5.420962,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.431279,
+        "funding_stress_cad": 0.36,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.500782,
+        "daily_realized_cad": [
+          49.825056,
+          49.914964,
+          49.238806,
+          47.897924,
+          47.589125
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 1,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 51.804432,
+        "return_pct": 3.608863,
+        "realized_drawdown_pct": -1.906082,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.247946,
+        "funding_stress_cad": 0.5125,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 1.040932,
+        "daily_realized_cad": [
+          49.659719,
+          49.380791,
+          49.777351,
+          50.250511,
+          50.049034,
+          49.736049,
+          49.407997,
+          49.896914,
+          50.660413,
+          51.088327,
+          51.694354,
+          52.019442,
+          51.804432
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 47.990938,
+        "return_pct": -4.018124,
+        "realized_drawdown_pct": -4.522213,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.192732,
+        "funding_stress_cad": 0.3,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -2.083985,
+        "daily_realized_cad": [
+          49.854214,
+          49.929137,
+          49.365672,
+          48.24827,
+          47.990938
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 1,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 200,
+      "margin_cad": 25.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 51.374479,
+        "return_pct": 2.748958,
+        "realized_drawdown_pct": -1.956272,
+        "trades": 96,
+        "wins": 45,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 2.158185,
+        "funding_stress_cad": 0.5,
+        "status": "complete",
+        "positive_days": 6,
+        "active_days": 13,
+        "gain_without_best_day_cad": 0.455806,
+        "daily_realized_cad": [
+          49.74615,
+          49.467222,
+          49.655859,
+          50.574532,
+          50.373055,
+          50.060071,
+          49.982131,
+          49.977311,
+          50.873762,
+          51.517864,
+          51.764816,
+          52.121865,
+          51.374479
+        ],
+        "exit_counts": {
+          "time": 84,
+          "stop": 8,
+          "target": 4,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.061581,
+        "return_pct": -3.876839,
+        "realized_drawdown_pct": -4.390578,
+        "trades": 51,
+        "wins": 22,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.147715,
+        "funding_stress_cad": 0.3125,
+        "status": "complete",
+        "positive_days": 0,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.838655,
+        "daily_realized_cad": [
+          49.858897,
+          49.759132,
+          49.295626,
+          48.318913,
+          48.061581
+        ],
+        "exit_counts": {
+          "time": 46,
+          "stop": 5,
+          "target": 0,
+          "liquidation": 0
+        }
+      }
+    },
+    {
+      "policy": 12,
+      "lev": 1,
+      "horizon": 30,
+      "stop_bps": 100,
+      "target_bps": 100,
+      "margin_cad": 15.0,
+      "cost_bps": 9,
+      "discovery": {
+        "ending_cad": 51.082659,
+        "return_pct": 2.165318,
+        "realized_drawdown_pct": -1.163568,
+        "trades": 100,
+        "wins": 51,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 1.348767,
+        "funding_stress_cad": 0.3075,
+        "status": "complete",
+        "positive_days": 7,
+        "active_days": 13,
+        "gain_without_best_day_cad": 0.624559,
+        "daily_realized_cad": [
+          49.795832,
+          49.628475,
+          49.866411,
+          50.150306,
+          50.02942,
+          49.84163,
+          49.644798,
+          49.938148,
+          50.396248,
+          50.652996,
+          51.016613,
+          51.211665,
+          51.082659
+        ],
+        "exit_counts": {
+          "time": 70,
+          "stop": 8,
+          "target": 22,
+          "liquidation": 0
+        }
+      },
+      "validation": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      },
+      "validation_1x": {
+        "ending_cad": 48.794563,
+        "return_pct": -2.410875,
+        "realized_drawdown_pct": -2.71904,
+        "trades": 53,
+        "wins": 23,
+        "cancelled": 0,
+        "liquidations_proxy": 0,
+        "estimated_fees_cad": 0.715639,
+        "funding_stress_cad": 0.18,
+        "status": "complete",
+        "positive_days": 1,
+        "active_days": 5,
+        "gain_without_best_day_cad": -1.250391,
+        "daily_realized_cad": [
+          49.912528,
+          49.957482,
+          49.619403,
+          48.948962,
+          48.794563
+        ],
+        "exit_counts": {
+          "time": 42,
+          "stop": 6,
+          "target": 5,
+          "liquidation": 0
+        }
+      }
+    }
+  ],
+  "assumptions": {
+    "initial_cad": 50.0,
+    "minimum_notional_cad": 15.0,
+    "maintenance_proxy": 0.005,
+    "funding_stress_bps_hour": 5.0,
+    "isolated": true,
+    "one_position": true,
+    "stop_target_same_bar": "adverse_first; liquidation stress before stop",
+    "fee_model": "half roundtrip each side on actual entry/exit notional proxy"
+  },
+  "audit_columns": [
+    "policy",
+    "lev",
+    "horizon",
+    "stop_bps",
+    "target_bps",
+    "margin_cad",
+    "cost_bps",
+    "ending_cad",
+    "realized_dd_fraction",
+    "trades",
+    "liquidations_proxy",
+    "status"
+  ],
+  "warning": "Research stress proxy only. Traded OHLC not mark, unknown intrabar sequence and real fills, hypothetical funding and maintenance, no per-asset leverage limit or venue eligibility. Reused validation; last five days excluded."
+}
