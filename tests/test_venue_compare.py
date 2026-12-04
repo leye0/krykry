@@ -39,3 +39,14 @@ class CompareTests(unittest.TestCase):
             v.book("BTC",{"coin":"ETH","time":0,"levels":[[],[]]})
     def test_no_order_endpoint(self):
         with self.assertRaises(ValueError):v.info("exchange")
+
+    def test_historical_fx_uses_prior_day(self):
+        from datetime import date
+        from krykry.venue_replay import fx_before
+        self.assertEqual(fx_before({"2026-09-03":1.4,"2026-09-04":1.5},date(2026,9,4))["cad_per_usdc_proxy"],1.4)
+    def test_funding_timestamp_offset(self):
+        w=v.wallet(1000.)
+        v.trade(w,"BTC",self.b,self.pair,"buy",100.,2,"2026-12-04")
+        v.carry(w,"BTC",dict(self.pair,mark=100.),[{"time":v.HOUR+76,"fundingRate":".001"}],
+            [{"t":0,"l":"99"},{"t":v.HOUR,"o":"100"}],v.HOUR,"2026-12-05")
+        self.assertGreater(w["funding_paid"],0)

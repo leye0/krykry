@@ -4,7 +4,7 @@ on:
     - cron: '20 0 * * *'
   push:
     branches: [main]
-    paths: ['krykry/venue_compare.py','tests/test_venue_compare.py','.github/workflows/venue-comparison.yml']
+    paths: ['krykry/venue_compare.py','krykry/venue_replay.py','tests/test_venue_compare.py','.github/workflows/venue-comparison.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,8 +28,14 @@ jobs:
           git config remote.origin.promisor true
           git config remote.origin.partialclonefilter blob:none
           git fetch --no-tags --depth=1 --filter=blob:none origin results-store
-          for file in venue-comparison.json venue-comparison-candles.json paper-candles.json; do
+          for file in venue-comparison.json venue-comparison-candles.json paper-candles.json paper-history.json venue-replay-inputs.json; do
             if git cat-file -e "FETCH_HEAD:$file"; then git show "FETCH_HEAD:$file" > "site/$file"; fi
           done
-      - run: python -m krykry.venue_compare
+      - name: Seed historical comparison and run daily session
+        run: |
+          python -m krykry.venue_replay
+          python -m krykry.venue_compare
+          if test -s site/venue-replay-inputs.json; then
+            python scripts/results_store.py write site/venue-replay-inputs.json
+          fi
       - run: python scripts/results_store.py write site/venue-comparison.json site/venue-comparison-candles.json

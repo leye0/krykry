@@ -34,6 +34,7 @@ function render(){
  const s=state,cs=selected(view.value),snap=s.snapshot;
  $("updated").textContent="Dernière session · "+new Date(snap.observed_at).toLocaleString("fr-CA",{timeZone:"America/Toronto"});
  $("comparisonStatus").textContent="Depuis le "+s.start_day+" · "+snap.common_market_count+" marchés communs · "+snap.signal_count+" actifs avec signaux · BTC "+(snap.btc_gate?"actif":"inactif")+" · Candidats : "+(snap.candidates.join(", ")||"aucun");
+ if(s.replay)$("comparisonStatus").textContent+=" · Rejeu du "+s.replay.start+" au "+s.replay.end+" · Prospectif depuis le "+s.replay.live_from; 
  const cards=clear("comparisonCards"),legend=clear("comparisonLegend");
  for(const c of cs){const w=s.wallets[c.id],m=metrics(w,s.initial_cad),card=el("div",null,cards,"metric");el("div",c.label,card,"label").style.color=c.color;el("div",cad(m.equity),card,"value");el("div",pct(m.ret)+" depuis le départ",card,"detail "+cls(m.ret));const l=el("span",null,legend),dot=el("i",null,l,"dot");dot.style.background=c.color;el("span",c.label,l);}
  table("comparisonStats",["Mesure",...cs.map(c=>c.label)],[
@@ -48,8 +49,8 @@ function render(){
  const positions=cs.flatMap(c=>Object.entries(s.wallets[c.id].positions).map(([sym,p])=>[c.label,sym,num(p.qty,8),c.unit==="CAD"?num(p.mark)+" CAD":num(p.margin)+" USDC (marge)",p.due??"—"]));
  table("comparisonPositions",["Configuration","Actif","Quantité","Valeur / marge","Échéance"],positions);
  const trades=cs.flatMap(c=>s.wallets[c.id].trades.map(t=>({c,t}))).sort((a,b)=>b.t.day.localeCompare(a.t.day));
- table("comparisonTrades",["Date UTC","Configuration","Actif","Sens","Quantité","Notionnel","Frais"],trades.map(({c,t})=>[t.day,c.label,t.symbol,({buy:"ACHAT",sell:"VENTE",liquidation:"LIQUIDATION"})[t.side]??t.side,num(t.qty??t.quantity,8),Number.isFinite(t.notional_usdc??t.notional_cad)?num(t.notional_usdc??t.notional_cad)+" "+c.unit:"—",Number.isFinite(t.fee_usdc??t.fee_cad)?num(t.fee_usdc??t.fee_cad)+" "+c.unit:"—"]));
- table("comparisonHistory",["Date UTC",...cs.map(c=>c.label)],points(s,view.value).reverse().map(p=>[p.day,...cs.map(c=>cad(p.values[c.id]))]));
+ table("comparisonTrades",["Date UTC","Phase","Configuration","Actif","Sens","Quantité","Notionnel","Frais"],trades.map(({c,t})=>[t.day,t.phase==="retrospective"?"Rejeu":"Prospectif",c.label,t.symbol,({buy:"ACHAT",sell:"VENTE",liquidation:"LIQUIDATION"})[t.side]??t.side,num(t.qty??t.quantity,8),Number.isFinite(t.notional_usdc??t.notional_cad)?num(t.notional_usdc??t.notional_cad)+" "+c.unit:"—",Number.isFinite(t.fee_usdc??t.fee_cad)?num(t.fee_usdc??t.fee_cad)+" "+c.unit:"—"]));
+ table("comparisonHistory",["Date UTC","Phase",...cs.map(c=>c.label)],points(s,view.value).reverse().map(p=>[p.day,s.replay&&p.day<s.replay.live_from?"Rejeu":"Prospectif",...cs.map(c=>cad(p.values[c.id]))]));
  chart();
 }
 function chart(){
@@ -62,12 +63,13 @@ function chart(){
  const x=i=>ps.length===1?(W+L-R)/2:L+i*(W-L-R)/(ps.length-1),y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");svg.setAttribute("aria-label","Courbes de capital en CAD");root.append(svg);
  function shape(tag,attr,text){let e=document.createElementNS(svg.namespaceURI,tag);Object.entries(attr).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;svg.append(e);return e}
+ const hist=state.replay?ps.findLastIndex(p=>p.day<state.replay.live_from):-1;if(hist>=0){const edge=hist===ps.length-1?W-R:(x(hist)+x(hist+1))/2;shape("rect",{x:L,y:T,width:Math.max(0,edge-L),height:H-T-B,fill:"#26334a",opacity:".4"});}
  for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4;shape("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),class:"gridline"});shape("text",{x:L-7,y:y(v)+4,"text-anchor":"end",class:"axis"},num(v,0));}
  shape("line",{x1:L,x2:W-R,y1:y(initial),y2:y(initial),stroke:"#8899b0","stroke-dasharray":"5 5"});
  for(const c of cs){let d="",pen=false;ps.forEach((p,i)=>{const v=p.values[c.id];if(!Number.isFinite(v)){pen=false;return;}d+=(pen?"L":"M")+x(i)+","+y(v)+" ";pen=true;});shape("path",{d,stroke:c.color,"stroke-width":2.5,fill:"none","stroke-dasharray":c.id==="hyperliquid_2x"?"5 3":"none"});const i=ps.findLastIndex(p=>Number.isFinite(p.values[c.id]));if(i>=0)shape("circle",{cx:x(i),cy:y(ps[i].values[c.id]),r:3,fill:c.color});}
  const ticks=Math.min(ps.length,5);for(let j=0;j<ticks;j++){const i=ticks===1?0:Math.round(j*(ps.length-1)/(ticks-1));shape("text",{x:x(i),y:H-6,class:"axis","text-anchor":i===0&&ticks>1?"start":i===ps.length-1&&ticks>1?"end":"middle"},ps[i].day.slice(5));}
  const line=shape("line",{x1:L,x2:L,y1:T,y2:H-B,class:"cursor",visibility:"hidden"}),tip=el("div",null,root,"tip");tip.hidden=true;let current=ps.length-1;
- function show(i){current=Math.max(0,Math.min(ps.length-1,i));const p=ps[current],xx=x(current);line.setAttribute("x1",xx);line.setAttribute("x2",xx);line.setAttribute("visibility","visible");tip.replaceChildren();el("b",p.day,tip);for(const c of cs){const r=el("div",null,tip);el("span",c.label,r);el("strong",cad(p.values[c.id]),r).style.color=c.color;}tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,xx+10))+"px";tip.style.top="8px";}
+ function show(i){current=Math.max(0,Math.min(ps.length-1,i));const p=ps[current],xx=x(current);line.setAttribute("x1",xx);line.setAttribute("x2",xx);line.setAttribute("visibility","visible");tip.replaceChildren();el("b",p.day+(state.replay&&p.day<state.replay.live_from?" · Rejeu":" · Prospectif"),tip);for(const c of cs){const r=el("div",null,tip);el("span",c.label,r);el("strong",cad(p.values[c.id]),r).style.color=c.color;}tip.hidden=false;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,xx+10))+"px";tip.style.top="8px";}
  root.tabIndex=0;root.onpointermove=e=>show(ps.length===1?0:Math.round((e.clientX-root.getBoundingClientRect().left-L)/(W-L-R)*(ps.length-1)));root.onpointerdown=root.onpointermove;root.onpointerleave=()=>{tip.hidden=true;line.setAttribute("visibility","hidden");};root.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(current+(e.key==="ArrowRight"?1:-1));}};
 }
 async function load(){

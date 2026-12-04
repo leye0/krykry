@@ -118,7 +118,8 @@ def carry(w,s,pair,rows,candles,end,day):
     if end-start>7*24*HOUR:raise ValueError("gap >7 days; manual review")
     rates={}
     for x in rows:
-        t=int(x["time"]);rate=float(x["fundingRate"])
+        raw=int(x["time"]);t=round(raw/HOUR)*HOUR;rate=float(x["fundingRate"])
+        if abs(raw-t)>60000:raise ValueError("unexpected funding timestamp")
         if not math.isfinite(rate) or t in rates:raise ValueError("bad funding history")
         rates[t]=rate
     bars={int(x["t"]):x for x in candles}
