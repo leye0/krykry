@@ -21,6 +21,10 @@ jobs:
         run: python scripts/results_store.py bootstrap https://leye0.github.io/krykry
       - name: Verify persistent results
         run: python scripts/results_store.py verify
+      - name: Check portfolio dashboard logic
+        run: |
+          node --check site/portfolio.js
+          node --test tests/test_portfolio_ui.cjs
       - name: Prepare HTML and JavaScript only
         run: |
           mkdir -p static-pages
