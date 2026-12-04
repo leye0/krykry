@@ -99,9 +99,29 @@ def reconcile(x,minute):
     ohlc=np.column_stack((a[i,first,0],hi,lo,a[i,last,3]))
     ok=has&ref
     match=np.all(np.isclose(ohlc[ok],minute[ok,:4],rtol=1e-7,atol=1e-12),axis=1)
+    error=np.abs(ohlc[ok]/minute[ok,:4]-1)*10000
+    worst=error.max(axis=1) if len(error) else np.array([])
+    volerr=np.abs(vol-m)/np.where(ref,m,1)
     return dict(minute_volume_ratio=float(vol.sum()/m[ref].sum()) if ref.any() else None,
+        price_field_exact_fraction=np.isclose(ohlc[ok],minute[ok,:4],rtol=1e-7,atol=1e-12).mean(axis=0).tolist() if len(error) else [],
+        price_error_p99_bps=float(np.quantile(worst,.99)) if len(worst) else None,
+        price_error_max_bps=float(worst.max()) if len(worst) else None,
+        within_1bp_fraction=float((worst<=1).mean()) if len(worst) else None,
+        minute_volume_error_p99_fraction=float(np.quantile(volerr[ref],.99)) if ref.any() else None,
         matched_active_minutes=int(ok.sum()),reference_active_minutes=int(ref.sum()),
         ohlc_match_fraction=float(match.mean()) if len(match) else None)
+
+def quality_ok(market,c):
+    if c["minute_volume_ratio"] is None or not .995<=c["minute_volume_ratio"]<=1.005:
+        return False
+    if c["reference_active_minutes"]==0 or c["matched_active_minutes"]!=c["reference_active_minutes"]:
+        return False
+    if c["minute_volume_error_p99_fraction"] is None or c["minute_volume_error_p99_fraction"]>.01:
+        return False
+    if market=="spot":
+        return c["ohlc_match_fraction"] is not None and c["ohlc_match_fraction"]>=.99
+    return (c["within_1bp_fraction"] is not None and c["within_1bp_fraction"]>=.99
+            and c["price_error_max_bps"] is not None and c["price_error_max_bps"]<=5.)
 
 def acquire(task,root,ref):
     market,s,d=task;first=day_ms(d);stamp=d.isoformat()
@@ -116,8 +136,9 @@ def acquire(task,root,ref):
         if offset<0 or offset+1440>len(z["values"]):raise ValueError("reference day outside range")
         minute=z["values"][offset:offset+1440]
     check=reconcile(x,minute)
-    # Gross discrepancy is quarantined, not silently accepted.
-    if check["minute_volume_ratio"] is None or not .95<=check["minute_volume_ratio"]<=1.05 or check["ohlc_match_fraction"] is None or check["ohlc_match_fraction"]<.95:
+    # Distinguish exact match from small price deviations; use a strict
+    # economic-error gate for aggregate trades. Never overwrite source OHLC.
+    if not quality_ok(market,check):
         raise ValueError("minute reconciliation failed "+json.dumps(check))
     dest=root/market.replace("/","_")/s/(stamp+".npz");dest.parent.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(dest,values=x,first_ms=np.int64(first),step_ms=np.int64(STEP),columns=np.array(COLS),

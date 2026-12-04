@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from krykry.micro_5s import empty,merge,ts_ms,N,reconcile
+from krykry.micro_5s import empty,merge,ts_ms,N,reconcile,quality_ok
 
 class FiveSecondTests(unittest.TestCase):
     def test_chunk_boundaries(self):
@@ -19,3 +19,11 @@ class FiveSecondTests(unittest.TestCase):
         r=reconcile(x,m)
         self.assertEqual(r["minute_volume_ratio"],1)
         self.assertEqual(r["ohlc_match_fraction"],1)
+
+    def test_price_tolerance_not_exact_gate(self):
+        m=dict(minute_volume_ratio=1.,reference_active_minutes=1440,matched_active_minutes=1440,
+          minute_volume_error_p99_fraction=.001,ohlc_match_fraction=.93,within_1bp_fraction=.999,price_error_max_bps=2.)
+        self.assertTrue(quality_ok("futures/um",m))
+        self.assertFalse(quality_ok("spot",m))
+        m["price_error_max_bps"]=6.
+        self.assertFalse(quality_ok("futures/um",m))
