@@ -1,0 +1,58 @@
+name: Microtrading isolated leverage stress search
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['krykry/micro_leverage.py','tests/test_micro_leverage.py','.github/workflows/micro-leverage.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-micro-leverage
+  cancel-in-progress: false
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 numba==0.61.2
+      - run: python -m unittest discover -s tests -p 'test_micro*.py' -v
+      - name: Restore pinned market and feature snapshots
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 8ab8416dd18d9f4198183965de764f263f6dec89
+          mkdir -p micro-data
+          git archive FETCH_HEAD:2026-11-04--2026-12-03 | tar -x -C micro-data
+          git fetch --depth=1 origin efc7a7d74cb35a53d397cc0623fbbf465f941dd9
+          mkdir -p micro-variants
+          git archive FETCH_HEAD:minute-v2/2026-11-04--2026-11-28 | tar -x -C micro-variants
+      - run: python -m krykry.micro_leverage
+      - name: Persist complete discovery grid
+        run: |
+          set -euo pipefail
+          ref=refs/heads/source-micro-features
+          git config user.name krykry-source
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --depth=1 --filter=blob:none origin "$ref"
+          base=$(git rev-parse FETCH_HEAD)
+          export GIT_INDEX_FILE=$(mktemp)
+          rm "$GIT_INDEX_FILE"
+          git read-tree "$base"
+          file=site/micro-leverage-v1-grid.npz
+          test "$(stat -c%s "$file")" -lt 99614720
+          name=leverage-v1/micro-leverage-v1-grid.npz
+          blob=$(git hash-object -w "$file")
+          old=$(git ls-files -s -- "$name" | awk '{print $2}')
+          if [ -n "$old" ] && [ "$old" != "$blob" ]; then echo "Immutable grid conflict"; exit 1; fi
+          git update-index --add --cacheinfo "100644,$blob,$name"
+          tree=$(git write-tree --missing-ok)
+          if [ "$tree" != "$(git rev-parse "$base^{tree}")" ]; then
+            commit=$(git commit-tree "$tree" -p "$base" -m "Persist leverage discovery grid")
+            git push origin "$commit:$ref"
+          fi
+      - run: python scripts/results_store.py write site/micro-leverage-v1.json
