@@ -1,0 +1,367 @@
+{
+  "version": "minute-v2",
+  "banks": [
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        3,
+        10,
+        30
+      ],
+      "strength": 1.4,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        5,
+        15,
+        60
+      ],
+      "strength": 1.4,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 0.7,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.0,
+      "memory": 10
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 1
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 3
+    },
+    {
+      "window": [
+        15,
+        45,
+        120
+      ],
+      "strength": 1.4,
+      "memory": 10
+    }
+  ],
+  "signals": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "files": [
+    "1INCHUSDT.npz",
+    "AAVEUSDT.npz",
+    "ACHUSDT.npz",
+    "ADAUSDT.npz",
+    "ALGOUSDT.npz",
+    "ANKRUSDT.npz",
+    "API3USDT.npz",
+    "APTUSDT.npz",
+    "ARBUSDT.npz",
+    "ATOMUSDT.npz",
+    "AVAXUSDT.npz",
+    "AXSUSDT.npz",
+    "BANDUSDT.npz",
+    "BATUSDT.npz",
+    "BCHUSDT.npz",
+    "BNBUSDT.npz",
+    "BTCUSDT.npz",
+    "CELOUSDT.npz",
+    "CHZUSDT.npz",
+    "COMPUSDT.npz",
+    "COTIUSDT.npz",
+    "CRVUSDT.npz",
+    "DASHUSDT.npz",
+    "DOGEUSDT.npz",
+    "DOTUSDT.npz",
+    "DYDXUSDT.npz",
+    "EGLDUSDT.npz",
+    "EIGENUSDT.npz",
+    "ENAUSDT.npz",
+    "ENJUSDT.npz",
+    "ENSUSDT.npz",
+    "ETCUSDT.npz",
+    "ETHUSDT.npz",
+    "FETUSDT.npz",
+    "FILUSDT.npz",
+    "FLOWUSDT.npz",
+    "GALAUSDT.npz",
+    "GMXUSDT.npz",
+    "GRTUSDT.npz",
+    "HBARUSDT.npz",
+    "ICPUSDT.npz",
+    "ILVUSDT.npz",
+    "IMXUSDT.npz",
+    "INJUSDT.npz",
+    "IOTAUSDT.npz",
+    "JTOUSDT.npz",
+    "JUPUSDT.npz",
+    "KASUSDT.npz",
+    "KAVAUSDT.npz",
+    "LDOUSDT.npz",
+    "LINKUSDT.npz",
+    "LRCUSDT.npz",
+    "LTCUSDT.npz",
+    "MANAUSDT.npz",
+    "MASKUSDT.npz",
+    "MINAUSDT.npz",
+    "MKRUSDT.npz",
+    "NEARUSDT.npz",
+    "NEOUSDT.npz",
+    "NOTUSDT.npz",
+    "ONDOUSDT.npz",
+    "OPUSDT.npz",
+    "PENDLEUSDT.npz",
+    "PYTHUSDT.npz",
+    "QNTUSDT.npz",
+    "RENDERUSDT.npz",
+    "ROSEUSDT.npz",
+    "RUNEUSDT.npz",
+    "SANDUSDT.npz",
+    "SEIUSDT.npz",
+    "SKLUSDT.npz",
+    "SNXUSDT.npz",
+    "SOLUSDT.npz",
+    "STRKUSDT.npz",
+    "STXUSDT.npz",
+    "SUIUSDT.npz",
+    "SUSHIUSDT.npz",
+    "TAOUSDT.npz",
+    "THETAUSDT.npz",
+    "TIAUSDT.npz",
+    "TONUSDT.npz",
+    "TRBUSDT.npz",
+    "TRXUSDT.npz",
+    "UNIUSDT.npz",
+    "VETUSDT.npz",
+    "WIFUSDT.npz",
+    "WLDUSDT.npz",
+    "XLMUSDT.npz",
+    "XRPUSDT.npz",
+    "XTZUSDT.npz",
+    "YFIUSDT.npz",
+    "ZECUSDT.npz",
+    "ZILUSDT.npz",
+    "ZKUSDT.npz",
+    "ZROUSDT.npz"
+  ],
+  "horizons": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    30,
+    60,
+    120,
+    240
+  ],
+  "first_ms": 1793750400000
+}
