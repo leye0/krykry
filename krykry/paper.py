@@ -11,7 +11,9 @@ from .shock_diagnostics import features
 from .signal_events import rising
 from .defensive import EVENTS
 from .storage import atomic_json
-FEE=.008
+from . import ndax_public as ndax
+FEE=ndax.FEE
+VENUE=ndax.VENUE
 INITIAL=1000.
 STATE=Path("site/paper.json")
 CANDLES=Path("site/paper-candles.json")
@@ -79,7 +81,7 @@ def signals(cache,day,pairs):
     candidates=sorted([names[j][:-4] for j in np.flatnonzero(event[-1])],key=lambda s:(universe[s]["shock"],s))
     return {"day":str(day),"btc_gate":gate,"candidates":candidates,"universe":universe}
 def wallet():return {"cash":INITIAL,"positions":{},"trades":[],"history":[],"last_day":None,"fees":0.}
-def state():return {"schema":1,"mode":"PAPER_ONLY","currency":"CAD","initial":INITIAL,"reference":wallet(),"agent":wallet(),"snapshot":None,"decisions":[]}
+def state():return {"schema":1,"venue":VENUE,"fee_rate":FEE,"mode":"PAPER_ONLY","currency":"CAD","initial":INITIAL,"reference":wallet(),"agent":wallet(),"snapshot":None,"decisions":[]}
 def book(pair):
     a=kraken("Depth",{"pair":pair["name"],"count":50})
     if len(a)!=1:raise ValueError("unexpected depth response")
@@ -104,21 +106,23 @@ def fill(w,s,side,amount,pair,b,day,reason,due=None,topup=False):
         budget=min(w["cash"],amount)/(1+FEE)
         q,c=sweep(b["asks"],budget=budget)
         if c<budget-1e-6:return False
-        q=rounded(q,pair["decimals"]);q2,c=sweep(b["asks"],qty=q)
+        q=ndax.floor_step(q,pair["step"]) if "step" in pair else rounded(q,pair["decimals"]);q2,c=sweep(b["asks"],qty=q)
         if q2+1e-10<q or q<pair["min_qty"] or c<pair["min_cost"]:return False
         fee=c*FEE
         if c+fee>w["cash"]+1e-8:return False
         w["cash"]-=c+fee
-        w["positions"][s]={"qty":q+(prev["qty"] if prev else 0.),"basis":c+fee+(prev["basis"] if prev else 0.),"entered":prev["entered"] if prev else day,"due":due,"mark":None}
+        w["positions"][s]={"qty":float(Decimal(str(q))+Decimal(str(prev["qty"]))) if prev else q,"basis":c+fee+(prev["basis"] if prev else 0.),"entered":prev["entered"] if prev else day,"due":due,"mark":None}
         pnl=None
     elif side=="sell":
         if s not in w["positions"]:return False
-        pos=w["positions"][s];q=pos["qty"];q2,c=sweep(b["bids"],qty=q)
+        pos=w["positions"][s];q=pos["qty"]
+        if "step" in pair and abs(ndax.floor_step(q+1e-12,pair["step"])-q)>1e-10:return False
+        q2,c=sweep(b["bids"],qty=q)
         if q2+1e-10<q or q<pair["min_qty"] or c<pair["min_cost"]:return False
         fee=c*FEE;w["cash"]+=c-fee;pnl=c-fee-pos["basis"];del w["positions"][s]
     else:raise ValueError("side")
     w["fees"]+=fee
-    w["trades"].append({"day":day,"timestamp":b["observed_at"],"symbol":s,"side":side,"quantity":q,"vwap":c/q,"notional_cad":c,"fee_cad":fee,"pnl_cad":pnl,"reason":reason,"book":b})
+    w["trades"].append({"day":day,"venue":pair.get("venue",VENUE),"fee_rate":FEE,"timestamp":b["observed_at"],"symbol":s,"side":side,"quantity":q,"vwap":c/q,"notional_cad":c,"fee_cad":fee,"pnl_cad":pnl,"reason":reason,"book":b})
     assert w["cash"]>=-1e-8
     return True
 def mark(w,books):
@@ -168,18 +172,32 @@ def agent(w,req,snap,pairs,books,day):
         outcomes.append({"order":o,"filled":ok})
     record(w,books,day)
     return outcomes
+def migrate(st):
+    if st.get("venue")==VENUE:return st
+    if st.get("venue","kraken_cad")!="kraken_cad":raise ValueError("unexpected previous venue")
+    # No fictitious transfer, forced sale or reset of invested capital.
+    for k in ("reference","agent"):
+        w=st[k]
+        if w["positions"] or w["trades"] or abs(w["cash"]-INITIAL)>1e-8 or w["fees"]!=0:
+            raise ValueError("cannot migrate a non-pristine wallet without explicit accounting")
+    new=state()
+    new["previous_venues"]=[{"venue":"kraken_cad","archived_at":now().isoformat(),"state":st}]
+    new["migration"]={"from":"kraken_cad","to":VENUE,"timestamp":now().isoformat(),"reason":"both original wallets remained in cash"}
+    return new
 def main():
     mode=sys.argv[1] if len(sys.argv)>1 else "snapshot"
     day=now().date();d=str(day)
     st=json.loads(STATE.read_text()) if STATE.exists() else state()
     assert st["mode"]=="PAPER_ONLY" and st["schema"]==1
-    pairs=markets()
+    if mode=="agent" and st.get("venue")!=VENUE:raise ValueError("NDAX snapshot not initialized")
+    st=migrate(st)
+    pairs=ndax.markets()
     if mode=="snapshot":
         if st["reference"]["last_day"]==d:print("PAPER snapshot already recorded",d);return
         cache=json.loads(CANDLES.read_text()) if CANDLES.exists() else json.loads((DATA/"market.json").read_text())
         cache=update_candles(cache,pairs,day);atomic_json(CANDLES,cache)
-        snap=signals(cache,day,pairs);st["snapshot"]=snap
-        targets=set(snap["candidates"])|{BTC}|set(st["reference"]["positions"])|set(st["agent"]["positions"])
+        snap=signals(cache,day,pairs);snap["venue"]=VENUE;snap["fee_rate"]=FEE;st["snapshot"]=snap
+        targets=set(snap["candidates"])|{BTC,"ETH","SOL"}|set(st["reference"]["positions"])|set(st["agent"]["positions"])
     elif mode=="agent":
         req=json.loads(REQUEST.read_text());snap=st["snapshot"]
         if not snap or snap["day"]!=d or req.get("day")!=d:raise ValueError("no same-day snapshot or request")
@@ -189,10 +207,16 @@ def main():
     books={};errors={}
     for s in sorted(targets):
         if s not in pairs:errors[s]="not on Canadian CAD market";continue
-        try:books[s]=book(pairs[s])
+        try:books[s]=ndax.book(pairs[s])
         except Exception as exc:errors[s]=str(exc)[:300]
         time.sleep(.15)
     if mode=="snapshot":
+        if BTC not in books:raise RuntimeError("NDAX BTC book unavailable: "+str(errors))
+        # Validate both directions against the live book in an ephemeral wallet only.
+        demo=wallet()
+        if not fill(demo,BTC,"buy",100.,pairs[BTC],books[BTC],d,"nonpersisted live execution probe"):raise RuntimeError("NDAX buy probe failed")
+        if not fill(demo,BTC,"sell",0.,pairs[BTC],books[BTC],d,"nonpersisted live execution probe"):raise RuntimeError("NDAX sell probe failed")
+        snap["execution_probe"]={"budget_cad":100.,"buy":{k:v for k,v in demo["trades"][0].items() if k!="book"},"sell":{k:v for k,v in demo["trades"][1].items() if k!="book"},"roundtrip_cost_cad":1000.-demo["cash"],"persisted_to_wallet":False}
         reference(st["reference"],snap,pairs,books,d)
         snap["markets"]=pairs;snap["quotes"]={s:{"bid":b["bids"][0][0],"ask":b["asks"][0][0],"observed_at":b["observed_at"]} for s,b in books.items()}
         snap["errors"]=errors;snap["captured_at"]=now().isoformat()
@@ -200,5 +224,6 @@ def main():
         outcomes=agent(st["agent"],req,snap,pairs,books,d)
         st["decisions"].append({"day":d,"timestamp":now().isoformat(),"request":req,"outcomes":outcomes,"errors":errors})
     atomic_json(STATE,st)
+    print("PAPER VENUE",VENUE,"markets",len(pairs),"universe",len(st["snapshot"]["universe"]),"gate",st["snapshot"]["btc_gate"],"candidates",st["snapshot"]["candidates"],"probe",json.dumps(st["snapshot"].get("execution_probe")),"errors",json.dumps(errors),flush=True)
     print("PAPER",mode,d,json.dumps({k:{"cash":st[k]["cash"],"positions":list(st[k]["positions"]),"trades":len(st[k]["trades"]),"last_day":st[k]["last_day"]} for k in ("reference","agent")}),flush=True)
 if __name__=="__main__":main()
