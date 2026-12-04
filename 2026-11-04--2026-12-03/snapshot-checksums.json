@@ -1,0 +1,774 @@
+{
+  "source_run": 47394964762,
+  "artifact_id": 15871733595,
+  "files": {
+    "futures_um-1INCHUSDT.npz": {
+      "bytes": 1281567,
+      "sha256": "94a6ba8d91458544f73c80603ddd04f0542d1db1c13b62c60469befc9bf78c13"
+    },
+    "futures_um-AAVEUSDT.npz": {
+      "bytes": 1201705,
+      "sha256": "23124a0ce6d06175a28ee6804beaa4b28e286ef1d09143fd19f0e332d81357e9"
+    },
+    "futures_um-ACHUSDT.npz": {
+      "bytes": 1277034,
+      "sha256": "2e7de7144cee2dd9db1cbedba415fe3a4313697178e146fb31e9cc5bcbb858b1"
+    },
+    "futures_um-ADAUSDT.npz": {
+      "bytes": 1218369,
+      "sha256": "ab107fb1923522cfb6b547414f7a2daa87768ec3f5a6371d99749b0693093d17"
+    },
+    "futures_um-ALGOUSDT.npz": {
+      "bytes": 1551297,
+      "sha256": "8999b490a28442efb05e5c5ebb95f83e83ce9f18d4af642763b7381272465bb7"
+    },
+    "futures_um-ANKRUSDT.npz": {
+      "bytes": 1269013,
+      "sha256": "7a2374581e5639973d11d7a7b517cf3be51709fcbc2285a93038c6ea10441845"
+    },
+    "futures_um-API3USDT.npz": {
+      "bytes": 1186269,
+      "sha256": "07c43651605239f05c6cfb67f3843c584eb55ad48c3e44f68ac365f54e8b97e9"
+    },
+    "futures_um-APTUSDT.npz": {
+      "bytes": 1431903,
+      "sha256": "1b9ce970d9c28d986a687a03655f9b82d452d5a9969a90e1747411c0e0e0e9b3"
+    },
+    "futures_um-ARBUSDT.npz": {
+      "bytes": 1675723,
+      "sha256": "5f26d4cfde835972baadd662816ce7fdb46cf83d6f472b5d1466d78d5c5f1580"
+    },
+    "futures_um-ATOMUSDT.npz": {
+      "bytes": 1302345,
+      "sha256": "e7fc5cc86556d06a4a4d023a47200cfb2ba151409920d7ace9753f2d90c45209"
+    },
+    "futures_um-AVAXUSDT.npz": {
+      "bytes": 1152239,
+      "sha256": "ca2e5b615d888e5961aa3e065ab15a74ef76806ee038fd14bc569ca81cae6a8e"
+    },
+    "futures_um-AXSUSDT.npz": {
+      "bytes": 1165308,
+      "sha256": "8eff0f6a7220f4163efe481099fdf9f207efe28a35325900300345e7ab20a3c4"
+    },
+    "futures_um-BANDUSDT.npz": {
+      "bytes": 1061481,
+      "sha256": "972fb837a9c339f923bc105c886a9b07abc75e7064aa49c94bac2693912c89a8"
+    },
+    "futures_um-BATUSDT.npz": {
+      "bytes": 1586746,
+      "sha256": "cdc61c9fa8a70313786f1fdd53bdd81b9c042c33d13b302e13a8d124aebd6f0d"
+    },
+    "futures_um-BCHUSDT.npz": {
+      "bytes": 1503243,
+      "sha256": "ce8f0fd89521fff75ffcd511451a9d19d2e68b6093e5afd315d99e61e01e8183"
+    },
+    "futures_um-BNBUSDT.npz": {
+      "bytes": 1389595,
+      "sha256": "aeed257ef675a24810fe186364eb08d331f9a07822da806336d3653b308bab32"
+    },
+    "futures_um-BTCUSDT.npz": {
+      "bytes": 1604102,
+      "sha256": "4b97782034f7e2274a660131849949a2401a2634010b9fd676b813057f65d937"
+    },
+    "futures_um-CELOUSDT.npz": {
+      "bytes": 1418854,
+      "sha256": "8b0aa41948cd78afdc53f0ca970ed6a661df27eef44c52a7bcf648dc8f5b85d8"
+    },
+    "futures_um-CHZUSDT.npz": {
+      "bytes": 1131756,
+      "sha256": "a8bf0424ce2f93caae60310b2a1e579587d7a163268395f6672c1cc57e1acd8c"
+    },
+    "futures_um-COMPUSDT.npz": {
+      "bytes": 1202998,
+      "sha256": "b80bb7321566b21121341644629d5a756babbfa4b44c15d6fdc3411b6daad756"
+    },
+    "futures_um-COTIUSDT.npz": {
+      "bytes": 1515864,
+      "sha256": "d6246f8216096cb842430bc0e36535576c4aeca1624b2643fa34a3c0bd1b2180"
+    },
+    "futures_um-CRVUSDT.npz": {
+      "bytes": 1366358,
+      "sha256": "ab6118ca2cf42eef9e764e5c6f54621ef5ca4bb39cc7025459a670afe0b14692"
+    },
+    "futures_um-DASHUSDT.npz": {
+      "bytes": 1403221,
+      "sha256": "f9e5e070de1207fc9611c71e4525d692c3014b48a926c6e910fe3d24fd64ee27"
+    },
+    "futures_um-DOGEUSDT.npz": {
+      "bytes": 1488242,
+      "sha256": "090ef9e021b87469beee775c10712c2b60063e48726d0a5521c17ae55d3fb5e9"
+    },
+    "futures_um-DOTUSDT.npz": {
+      "bytes": 1462326,
+      "sha256": "71107f76d6ab59807555e305c2489cdef33f75cfb268ec1fa53b94afd24059c6"
+    },
+    "futures_um-DYDXUSDT.npz": {
+      "bytes": 1322432,
+      "sha256": "70cc5a4106118d3d5fb8071d3ae32034273eb3ae110300648c80f358a53f47ec"
+    },
+    "futures_um-EGLDUSDT.npz": {
+      "bytes": 1067851,
+      "sha256": "f5f2893da37f7d966eb09a6f7520cce142b477d30a89172117e1e88d275d87b6"
+    },
+    "futures_um-EIGENUSDT.npz": {
+      "bytes": 1287997,
+      "sha256": "0b8e63299195ad17d9580eb98bc308d590bdeadc4ef9a881558ff5a41be21d01"
+    },
+    "futures_um-ENAUSDT.npz": {
+      "bytes": 1592220,
+      "sha256": "93edec1d727e8dabaa27b476af1b57b91cceea52e2580e6183e0b5e9588f23e4"
+    },
+    "futures_um-ENJUSDT.npz": {
+      "bytes": 1130842,
+      "sha256": "fd9b0d4d854acf95a8429fdffff7ffb460abcd197750fe5cf85f4cb011df1ef0"
+    },
+    "futures_um-ENSUSDT.npz": {
+      "bytes": 1105953,
+      "sha256": "c8fa945b25daf862d835d540aef241ce0045dae727ed7264094eb2e8436d42f6"
+    },
+    "futures_um-ETCUSDT.npz": {
+      "bytes": 1373728,
+      "sha256": "5b387053ba99ea41434109f5188fda68fbce83256b5970041a052c08c5ec2ffc"
+    },
+    "futures_um-ETHUSDT.npz": {
+      "bytes": 1674927,
+      "sha256": "d7a2cd5866d1135a62c03512b53a4d42be5076082d30ff459a9e5345613e761c"
+    },
+    "futures_um-FETUSDT.npz": {
+      "bytes": 1178212,
+      "sha256": "f3f1243d0cce6fa37ff820945e9b483140ae18d595e244119afd0303a5dd0f63"
+    },
+    "futures_um-FILUSDT.npz": {
+      "bytes": 1485668,
+      "sha256": "0c5df62750c23c1de563c3ef05f66ca8001cc83906a656e98a54d6f4de111773"
+    },
+    "futures_um-FLOWUSDT.npz": {
+      "bytes": 1255156,
+      "sha256": "c715d8eb413ae89e5e77291f18a18fb6cbfbce50ead679776f47d4f54e848b4a"
+    },
+    "futures_um-GALAUSDT.npz": {
+      "bytes": 1341491,
+      "sha256": "3ae8fe825a26c05779b0b8bddfbff17f43759ff9659e07baf657f7a335579275"
+    },
+    "futures_um-GMXUSDT.npz": {
+      "bytes": 1327519,
+      "sha256": "6611af5ae3864092ceabf8e33edee85a3ed1031407086be395f3f237d2711429"
+    },
+    "futures_um-GRTUSDT.npz": {
+      "bytes": 1192204,
+      "sha256": "50a09ea71c7173fd5ccad965891457b9e16f7fe48aa270ebfb1eb45c6f5f85a8"
+    },
+    "futures_um-HBARUSDT.npz": {
+      "bytes": 1431626,
+      "sha256": "940abc6091abc9129542d433c681cd8f5663ea26bd2ca2578769c2a3966dd0e8"
+    },
+    "futures_um-ICPUSDT.npz": {
+      "bytes": 1034015,
+      "sha256": "bb38f4e35cf5251defe8f112ddf7f646ca464dcd2f635af6d947d442b4350c7d"
+    },
+    "futures_um-ILVUSDT.npz": {
+      "bytes": 933677,
+      "sha256": "459c3e749da4682a61e078bc8bab38c6ebc04839edca5b411aae226647abb6b9"
+    },
+    "futures_um-IMXUSDT.npz": {
+      "bytes": 967808,
+      "sha256": "ab15632e7f68607787d859a0409643ce7f7d5ed953b50fbfd9edb7c4cc498439"
+    },
+    "futures_um-INJUSDT.npz": {
+      "bytes": 1320497,
+      "sha256": "9d114782087d39e432a5aa1e7d23fb58b8fd375dcec9898408eb3a6c5356a81e"
+    },
+    "futures_um-IOTAUSDT.npz": {
+      "bytes": 1371889,
+      "sha256": "4e44051af7703b8f55951e47f1cec2e4654b9f395367c463d07a219815f2822c"
+    },
+    "futures_um-JTOUSDT.npz": {
+      "bytes": 1160190,
+      "sha256": "0f190a3c68e30f6490f14d75005303785e94118ad2cacca6f7ad481264875952"
+    },
+    "futures_um-JUPUSDT.npz": {
+      "bytes": 1201306,
+      "sha256": "73ff87d916178b0249c9ec01ff798a04540bb1f9b6e6d525c4e941c1f3c653cf"
+    },
+    "futures_um-KASUSDT.npz": {
+      "bytes": 1233136,
+      "sha256": "d7f8f26c8bb6ec3e87d887d8bfa79045ff21b0395c3169bf54ce4ef58f3d534b"
+    },
+    "futures_um-KAVAUSDT.npz": {
+      "bytes": 1464970,
+      "sha256": "e10faf000555d4f9f7fcc237cb47344bbb93259a9c240b54c2c8353edcd74064"
+    },
+    "futures_um-LDOUSDT.npz": {
+      "bytes": 1153642,
+      "sha256": "b7ef975cac83e3d329ac1e8e6e8291685a7ab37c5b5d5b325a88b6dd9454b407"
+    },
+    "futures_um-LINKUSDT.npz": {
+      "bytes": 1477871,
+      "sha256": "6ec33f4262a5333a94b4cf87b28658a3c5d31882d2fa81f64dc5e909e02584f3"
+    },
+    "futures_um-LRCUSDT.npz": {
+      "bytes": 11489,
+      "sha256": "a02e8730cebcebfc19268954242defb3dcf0798dadbeefa885df01885b8cb892"
+    },
+    "futures_um-LTCUSDT.npz": {
+      "bytes": 1409506,
+      "sha256": "2afc0da2f7c73a2aed62be70b6fb89db84e69ba7a3005282b2ae804fd53ab073"
+    },
+    "futures_um-MANAUSDT.npz": {
+      "bytes": 1309276,
+      "sha256": "2eb314dc43f4c6b4b3ef2caedb839eeb46e8a8e06573f7424a7982d9d053ffb0"
+    },
+    "futures_um-MASKUSDT.npz": {
+      "bytes": 996666,
+      "sha256": "c5e96dcce31a5e0659f5e28bfe9cbe296d55ec763262870825258f58406b6c0b"
+    },
+    "futures_um-MINAUSDT.npz": {
+      "bytes": 1333253,
+      "sha256": "989df7041684a4e59acd7cdac41cb33fb3157f671f8256cd85fe7d6c6d66b833"
+    },
+    "futures_um-MKRUSDT.npz": {
+      "bytes": 11478,
+      "sha256": "e780eb45102f87af91a17f27786b5a6f14389506e2917f18df2d2beee7b3f7a5"
+    },
+    "futures_um-NEARUSDT.npz": {
+      "bytes": 1201593,
+      "sha256": "ae4031c363e8fe841c337f6119429d713200a1f2bc0a7076ef89de3bd3116a70"
+    },
+    "futures_um-NEOUSDT.npz": {
+      "bytes": 1154752,
+      "sha256": "dbfccc0011c0cf64dec11e0c8ebec760d01a029a9780049760a388bdcd17f7d9"
+    },
+    "futures_um-NOTUSDT.npz": {
+      "bytes": 1363780,
+      "sha256": "14575d5a95f27b34e4b763d864ef93fb6008a0cb06851140a5055aaa0f67f0f5"
+    },
+    "futures_um-ONDOUSDT.npz": {
+      "bytes": 1420708,
+      "sha256": "1da5cbd47de1b440a045a84b284e8a4231426a52a9d1e268def1b095b1b8b08f"
+    },
+    "futures_um-OPUSDT.npz": {
+      "bytes": 1593400,
+      "sha256": "8dd0440ec3d97b27b37767edf2dfaaf0360043864a097aea429b83a202f676a8"
+    },
+    "futures_um-PENDLEUSDT.npz": {
+      "bytes": 1247354,
+      "sha256": "a2d1cbf76e7795620d070e8524df66efe360e91804c0f391893e735e8c39db8b"
+    },
+    "futures_um-PYTHUSDT.npz": {
+      "bytes": 1435773,
+      "sha256": "d090a21744f360bda83019b2473ed06d1ec9e05921e0a3c8c9882aa383d69c30"
+    },
+    "futures_um-QNTUSDT.npz": {
+      "bytes": 1198970,
+      "sha256": "61bb7827da8e2f1e32e067ba9f08652afbc0c9d93f02fa1e3de823817ad0292e"
+    },
+    "futures_um-RENDERUSDT.npz": {
+      "bytes": 1138716,
+      "sha256": "1f020b77c418da9dc9f7e75f51f6619b40839408ff24f6f50c3fe7ab853d9ceb"
+    },
+    "futures_um-ROSEUSDT.npz": {
+      "bytes": 1381973,
+      "sha256": "ac75717533c96ee0b42228144206adf0af396c6f006b4d936eccdb29bdf55978"
+    },
+    "futures_um-RUNEUSDT.npz": {
+      "bytes": 1177610,
+      "sha256": "be7b7eebd34cd70605fd92f4a92ff572e7182f42ad02c097659306fc6ff95d45"
+    },
+    "futures_um-SANDUSDT.npz": {
+      "bytes": 1370656,
+      "sha256": "75427f64f616e4b46a3cd5ad171c71b618dd5285c46473e855248354494763c1"
+    },
+    "futures_um-SEIUSDT.npz": {
+      "bytes": 1387898,
+      "sha256": "85b960f67e97a3a5b860196fe5c99c2721bff63fa0ec61305ff85d92025dc90a"
+    },
+    "futures_um-SKLUSDT.npz": {
+      "bytes": 1312951,
+      "sha256": "eda47c374c723f26cdc9a54cc7d3872ca1a87240a83855e9d74e5eaab8684422"
+    },
+    "futures_um-SNXUSDT.npz": {
+      "bytes": 1195613,
+      "sha256": "52ef9f7fa346ee292760e91b2386f6726ab048a8c81d3d87a833ccd950d903ee"
+    },
+    "futures_um-SOLUSDT.npz": {
+      "bytes": 1441460,
+      "sha256": "d2c1cdfb86651c739135c40e05208878b0e41a8a085c6c23b3ca1b713fe9c144"
+    },
+    "futures_um-STRKUSDT.npz": {
+      "bytes": 1528645,
+      "sha256": "c502154fe77693da1a4a2f561d76dd370c7ada0d8e87f580b499c3360473c1d7"
+    },
+    "futures_um-STXUSDT.npz": {
+      "bytes": 1168228,
+      "sha256": "b06f83c40ab6daefd5a0cadb91afc1f4c179ec7d59d8eb5f1f46b6c01a2a4730"
+    },
+    "futures_um-SUIUSDT.npz": {
+      "bytes": 1518685,
+      "sha256": "c0fdfaf4014cb6ff06b7b3f0f8a1d5a9be666826da2e8a5962b881532ea4a693"
+    },
+    "futures_um-SUSHIUSDT.npz": {
+      "bytes": 965123,
+      "sha256": "9ecf47936e2891bb0e5a9b7b6d209ec6cfda18159082e393b95421ba456f45fe"
+    },
+    "futures_um-TAOUSDT.npz": {
+      "bytes": 1517936,
+      "sha256": "c9459701ec80c5e0e2def240954380f2a0ea6bd59f9e288010fa2078bff8a2e2"
+    },
+    "futures_um-THETAUSDT.npz": {
+      "bytes": 1164529,
+      "sha256": "e0dd5c90b9b323618d20931de6f1b950e9569dc7a23664ae07b356ef08d2ccc8"
+    },
+    "futures_um-TIAUSDT.npz": {
+      "bytes": 1242573,
+      "sha256": "99570b162d35c02d3f9f808bb5d05aeb2d5afd2f76ddf5a6dd642ea042ae6849"
+    },
+    "futures_um-TONUSDT.npz": {
+      "bytes": 11490,
+      "sha256": "4ab72fcd96e7d3f6b68b1e6906a8a84fe5a24845f6f2c9051132e8d0f9acce98"
+    },
+    "futures_um-TRBUSDT.npz": {
+      "bytes": 1189908,
+      "sha256": "87267c54290129932716d3f03d0669be17703839ae91162229fdb58a90036d4b"
+    },
+    "futures_um-TRXUSDT.npz": {
+      "bytes": 1383103,
+      "sha256": "eae64762b1c8495e84b3783bab4ec4618bfc467d740b8b5ad2dfcdde8e4af090"
+    },
+    "futures_um-UNIUSDT.npz": {
+      "bytes": 1179268,
+      "sha256": "b2a420d5255b04cdda4d2342d2af2e355917514d7635ccd608b5dc1d4f359367"
+    },
+    "futures_um-VETUSDT.npz": {
+      "bytes": 1443514,
+      "sha256": "08ff0f7234a5950f67f40e40abf856e9d6143d8a33e734ff7531df0cf9792503"
+    },
+    "futures_um-WIFUSDT.npz": {
+      "bytes": 1304463,
+      "sha256": "d866204683a8b3dbc58c3f3f71192496dd7f33876d542054793df0f132dcd4a4"
+    },
+    "futures_um-WLDUSDT.npz": {
+      "bytes": 1278367,
+      "sha256": "74bb152df24435faf90edd624d78e8535945c32aecc414a413e1bea119e89114"
+    },
+    "futures_um-XLMUSDT.npz": {
+      "bytes": 1503579,
+      "sha256": "335f36cb90164fccde2567485c7e04a427d9dcbe91a328e60017e3635179cf18"
+    },
+    "futures_um-XRPUSDT.npz": {
+      "bytes": 1577640,
+      "sha256": "525e1428647692576670e1498b2a8d3063fe77faf6d392e9288b7622fbd731a9"
+    },
+    "futures_um-XTZUSDT.npz": {
+      "bytes": 1253235,
+      "sha256": "0b2522aec18e87344ef96c8a6d7f193e4ea254880483ab93510726f88b460d94"
+    },
+    "futures_um-YFIUSDT.npz": {
+      "bytes": 870425,
+      "sha256": "3cea81d8631e15f21a5e4aa68d0c4d8c9c8996e6df0713306ac2cc74e2eebfad"
+    },
+    "futures_um-ZECUSDT.npz": {
+      "bytes": 1675889,
+      "sha256": "7c3a04f12009f1d22c8a165ff564ddefd3e95eb14c41af7aac3968fda83eba50"
+    },
+    "futures_um-ZILUSDT.npz": {
+      "bytes": 1356924,
+      "sha256": "ac09d02ffe59c40228abb97a471273dc002e72afc4cea7568df4ca6d5b720bcb"
+    },
+    "futures_um-ZKUSDT.npz": {
+      "bytes": 1542082,
+      "sha256": "f0b8c86d5f615f65ee1434d93faa2386f3945538d5c5d7d8ebcc199f8c2776f8"
+    },
+    "futures_um-ZROUSDT.npz": {
+      "bytes": 1525689,
+      "sha256": "2c808f856e10de5f08164b6674247ed4fd850eafad2d398a920d180b0ecf3314"
+    },
+    "manifest.json": {
+      "bytes": 708099,
+      "sha256": "b30f59ce0ce7df655fc07d2cfa0c847529087bea46dc498b070956786e7b3afa"
+    },
+    "spot-1INCHUSDT.npz": {
+      "bytes": 743932,
+      "sha256": "e7fc1f76bd55162aa5ae7898f2183441d4a003fc114df65b3bfc16ae5529660f"
+    },
+    "spot-AAVEUSDT.npz": {
+      "bytes": 1416679,
+      "sha256": "57e622d5430fc7f231a82ad857eb6f15d72174ebbd9c4076b465aa8612acba00"
+    },
+    "spot-ACHUSDT.npz": {
+      "bytes": 282328,
+      "sha256": "f9998af6792c90c2a0ff0952587c3395fceefc697c184eccf43f20f6e2db45b7"
+    },
+    "spot-ADAUSDT.npz": {
+      "bytes": 1278418,
+      "sha256": "c47ab8332b7c8dbdcb963580c7164e2cdf35fb19446aa646be8477eb057fb591"
+    },
+    "spot-ALGOUSDT.npz": {
+      "bytes": 724124,
+      "sha256": "ff9ae7feb4fb6830fd8145e61967eb09ac5bcf9133e5fd56f7e4a46359f3d36b"
+    },
+    "spot-ANKRUSDT.npz": {
+      "bytes": 428712,
+      "sha256": "31c24eb5479d46e121299cd7ede727ec72ea2b638fb3388f7191f59e70d7f102"
+    },
+    "spot-API3USDT.npz": {
+      "bytes": 751562,
+      "sha256": "2837c9a78c17a024a62d5f8cc7dded6c6d48de7ba2cea2bd34b3bf2f94c9f636"
+    },
+    "spot-APTUSDT.npz": {
+      "bytes": 1314710,
+      "sha256": "fe195ab517d545bd8228038100ec0c0d9d51e76773d2943fb556efbcac44ef3c"
+    },
+    "spot-ARBUSDT.npz": {
+      "bytes": 1226096,
+      "sha256": "074cd5a9649d1e8a7d0947abefbc8f36559aaf9e10e287cf020ccf8120b6b4e3"
+    },
+    "spot-ATOMUSDT.npz": {
+      "bytes": 927300,
+      "sha256": "48928842e8d6883fbbc5fe118d306377ddbc1f8f99485cdd707f01e9b3affe57"
+    },
+    "spot-AUDIOUSDT.npz": {
+      "bytes": 635052,
+      "sha256": "df4c52a0737d3d29b3e368e54844d957806a0cad1088a54775fe14de5b44d23a"
+    },
+    "spot-AVAXUSDT.npz": {
+      "bytes": 1376924,
+      "sha256": "f7e2d87ede00427cce361778107cc93a4f54e57a31d3e99ab637c3ac9d996ccc"
+    },
+    "spot-AXSUSDT.npz": {
+      "bytes": 610956,
+      "sha256": "d15275532ce295b20b60b07cbd5c056f53a3cacac487b7f440e54a7633561764"
+    },
+    "spot-BANDUSDT.npz": {
+      "bytes": 367910,
+      "sha256": "cbead006a43e7e71dcb34a9b2458e779bf6c1d303c12d8ba56b8cda5147b2345"
+    },
+    "spot-BATUSDT.npz": {
+      "bytes": 545537,
+      "sha256": "729f8a7857088f82b2a890f3c73a93ec1b7e3471b34025b6a448b7b07da6eaab"
+    },
+    "spot-BCHUSDT.npz": {
+      "bytes": 1075264,
+      "sha256": "8cd1d198caa187b2112c322b1c1b29e74d5ad1cb256dbc2f92c0d2a0944589cc"
+    },
+    "spot-BNBUSDT.npz": {
+      "bytes": 1513566,
+      "sha256": "ab4c4feb40160bf71a098bfa2be4d5bf37cef7c6128d4d3dc2711a28ec1db90b"
+    },
+    "spot-BONKUSDT.npz": {
+      "bytes": 805863,
+      "sha256": "f7a0700ee371351cf1c742a224a3d38c1a3e780add026e764dd67d39016cfda2"
+    },
+    "spot-BTCUSDT.npz": {
+      "bytes": 1941413,
+      "sha256": "f59b3946c0378968ab7bde0cb785b9aa0eb94ae8ef2e0e6e31be04ce4dc4f517"
+    },
+    "spot-CELOUSDT.npz": {
+      "bytes": 931039,
+      "sha256": "f1b1c9b6f3a0953cfc03cb8f8ce99123b11ce6159e610b4ef09bd4fe8015fea8"
+    },
+    "spot-CHZUSDT.npz": {
+      "bytes": 632754,
+      "sha256": "86ba904f4fbabdd6e6c528a2cdbe8df487302ee3d87e14289cea105551e5add6"
+    },
+    "spot-COMPUSDT.npz": {
+      "bytes": 695521,
+      "sha256": "1baea22444910b0f159a2b467b1c7b37677e68a41c969ce7a1cdf21c807a6b27"
+    },
+    "spot-COTIUSDT.npz": {
+      "bytes": 581347,
+      "sha256": "d123443b598e50b17a5c6723b74f5be9a5e827c7660fa08291414f92f7ee99df"
+    },
+    "spot-CRVUSDT.npz": {
+      "bytes": 970921,
+      "sha256": "e931e3ed8771bc2b0e9970ef2422acc363c382fa6322c30ea6c858686c4b2216"
+    },
+    "spot-DASHUSDT.npz": {
+      "bytes": 1137641,
+      "sha256": "ca3700e499ee8d71ef72e88d00db38b0697087a732ef3b4d7eaabb49140c3554"
+    },
+    "spot-DOGEUSDT.npz": {
+      "bytes": 1422537,
+      "sha256": "0742bd74b9d9188d7d2942fde2b705481897f25f63ed1b7fda437da430432d06"
+    },
+    "spot-DOTUSDT.npz": {
+      "bytes": 1014025,
+      "sha256": "821ea6a05b1b94e77383774cc85c051242434b7cef78dfaef16a52a60b4d005b"
+    },
+    "spot-DYDXUSDT.npz": {
+      "bytes": 804215,
+      "sha256": "25b811616df73bad2b719bcc67c96384fd95f008bd911bd1c3d5db228ba070b7"
+    },
+    "spot-EGLDUSDT.npz": {
+      "bytes": 590005,
+      "sha256": "cbeb17a1275b3f520d5872056ae932117526cacc9a48991bd87f0e8a18d09e21"
+    },
+    "spot-EIGENUSDT.npz": {
+      "bytes": 981147,
+      "sha256": "93e1c52271b160bffbafbbf7eacedf614047fd131c646e8d21faa3d7efc3fa3f"
+    },
+    "spot-ENAUSDT.npz": {
+      "bytes": 1396264,
+      "sha256": "d2d077a0054d3e20dea4ee5b98111c19f8dd2b160b2e00ce0bfdf5059e7b56b6"
+    },
+    "spot-ENJUSDT.npz": {
+      "bytes": 578912,
+      "sha256": "cdf90943d0b607f29156cc33a1350996d4ce004b02f7a898b1c6e2eb92a01520"
+    },
+    "spot-ENSUSDT.npz": {
+      "bytes": 370068,
+      "sha256": "d835341ce91b60aa4729802b59c65682e825fa5ecb21abfdf3a6d3855eb4eb4c"
+    },
+    "spot-ETCUSDT.npz": {
+      "bytes": 610911,
+      "sha256": "bafd2ffc2079331fb9ccc357af1cc9179784b371053ab8c6e4bea2e7c8c5ee32"
+    },
+    "spot-ETHUSDT.npz": {
+      "bytes": 1723053,
+      "sha256": "b516050b7fef49a036c01f9688806d02abdd0f8a40af74710c3143046816b7da"
+    },
+    "spot-FETUSDT.npz": {
+      "bytes": 1207708,
+      "sha256": "556406765fdf226ec57dabbc120f705db2380966bb562db36d5c0dffd4f3eb4c"
+    },
+    "spot-FILUSDT.npz": {
+      "bytes": 1433112,
+      "sha256": "f5950cfe7f0597b6a2ee5ba73cda9bfff97b4d8de0748db1ac665d53b5535b24"
+    },
+    "spot-FLOKIUSDT.npz": {
+      "bytes": 1005472,
+      "sha256": "d3b0de15ca5b0fc257fa614dd65eb0323c9435f9b7975e00e14852cd3e37fc24"
+    },
+    "spot-FLOWUSDT.npz": {
+      "bytes": 574347,
+      "sha256": "2d577c490011eb1fee9a11f4a80ad0590aea2384021d768889dca6427b79b021"
+    },
+    "spot-GALAUSDT.npz": {
+      "bytes": 905479,
+      "sha256": "34b6703564944a09d55b4a81d9243863844c7cded154cefdff132d41ea5d534c"
+    },
+    "spot-GMXUSDT.npz": {
+      "bytes": 790795,
+      "sha256": "a5f1f656b9d685a6df340d573e1b325b3e87dfdad6196d4b11e7e78a921dfef9"
+    },
+    "spot-GRTUSDT.npz": {
+      "bytes": 783662,
+      "sha256": "c3a84ee56471f4bf9bf0bbfb3a7901e2f0a6ce1079cc2a500751cb7f0ab1320f"
+    },
+    "spot-HBARUSDT.npz": {
+      "bytes": 1324031,
+      "sha256": "b324d3c7cd0addb427c645abf1226040103160ac788b97595b55d6862d67573c"
+    },
+    "spot-ICPUSDT.npz": {
+      "bytes": 1193647,
+      "sha256": "19bba0548fb0cfea1b57de6d32fe2d8e502a530e2eaddd753e593b92312a4a97"
+    },
+    "spot-ILVUSDT.npz": {
+      "bytes": 307569,
+      "sha256": "d3df83471409d71a877cd65a8578e0c87e46acbd1a828d8b5e49d50499f2c1f3"
+    },
+    "spot-IMXUSDT.npz": {
+      "bytes": 592772,
+      "sha256": "60a8ab450687b7828eff8ef9c423e248bff695ca27e3e71510eb4c1d3b641681"
+    },
+    "spot-INJUSDT.npz": {
+      "bytes": 1410477,
+      "sha256": "91b4ce5f54405a69ad0180c694d2793fc965defc13c0a2784cd770c41e1b8974"
+    },
+    "spot-IOTAUSDT.npz": {
+      "bytes": 398093,
+      "sha256": "657f55eff33975b057e9b0fd4f535df0b82736077c05900389230906b40eb570"
+    },
+    "spot-JTOUSDT.npz": {
+      "bytes": 1016445,
+      "sha256": "2c8de9ecac1292b8064141de48f1da940ef5f7dcd3477a2f252b2e5c8a4563cb"
+    },
+    "spot-JUPUSDT.npz": {
+      "bytes": 1062066,
+      "sha256": "e6d5dfc4868f52356f04b90bd0358fc8f04be97439caea433ce09bfc847b9628"
+    },
+    "spot-KAVAUSDT.npz": {
+      "bytes": 961264,
+      "sha256": "ca44014af8dbb7e0d06624e2d81882f23afef92ad8a3940ccb98827540e16ce0"
+    },
+    "spot-LDOUSDT.npz": {
+      "bytes": 1054906,
+      "sha256": "43dd732467d3d3422677f6f7102e84a8d258b620dd6d0d2ab3122dec13041505"
+    },
+    "spot-LINKUSDT.npz": {
+      "bytes": 1405334,
+      "sha256": "5a01156d696e59c64100221de0b87f8cb3bfe7cb60e79c5a1299e669c796380e"
+    },
+    "spot-LTCUSDT.npz": {
+      "bytes": 1366929,
+      "sha256": "5d5114729e70934ea73d90f1a4d290cfd8212a0a4c043d45dbe70d9450204cbf"
+    },
+    "spot-MANAUSDT.npz": {
+      "bytes": 436715,
+      "sha256": "01572211779ce22e49208701c94a66ee7fd8abbf9e8ea9dcb7ce0e1f89f61bcd"
+    },
+    "spot-MASKUSDT.npz": {
+      "bytes": 314694,
+      "sha256": "1e421afe31a513ef1cbfe3688c251e2b17a6e308c9ed206912f2753c2f16ed47"
+    },
+    "spot-MINAUSDT.npz": {
+      "bytes": 576947,
+      "sha256": "9dcb4b5aaf85e5062adb566504c980d5adf5c4f10825474791c85a96943da1d4"
+    },
+    "spot-NEARUSDT.npz": {
+      "bytes": 1262987,
+      "sha256": "83d4743099c97c8c8395492a7581acf54ad598f7313d11c574ed29c93d5a0d3c"
+    },
+    "spot-NEOUSDT.npz": {
+      "bytes": 478555,
+      "sha256": "2cdd34348488c8a6808d992cfcc6fdad847bf2af4a7301f9eca0619ee3df7a2d"
+    },
+    "spot-NOTUSDT.npz": {
+      "bytes": 456944,
+      "sha256": "e0b6543788ad889b5ce0e1296b55ef1ba6070c33b6df2f65107e8760c5918319"
+    },
+    "spot-ONDOUSDT.npz": {
+      "bytes": 1297065,
+      "sha256": "752f1dba1e4765a8f306cd74fabcce24172bfb68981403b00596cf52f87d559f"
+    },
+    "spot-OPUSDT.npz": {
+      "bytes": 1034936,
+      "sha256": "ba5806932b40b1110071826e255caa9b844511736251bf9246352a8661d8be20"
+    },
+    "spot-PENDLEUSDT.npz": {
+      "bytes": 785234,
+      "sha256": "331afb6ef1352018744509769f429b076504ee91d5485cbcc3a069db325c0866"
+    },
+    "spot-PEPEUSDT.npz": {
+      "bytes": 1387561,
+      "sha256": "b351f102b38af735440ba6fc62ba240a0835962b87b0f950409387e82562298c"
+    },
+    "spot-PYTHUSDT.npz": {
+      "bytes": 1232989,
+      "sha256": "0cf93d87e41510d42bf8551d1da72ae9de64c3e32cb50a6679508c667fa9ced6"
+    },
+    "spot-QNTUSDT.npz": {
+      "bytes": 1416435,
+      "sha256": "63f5dd029d419f3de23269edc16511adb133bb7b88082effd0419272ddb794d7"
+    },
+    "spot-RENDERUSDT.npz": {
+      "bytes": 1146361,
+      "sha256": "56566157984720bd1249929f8167dbca1c811924ccaff7b974ed40bd3a7f8c3c"
+    },
+    "spot-ROSEUSDT.npz": {
+      "bytes": 521993,
+      "sha256": "b26ea683d0f44ee8e57d7d8e936c8b7c27480f7595ca1fa0abbb72fd89b155d5"
+    },
+    "spot-RUNEUSDT.npz": {
+      "bytes": 619308,
+      "sha256": "a807188d5640e653a1dd390470294b035995f58d60d59ed95c9b19ed4412d6ed"
+    },
+    "spot-SANDUSDT.npz": {
+      "bytes": 948592,
+      "sha256": "a0819d565ef256e5760642741209a80ed420c05d79fc259a75ef40f85146e54f"
+    },
+    "spot-SEIUSDT.npz": {
+      "bytes": 1276083,
+      "sha256": "3592304c8390af24187c9d3cd911dfd146e53a0440a3f2a845fe8fdf7c032cbc"
+    },
+    "spot-SHIBUSDT.npz": {
+      "bytes": 1058986,
+      "sha256": "59bf994d9ba7146b1aa6da6cc93fc7e74a08f3878b3d80e62d1fb96cb4ee6f8f"
+    },
+    "spot-SKLUSDT.npz": {
+      "bytes": 341419,
+      "sha256": "be97af786af6b2da117d4bc35691197b34ef947de64eb801d2161e9b390346a8"
+    },
+    "spot-SNXUSDT.npz": {
+      "bytes": 526636,
+      "sha256": "1e3a87c232dd44133774070efa07697b3f0ba058b152eb223280bbcba2cfca1b"
+    },
+    "spot-SOLUSDT.npz": {
+      "bytes": 1487139,
+      "sha256": "19719495e5f733464e649864e639aa536c511fd8826dd85389d155f90ffbaf74"
+    },
+    "spot-STRKUSDT.npz": {
+      "bytes": 1477647,
+      "sha256": "ac053873d9f962ad95c9abacfe4eb94ec62c397d64021f04f13c5f55b180550c"
+    },
+    "spot-STXUSDT.npz": {
+      "bytes": 847631,
+      "sha256": "937c3dbe1bfb15772e4c00333424ff3f2eb6f92bad4a4f3c5aa9add1ca640376"
+    },
+    "spot-SUIUSDT.npz": {
+      "bytes": 1440513,
+      "sha256": "c821e36397d0dad24af148cf18cdc944c7c18c3dd363d65ce2543a6012941e35"
+    },
+    "spot-SUSHIUSDT.npz": {
+      "bytes": 408840,
+      "sha256": "d856d752b054e0f90eb7e18aaa2baa1cec08e32bfa7e9c0a12caed4a576d36f8"
+    },
+    "spot-TAOUSDT.npz": {
+      "bytes": 1311206,
+      "sha256": "f985aea83bf2bb3851ae733018114c90089defe14f92cee4691b95b3180ccd6b"
+    },
+    "spot-THETAUSDT.npz": {
+      "bytes": 527652,
+      "sha256": "d954279f2f336807f82fa3b003fa362ac3c1b250b20934702e26c5118a65567e"
+    },
+    "spot-TIAUSDT.npz": {
+      "bytes": 1354906,
+      "sha256": "6d1a6367b790d5348b9d0d879b515372d8c722aa613a9cd6df5091b5f1452d29"
+    },
+    "spot-TRBUSDT.npz": {
+      "bytes": 516978,
+      "sha256": "4adf3324f2ab8edf3783995912cfbb9b2d907a5f42a4b4c489810238b3493d76"
+    },
+    "spot-TRXUSDT.npz": {
+      "bytes": 1225052,
+      "sha256": "b584744a2527b1b3e92d92820c3e28e0f39b761f6f82c2cfbc48f83f174e5d0b"
+    },
+    "spot-UNIUSDT.npz": {
+      "bytes": 1408250,
+      "sha256": "474fee6ba260d9a635e6dc57efb0fbbd89b66bc1d142eb660b076985b03bdb9d"
+    },
+    "spot-VETUSDT.npz": {
+      "bytes": 1091028,
+      "sha256": "78b52ee18dd062c6afb2ec04099e14bb8459d1c6514cb9c0f4d883bb465779cd"
+    },
+    "spot-WIFUSDT.npz": {
+      "bytes": 1074219,
+      "sha256": "49e3e622c84e2fa082a32cfcb288c23b06f49eabb84160374c5f8f384ecbd3c2"
+    },
+    "spot-WLDUSDT.npz": {
+      "bytes": 1334878,
+      "sha256": "fb85ac9ca76906423d4221d9c53bbbe33623054eb01056d2c018517c78c0a122"
+    },
+    "spot-XLMUSDT.npz": {
+      "bytes": 993382,
+      "sha256": "2831bbf7d45802f66efdbcb799f8e8e9f8cda3a7d2766b8f3c561706f7d2f1c1"
+    },
+    "spot-XRPUSDT.npz": {
+      "bytes": 1508969,
+      "sha256": "a682b8633e5034a9674a986d702a9a65f1007be941ee9e221b2d227cf7612cb8"
+    },
+    "spot-XTZUSDT.npz": {
+      "bytes": 668856,
+      "sha256": "02b5d46e7f7bef380224d51192c0dc0bffd5206d162235459f801e6d0b2c3531"
+    },
+    "spot-YFIUSDT.npz": {
+      "bytes": 546129,
+      "sha256": "fb77d39a178ee8deabb73dab54719fe631a4248c308c9d649197d3fa712a6f66"
+    },
+    "spot-ZECUSDT.npz": {
+      "bytes": 1608991,
+      "sha256": "e2d069cd3c34e7a6e44241e6eb3eaad1d25c016c744af2880f3a9693efed5141"
+    },
+    "spot-ZILUSDT.npz": {
+      "bytes": 830782,
+      "sha256": "2ad4e09de3d7973db8fe6609c74c04f3bdeee7ce39e1629ab04add0bf7bcac44"
+    },
+    "spot-ZKUSDT.npz": {
+      "bytes": 861050,
+      "sha256": "bddd92d813e31ce26015f9f8ef601ad167341b438adaebe1d6ec348610ecd513"
+    },
+    "spot-ZROUSDT.npz": {
+      "bytes": 1194847,
+      "sha256": "82b290055ed44e3539546e3beff48cd4831007a8d5215c3ceee8485834ccd26c"
+    }
+  }
+}
