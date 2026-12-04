@@ -8,6 +8,9 @@ class NdaxTests(unittest.TestCase):
         self.assertEqual(p["min_cost"],5)
         self.assertEqual(floor_step(.000179,p["step"]),.00015)
         with self.assertRaises(ValueError):markets([{**r,"SessionStatus":2}])
+        self.assertEqual(markets([r,r])["BTC"]["instrument_id"],1)
+        a={**r,"Product1Symbol":"AAVE","Symbol":"AAVECAD","InstrumentId":2}
+        self.assertNotIn("AAVE",markets([r,a,{**a,"InstrumentId":3}]))
     def test_depth_and_fee(self):
         def row(p,q,s,i=1):return [0,0,0,0,0,0,p,i,q,s]
         b=parse_book([row(10,4,1),row(11,100,1),row(9.9,100,0)],1)

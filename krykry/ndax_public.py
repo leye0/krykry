@@ -12,7 +12,7 @@ def get(path,params):
 def markets(raw=None):
     raw=get("GetInstruments",{"OMSId":1}) if raw is None else raw
     if not isinstance(raw,list):raise ValueError("invalid catalog")
-    out={}
+    groups={}
     for a in raw:
         x={k.lower():v for k,v in a.items()}
         s=str(x.get("product1symbol","")).upper()
@@ -27,8 +27,16 @@ def markets(raw=None):
             if not math.isfinite(qty+cost) or qty<0 or cost<0:continue
             pair={"venue":VENUE,"instrument_id":int(x["instrumentid"]),"name":x["symbol"],"step":str(step),"decimals":max(0,-step.normalize().as_tuple().exponent),"min_qty":max(qty,float(step)),"min_cost":max(5.,cost),"minimum_source":"catalog fields if present + assumed CAD 5 floor"}
         except (KeyError,ValueError,ArithmeticError,TypeError):continue
-        if s in out:raise ValueError("duplicate spot instrument "+s)
-        out[s]=pair
+        groups.setdefault(s,[]).append(pair)
+    out={}
+    for s,items in groups.items():
+        # Deduplicate exact rows; prefer unique canonical CAD symbol, otherwise
+        # exclude ambiguous instruments rather than guessing an instrument ID.
+        unique={p["instrument_id"]:p for p in items}
+        canonical=[p for p in unique.values() if str(p["name"]).upper().replace("/","").replace("-","").replace("_","")==s+"CAD"]
+        if len(unique)==1:out[s]=next(iter(unique.values()))
+        elif len(canonical)==1:out[s]=canonical[0]
+        else:print("NDAX ambiguous market excluded",s,[(p["name"],p["instrument_id"]) for p in unique.values()],flush=True)
     if "BTC" not in out:raise ValueError("BTC/CAD not in valid catalog")
     return out
 def floor_step(q,step):
