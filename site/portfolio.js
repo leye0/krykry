@@ -103,13 +103,13 @@ function renderChart(){
 }
 async function load(){
  const button=$("refresh");button.disabled=true;
- try{const response=await fetch(DATA+"?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const s=await response.json();if(s.mode!=="PAPER_ONLY"||!s.reference||!s.agent||!Number.isFinite(s.initial))throw Error("Données de simulation invalides");state=s;$("loading").hidden=true;$("dashboard").hidden=false;render();}
- catch(e){$("loading").hidden=false;$("loading").className="err";$("loading").textContent="Impossible de lire la dernière session : "+e.message+(state?". Les données précédemment chargées sont conservées.":"");}
+ try{const response=await fetch(DATA+"?t="+Date.now(),{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const s=await response.json();if(s.mode!=="PAPER_ONLY"||!s.reference||!s.agent||!Number.isFinite(s.initial))throw Error("Données de simulation invalides");state=s;$("loading").hidden=true;$("dashboard").hidden=$("simulationView").value!=="legacy";render();}
+ catch(e){$("loading").hidden=$("simulationView").value!=="legacy";$("loading").className="err";$("loading").textContent="Impossible de lire la dernière session : "+e.message+(state?". Les données précédemment chargées sont conservées.":"");}
  finally{button.disabled=false;}
 }
 for(const id of ["tradeWallet","tradePhase","tradeSearch"])$(id).addEventListener(id==="tradeSearch"?"input":"change",renderTrades);
 for(const id of ["marketSort","marketSearch"])$(id).addEventListener(id==="marketSearch"?"input":"change",renderMarkets);
 $("ranges").addEventListener("click",e=>{const b=e.target.closest("button[data-range]");if(!b)return;range=b.dataset.range;focusIndex=null;for(const v of $("ranges").querySelectorAll("button")){v.classList.toggle("active",v===b);v.setAttribute("aria-pressed",String(v===b));}renderChart();});
-$("refresh").addEventListener("click",load);if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(()=>{if(state&&!$("dashboard").hidden)renderChart();});resizeObserver.observe($("chart"));}else window.addEventListener("resize",renderChart);
-load();
+window.addEventListener("krykry-legacy-view",()=>{if(state){$("loading").hidden=true;$("dashboard").hidden=false;render();}else load();});$("refresh").addEventListener("click",()=>{if($("simulationView").value==="legacy")load();});if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(()=>{if(state&&!$("dashboard").hidden)renderChart();});resizeObserver.observe($("chart"));}else window.addEventListener("resize",renderChart);
+if($("simulationView").value==="legacy")load();
 }
