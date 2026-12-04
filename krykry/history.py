@@ -67,6 +67,16 @@ def blob(key,root):
     atomic_bytes(path,raw)
     return raw
 
+def market_gaps(counts,btc,start,end):
+    """Earlier exchange universe was smaller; still detect abrupt coverage collapse."""
+    expected=list(days(start,end)); floor=25 if start.year==2020 else 100
+    missing=[]
+    for i,d in enumerate(expected):
+        baseline=sorted(counts[k] for k in expected[max(0,i-7):i])
+        collapse=start.year<=2022 and len(baseline)>=7 and counts[d]<.8*baseline[len(baseline)//2]
+        if counts[d]<floor or d not in btc or collapse:missing.append(d)
+    return missing
+
 def acquire_market(year,root):
     start,end=bounds(year,"market")
     manifest=root/"manifest.json"
@@ -91,11 +101,11 @@ def acquire_market(year,root):
                 failures.append({"symbol":futures[fut],"error":str(e)[:300]})
             if i%50==0 or i==len(syms): print(f"{year}: {i}/{len(syms)}, new={new}, failures={len(failures)}",flush=True)
     counts=Counter(d for bars in result.values() for d in bars)
-    missing=[d for d in days(start,end) if counts[d]<100 or d not in result.get("BTCUSDT",{})]
+    missing=market_gaps(counts,result.get("BTCUSDT",{}),start,end)
     complete=not failures and not missing
     atomic_json(root/"market.json",result)
     m={"kind":"market","year":year,"start":start.isoformat(),"end":end.isoformat(),"catalog_pairs":len(syms),
-       "pairs_with_data":len(result),"bars":sum(counts.values()),"daily_coverage":dict(sorted(counts.items())),
+       "pairs_with_data":len(result),"minimum_daily_pairs":min((counts[d] for d in days(start,end)),default=0),"coverage_floor":25 if year==2020 else 100,"bars":sum(counts.values()),"daily_coverage":dict(sorted(counts.items())),
        "missing_days":missing,"failures":failures,"new_pairs":new,"complete":complete,"sha256":digest(result)}
     atomic_json(manifest,m)
     print(f"MARKET {year}: bars={m['bars']} pairs={len(result)} missing_days={len(missing)} failures={len(failures)}",flush=True)
@@ -196,7 +206,7 @@ def acquire_news(year,root,rounds=4,sleeper=time.sleep,getter=news_get,clock=tim
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("kind",choices=("market","news"))
-    p.add_argument("year",type=int,choices=(2023,2024,2025))
+    p.add_argument("year",type=int,choices=(2020,2021,2022,2023,2024,2025))
     a=p.parse_args(); root=DATA/"history"/a.kind/str(a.year); root.mkdir(parents=True,exist_ok=True)
     (acquire_market if a.kind=="market" else acquire_news)(a.year,root)
 if __name__=="__main__": main()

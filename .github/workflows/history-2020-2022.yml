@@ -1,0 +1,74 @@
+name: Historical acquisition 2020-2022
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/history-2020-2022.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-early-source-acquisition
+  cancel-in-progress: false
+jobs:
+  acquire:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {kind: market, year: 2020}
+          - {kind: market, year: 2021}
+          - {kind: market, year: 2022}
+          - {kind: news, year: 2020}
+          - {kind: news, year: 2021}
+          - {kind: news, year: 2022}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/cache/restore@v4
+        id: source-cache
+        with:
+          path: data/history/${{ matrix.kind }}/${{ matrix.year }}
+          key: early-source-v1-${{ matrix.kind }}-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            early-source-v1-${{ matrix.kind }}-${{ matrix.year }}-
+      - name: Recover persisted source shard
+        run: bash scripts/history_checkpoint.sh ${{ matrix.kind }} ${{ matrix.year }} restore
+      - name: Acquire only missing source records
+        timeout-minutes: 45
+        run: python -m krykry.history ${{ matrix.kind }} ${{ matrix.year }}
+      - name: Save source cache even if incomplete
+        if: always() && steps.source-cache.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/history/${{ matrix.kind }}/${{ matrix.year }}
+          key: early-source-v1-${{ matrix.kind }}-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+        continue-on-error: true
+      - name: Persist source checkpoint without artifacts
+        if: always() && steps.source-cache.outcome == 'success'
+        run: bash scripts/history_checkpoint.sh ${{ matrix.kind }} ${{ matrix.year }} save
+      - name: Report actual coverage
+        if: always()
+        env:
+          KIND: ${{ matrix.kind }}
+          YEAR: ${{ matrix.year }}
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path("data/history")/os.environ["KIND"]/os.environ["YEAR"]/"manifest.json"
+          if p.exists():
+              m=json.loads(p.read_text())
+              print("EARLY COVERAGE",json.dumps({k:v for k,v in m.items() if k not in ("daily_coverage","attempts","failures","possibly_truncated_days","missing_days")},sort_keys=True))
+              print("Missing dates",len(m.get("missing_days",[])),"failures",len(m.get("failures",[])),"possibly truncated",len(m.get("possibly_truncated_days",[])))
+              with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+                  print("### "+os.environ["KIND"]+" "+os.environ["YEAR"],file=f)
+                  print("Complete records: "+str(m.get("complete"))+"; missing dates: "+str(len(m.get("missing_days",[])))+"; empty news days: "+str(m.get("empty_days","n/a")),file=f)
+          else: print("No coverage manifest yet")
+          PY

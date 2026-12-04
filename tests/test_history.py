@@ -2,7 +2,7 @@ import unittest, tempfile, json
 from pathlib import Path
 from unittest.mock import patch,Mock
 from datetime import date
-from krykry.history import bounds,parse,load_symbol,blob
+from krykry.history import bounds,parse,load_symbol,blob,market_gaps
 from krykry.settings import START,WARMUP
 from datetime import timedelta
 from test_market import raw_bar
@@ -33,3 +33,12 @@ class HistoryTest(unittest.TestCase):
                 _,bars,_=load_symbol("BTCUSDT",date(2025,10,1),date(2025,10,23),root)
                 self.assertEqual(set(bars),{"2025-10-01"})
                 self.assertTrue(read.call_args.args[0].endswith("2025-10-01.zip"))
+    def test_early_coverage(self):
+        from datetime import timedelta
+        a=date(2020,1,1);b=a+timedelta(days=8)
+        ds=[str(a+timedelta(days=i)) for i in range(9)]
+        c={d:40 for d in ds};btc={d:[1,1,1] for d in ds}
+        self.assertEqual(market_gaps(c,btc,a,b),[])
+        c[ds[-1]]=26
+        self.assertEqual(market_gaps(c,btc,a,b),[ds[-1]])
+        self.assertEqual(bounds(2020,"market"),(date(2020,1,1),date(2020,12,31)))
