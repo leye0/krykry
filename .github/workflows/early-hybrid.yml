@@ -1,0 +1,43 @@
+name: Locked hybrid evaluation 2020-2022
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/early-hybrid.yml','krykry/early_hybrid.py','tests/test_early_hybrid.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-early-hybrid
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Read only validated market snapshots from frozen source branches
+        run: |
+          set -euo pipefail
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          for spec in 2020:421b03a0e3c6e4cd4c3a6a1dcb21eed59b978c70 2021:8f609529cedae75d8d359afd7cb3272dd7bfec09 2022:634f1eb68d776e2b7a2e35d8fb2d7c5f9247f8d6; do
+            year="${spec%%:*}"; sha="${spec#*:}"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$sha"
+            root="data/history/market/$year"
+            mkdir -p "$root"
+            for file in manifest.json market.json; do
+              git show "$sha:$root/$file" > "$root/$file"
+            done
+          done
+      - name: Evaluate frozen hybrid on earlier years
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.early_hybrid
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/early-hybrid.json

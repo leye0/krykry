@@ -24,7 +24,9 @@ def protect(data,variant):
     if variant=="guard":
         d["eligible"] &= np.isfinite(data["liquidity"])&(data["liquidity"]>=1e6)
         for s,day in EVENTS.items():
-            if s in d["symbols"]:d["eligible"][d["di"][day]:,d["symbols"].index(s)]=False
+            if s in d["symbols"] and day<=d["dates"][-1]:
+                i=d["di"][day] if day>=d["dates"][0] else 0
+                d["eligible"][i:,d["symbols"].index(s)]=False
     return d
 
 def configs(family,size):

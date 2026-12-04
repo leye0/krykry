@@ -40,8 +40,8 @@ def crossrank(x,eligible):
         out[i,inds]=2*r[inverse]-1
     return out
 
-def make_data(market,news,end):
-    dates=list(days(FIRST,end)); di={d:i for i,d in enumerate(dates)}
+def make_data(market,news,end,first=FIRST):
+    dates=list(days(first,end)); di={d:i for i,d in enumerate(dates)}
     symbols=sorted(market); si={s:i for i,s in enumerate(symbols)}; btc=si["BTCUSDT"]
     shape=(len(dates),len(symbols)); op=np.full(shape,np.nan); close=op.copy(); q=op.copy(); ns=np.zeros(shape)
     for s,bars in market.items():
