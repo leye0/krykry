@@ -1,0 +1,65 @@
+name: Microtrading five-second acquisition pilot
+on:
+  push:
+    branches: ['research/microtrading']
+    paths: ['krykry/micro_5s.py','tests/test_micro_5s.py','.github/workflows/micro-5s.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-micro-5s-source
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 pandas==2.2.3
+      - run: python -m unittest discover -s tests -p 'test_micro_5s.py' -v
+      - name: Restore minute reference
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 8ab8416dd18d9f4198183965de764f263f6dec89
+          mkdir -p micro-data
+          git archive FETCH_HEAD:2026-11-04--2026-12-03 | tar -x -C micro-data
+      - run: python -m krykry.micro_5s --start 2026-11-04 --end 2026-11-05 --symbols BTCUSDT,ETHUSDT,SOLUSDT
+      - name: Persist verified shards
+        run: |
+          set -euo pipefail
+          ref=refs/heads/source-micro-5s
+          prefix=5s-v1
+          git config user.name krykry-source
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          base=$(git ls-remote origin "$ref" | cut -f1)
+          export GIT_INDEX_FILE=$(mktemp)
+          rm "$GIT_INDEX_FILE"
+          if [ -n "$base" ]; then
+            git fetch --depth=1 origin "$ref"
+            git read-tree "$base"
+          else
+            git read-tree --empty
+          fi
+          mv micro-5s/manifest.json micro-5s/pilot-2026-11-04.json
+          while IFS= read -r file; do
+            test "$(stat -c%s "$file")" -lt 99614720
+            name="$prefix/${file#micro-5s/}"
+            blob=$(git hash-object -w "$file")
+            old=$(git ls-files -s -- "$name" | awk '{print $2}')
+            if [ -n "$old" ] && [ "$old" != "$blob" ]; then echo "Immutable shard conflict: $name"; exit 1; fi
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done < <(find micro-5s -type f | sort)
+          tree=$(git write-tree)
+          if [ -n "$base" ] && [ "$tree" = "$(git rev-parse "$base^{tree}")" ]; then
+            commit="$base"
+          elif [ -n "$base" ]; then
+            commit=$(git commit-tree "$tree" -p "$base" -m "Persist five-second pilot")
+          else
+            commit=$(git commit-tree "$tree" -m "Persist five-second pilot")
+          fi
+          git push origin "$commit:$ref"
+          test "$(git ls-remote origin "$ref" | cut -f1)" = "$commit"
+          echo "Persisted $commit"
