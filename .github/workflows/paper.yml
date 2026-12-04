@@ -1,0 +1,69 @@
+name: KryKry paper trading
+on:
+  schedule:
+    - cron: '12 0 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/paper.yml','paper/agent-request.json','krykry/paper.py','tests/test_paper.py']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'snapshot or agent'
+        default: snapshot
+        type: choice
+        options: [snapshot, agent]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: krykry-paper
+  cancel-in-progress: false
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore persistent paper state
+        run: |
+          set -euo pipefail
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --no-tags --depth=1 --filter=blob:none origin results-store
+          for file in paper.json paper-candles.json; do
+            if git cat-file -e "FETCH_HEAD:$file"; then git show "FETCH_HEAD:$file" > "site/$file"; fi
+          done
+      - name: Restore original frozen market only for first seed
+        if: ${{ hashFiles('site/paper-candles.json') == '' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover original snapshot if cache absent
+        if: ${{ hashFiles('site/paper-candles.json') == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! test -s data/market.json; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+      - name: Execute virtual daily session
+        env:
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          mode=snapshot
+          if [ "$EVENT" = workflow_dispatch ]; then mode="$MODE"; fi
+          if [ "$EVENT" = push ] && git diff --name-only "$BEFORE" HEAD | grep -qx 'paper/agent-request.json'; then mode=agent; fi
+          python -m krykry.paper "$mode"
+      - name: Persist paper state and newly observed bars
+        run: python scripts/results_store.py write site/paper.json site/paper-candles.json
