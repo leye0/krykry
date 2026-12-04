@@ -1,0 +1,76 @@
+name: Independent news catalyst sleeve
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/news-catalyst.yml','krykry/news_catalyst.py','tests/test_news_catalyst.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: krykry-news-catalyst
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore frozen inputs from GitHub storage only
+        id: frozen-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        if: steps.frozen-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - name: Read only validated market snapshots from frozen source branches
+        run: |
+          set -euo pipefail
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          for spec in 2020:421b03a0e3c6e4cd4c3a6a1dcb21eed59b978c70 2021:8f609529cedae75d8d359afd7cb3272dd7bfec09 2022:634f1eb68d776e2b7a2e35d8fb2d7c5f9247f8d6; do
+            year="${spec%%:*}"; sha="${spec#*:}"
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$sha"
+            root="data/history/market/$year"
+            mkdir -p "$root"
+            for file in manifest.json market.json; do
+              git show "$sha:$root/$file" > "$root/$file"
+            done
+          done
+      - name: Evaluate independent news catalyst and mixed sleeves
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.news_catalyst
+      - name: Persist only new results
+        run: python scripts/results_store.py write site/news-catalyst.json

@@ -1,0 +1,5 @@
+# Référence figée — 2026-12-04
+
+Le moteur de référence demeure `krykry/shock_hybrid.py`, mode dynamic, à la révision `3c5dc0f3b9823de3d96f8531676ba49abc4d9b6b` (EMA65 asymétrique + rebonds liquides 3 jours). Pas de protection additionnelle, pas de changement des signaux. Vérification continue du 7 mars 2020 au 2 décembre 2026: 1000 → 14862.453480131544 USDT; drawdown -61.89167654071741%; frais doublés: 11093.60044916307. Résultats archivés dans crisis-guard.json et managed-rebounds.json sur results-store. Les expériences de protection restent disponibles et ne sont pas intégrées au moteur de référence.
+
+Nouvelle direction: moteurs autonomes, puis évaluation de leur complémentarité sur capital réellement partagé; ne pas optimiser spécifiquement 2022. Première hypothèse: surprise d'attention informationnelle, archive 2023-2026 validée, sans filtrage par tendance de prix pour le nouveau moteur. Mesurer rendement net, risque, corrélation et performance pendant les mois négatifs de l'hybride. Toutes les périodes déjà observées restent rétrospectives; aucune preuve de performance future.

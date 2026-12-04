@@ -91,3 +91,7 @@ Deux laboratoires séparés. Inventaire des rendements par cohorte de départ, p
 
 ## Résultats persistants
 [Architecture de stockage](docs/results-storage.md) — calculs indépendants, branche `results-store`, publication statique sans anciens artefacts.
+
+
+## Référence figée et recherche indépendante
+Voir [le protocole de référence hybride](docs/reference-hybrid.md). Les protections restent des expériences séparées. Le troisième moteur informationnel est évalué dans `krykry/news_catalyst.py`.
