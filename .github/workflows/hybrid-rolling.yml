@@ -1,0 +1,62 @@
+name: Daily entry rolling hybrid audit
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hybrid-rolling.yml','krykry/hybrid_rolling.py','tests/test_hybrid_rolling.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: krykry-hybrid-rolling
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -v
+      - name: Restore frozen inputs from GitHub storage only
+        id: frozen-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+      - name: Recover exact validated snapshots if not cached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          if ! test -s data/market.json || ! test -d data/news-days; then
+            gh run download 47147208033 -R "$GITHUB_REPOSITORY" -n historical-inputs -D data
+          fi
+          for year in 2023 2024 2025; do
+            root="data/history/market/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47149670866 -R "$GITHUB_REPOSITORY" -n "history-market-$year" -D "$root"
+            fi
+            root="data/history/news/$year"
+            if ! test -s "$root/manifest.json"; then
+              gh run download 47154758700 -R "$GITHUB_REPOSITORY" -n "history-news-$year" -D "$root"
+            fi
+          done
+      - name: Save frozen source cache before computing
+        if: steps.frozen-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: multiyear-frozen-v1-15746769874-15749914491-15751487948-15749799463
+        continue-on-error: true
+      - name: Audit all complete investor entry windows
+        env:
+          OPENBLAS_NUM_THREADS: 1
+          OMP_NUM_THREADS: 1
+        run: python -m krykry.hybrid_rolling
+      - name: Persist only new experiment results
+        run: python scripts/results_store.py write site/hybrid-rolling.json
