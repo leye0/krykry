@@ -6,7 +6,7 @@ from .settings import STABLE
 FEE=.002
 VENUE="ndax_cad"
 def get(path,params):
-    if path not in ("GetInstruments","GetL2Snapshot"):raise ValueError("public market data only")
+    if path not in ("GetInstruments","GetL2Snapshot","GetTickerHistory"):raise ValueError("public market data only")
     url="https://api.ndax.io:8443/AP/"+path+"?"+urllib.parse.urlencode(params)
     with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"KryKry-paper/2.0"}),timeout=25) as r:return json.load(r)
 def markets(raw=None):

@@ -4,7 +4,7 @@ on:
     - cron: '12 0 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/paper.yml','paper/agent-request.json','krykry/paper.py','tests/test_paper.py','krykry/ndax_public.py','tests/test_ndax_public.py']
+    paths: ['.github/workflows/paper.yml','paper/agent-request.json','krykry/paper.py','tests/test_paper.py','krykry/ndax_public.py','tests/test_ndax_public.py','krykry/paper_replay.py','tests/test_paper_replay.py']
   workflow_dispatch:
     inputs:
       mode:
@@ -37,7 +37,7 @@ jobs:
           git config remote.origin.promisor true
           git config remote.origin.partialclonefilter blob:none
           git fetch --no-tags --depth=1 --filter=blob:none origin results-store
-          for file in paper.json paper-candles.json; do
+          for file in paper.json paper-candles.json paper-history.json; do
             if git cat-file -e "FETCH_HEAD:$file"; then git show "FETCH_HEAD:$file" > "site/$file"; fi
           done
       - name: Restore original frozen market only for first seed
@@ -64,6 +64,12 @@ jobs:
           mode=snapshot
           if [ "$EVENT" = workflow_dispatch ]; then mode="$MODE"; fi
           if [ "$EVENT" = push ] && git diff --name-only "$BEFORE" HEAD | grep -qx 'paper/agent-request.json'; then mode=agent; fi
-          python -m krykry.paper "$mode"
+          if [ "$EVENT" = push ] && git diff --name-only "$BEFORE" HEAD | grep -qx 'krykry/paper_replay.py'; then
+            python -m krykry.paper_replay collect
+            python scripts/results_store.py write site/paper-history.json
+            python -m krykry.paper_replay apply
+          else
+            python -m krykry.paper "$mode"
+          fi
       - name: Persist paper state and newly observed bars
         run: python scripts/results_store.py write site/paper.json site/paper-candles.json
