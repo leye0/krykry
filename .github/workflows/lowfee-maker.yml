@@ -1,0 +1,24 @@
+name: Low fee maker public tape pilot
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths: ['krykry/lowfee_maker.py','tests/test_lowfee_maker.py','.github/workflows/lowfee-maker.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-lowfee-maker
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install websockets==15.0.1
+      - run: python -m unittest discover -s tests -p 'test_lowfee_maker.py' -v
+      - run: python -m krykry.lowfee_maker --seconds 600
+      - run: python scripts/results_store.py write site/lowfee-maker-v1*.json
