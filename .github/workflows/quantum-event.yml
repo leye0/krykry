@@ -1,0 +1,24 @@
+name: Quantum news event replay (paper research)
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths: ['krykry/quantum_event.py','tests/test_quantum_event.py','.github/workflows/quantum-event.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: krykry-quantum-event
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p 'test_quantum_event.py' -v
+      - run: python -m krykry.quantum_event
+      - run: python scripts/results_store.py write site/quantum-event-v1.json site/quantum-event-candles-v1.json
