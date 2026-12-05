@@ -1,0 +1,46 @@
+name: Market lead-lag pilot (paper only)
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths:
+      - '.github/workflows/market-lag.yml'
+      - 'krykry/market_lag.py'
+      - 'tests/test_market_lag.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p 'test_market_*.py' -v
+  pilot:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTC, XRP, SOL, PEPE]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - name: Collect and evaluate matched CAD books
+        run: python -m krykry.market_lag --symbol ${{ matrix.symbol }} --seconds 300 --interval 5 --capital 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lag-${{ matrix.symbol }}
+          path: |
+            lag-samples.jsonl
+            lag-report.json
+          retention-days: 30
