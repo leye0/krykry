@@ -1,0 +1,1 @@
+{"market":{"name":"CRV-USD","asset":"CRV","volume":78937.09384,"spread_bps":5.457876885890354,"min_notional":12.828999999999999,"min_qty":100.0,"step":1.0,"max_lev":25.0,"funding_rate":"0.000013","next_funding":1796511600000},"events":[],"errors":["book: 'c'","trade: stale or skewed exchange time"],"counts":{},"duration_s":10.802924143000002}

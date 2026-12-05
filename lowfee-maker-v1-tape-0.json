@@ -1,0 +1,1 @@
+{"market":{"name":"BTC-USD","asset":"BTC","volume":173712210.711676,"spread_bps":0.22972398663006396,"min_notional":4.3531,"min_qty":0.0001,"step":1e-05,"max_lev":50.0,"funding_rate":"0.000013","next_funding":1796511600000},"events":[],"errors":["trade: stale or skewed exchange time","book: 'c'"],"counts":{},"duration_s":2.1011513219999998}

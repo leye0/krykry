@@ -1,0 +1,1 @@
+{"market":{"name":"LIT-USD","asset":"LIT","volume":3207718.1412,"spread_bps":9.128690513368788,"min_notional":2.0823,"min_qty":1.0,"step":1.0,"max_lev":25.0,"funding_rate":"0.000013","next_funding":1796511600000},"events":[],"errors":["book: 'c'","trade: stale or skewed exchange time"],"counts":{},"duration_s":10.800659788}

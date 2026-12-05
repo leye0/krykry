@@ -1,0 +1,1 @@
+{"market":{"name":"TAO-USD","asset":"TAO","volume":882734.543948,"spread_bps":3.457216940363794,"min_notional":14.465000000000002,"min_qty":0.1,"step":0.01,"max_lev":25.0,"funding_rate":"0.000013","next_funding":1796511600000},"events":[],"errors":["book: 'c'","trade: stale or skewed exchange time"],"counts":{},"duration_s":10.763171241000002}
