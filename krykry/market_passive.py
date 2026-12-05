@@ -99,7 +99,7 @@ def consume(order,tr):
 
 def replay(events,meta,edge,ttl,capital=50.,reference=True):
     cash=capital;qty=0.;order=None;book=ref=None
-    fills=[];submitted=expired=0;max_inventory=0.;last_book=None
+    fills=[];submitted=expired=completed_buys=completed_sells=0;max_inventory=0.;last_book=None
     start=events[0]["t"] if events else 0.
     end=events[-1]["t"] if events else start
     for e in events:
@@ -113,7 +113,17 @@ def replay(events,meta,edge,ttl,capital=50.,reference=True):
         if order and t>=order["expires"]:
             expired+=1;order=None
         fresh=book and t-book["t"]<=MAX_BOOK_AGE and ref and t-ref["t"]<=MAX_REF_AGE
-        if order and kind=="trade" and t>=order["active"] and t<order["expires"]:
+        if order and kind=="book" and not order["confirmed"] and t>=order["active"]:
+            b=book["book"];p=order["price"]
+            levels=b["bids"] if order["side"]=="buy" else b["asks"]
+            crossing=p>=b["asks"][0][0] if order["side"]=="buy" else p<=b["bids"][0][0]
+            at=next((q for price,q in levels if price==p),None)
+            if crossing or at is None:order=None
+            else:
+                order["confirmed"]=True
+                order["ahead"]=max(order["ahead"],at)
+                order["active_unix"]=e["unix"]
+        if order and order["confirmed"] and kind=="trade" and t>=order["active"] and t<order["expires"]:
             # Exchange clock must also place execution after the simulated order.
             if e["exchange_unix"]>=order["active_unix"] and e["unix"]-e["exchange_unix"]<=5:
                 amount=consume(order,e)
@@ -126,7 +136,10 @@ def replay(events,meta,edge,ttl,capital=50.,reference=True):
                     order["remaining"]-=amount
                     fills.append({"t":t,"side":order["side"],"qty":amount,"price":p,"trade_id":e["id"]})
                     max_inventory=max(max_inventory,qty*p)
-                    if order["remaining"]<=1e-12:order=None
+                    if order["remaining"]<=1e-12:
+                        completed_buys+=int(order["side"]=="buy")
+                        completed_sells+=int(order["side"]=="sell")
+                        order=None
         # Only submit on an actual book snapshot, not on every ref tick.
         if kind!="book" or not fresh or order or t+LATENCY>=end:continue
         b=book["book"];bid,bq=b["bids"][0];ask,aq=b["asks"][0]
@@ -142,7 +155,7 @@ def replay(events,meta,edge,ttl,capital=50.,reference=True):
             if q<meta["min_qty"] or q*p<meta["min_cost"]:continue
         # Existing price levels avoid inventing unknown price increments.
         order={"side":side,"price":p,"remaining":q,"ahead":ahead,
-               "active":t+LATENCY,"active_unix":e["unix"]+LATENCY,
+               "confirmed":False,"active":t+LATENCY,"active_unix":e["unix"]+LATENCY,
                "expires":t+ttl+LATENCY}
         submitted+=1
     # End inventory valued against displayed bids after taker fee. Not a fill.
@@ -154,7 +167,7 @@ def replay(events,meta,edge,ttl,capital=50.,reference=True):
     return {"edge_bps":edge,"ttl_s":ttl,"reference":reference,"submitted":submitted,
             "expired":expired,"buy_fills":sum(f["side"]=="buy" for f in fills),
             "sell_fills":sum(f["side"]=="sell" for f in fills),
-            "fill_events":len(fills),"cash":cash,"inventory":qty,"max_inventory_cad":max_inventory,
+            "completed_buys":completed_buys,"completed_sells":completed_sells,"fill_events":len(fills),"cash":cash,"inventory":qty,"max_inventory_cad":max_inventory,
             "liquidation_value_cad":liquidation,"pnl_cad":None if equity is None else equity-capital,
             "fills":fills}
 
@@ -167,14 +180,14 @@ def evaluate(events,capital=50):
     split=cutoff*.6
     train=[e for e in rows if e["t"]<split];test=[e for e in rows if e["t"]>=split]
     candidates=[replay(train,meta,e,t,capital) for e in EDGES for t in TTLS]
-    eligible=[r for r in candidates if r["buy_fills"]>=3 and r["sell_fills"]>=3 and r["pnl_cad"] is not None]
+    eligible=[r for r in candidates if r["completed_buys"]>=3 and r["completed_sells"]>=3 and r["pnl_cad"] is not None]
     best=max(eligible,key=lambda r:r["pnl_cad"]) if eligible else None
     held=replay(test,meta,best["edge_bps"],best["ttl_s"],capital) if best else None
     controls=[replay(test,meta,0,t,capital,False) for t in TTLS]
     return {"counts":dict(Counter(e["kind"] for e in rows)),"duration_s":cutoff,
             "train_candidates":candidates,"selected":best,"holdout":held,"holdout_controls":controls,
             "diagnostics":[e for e in events if e["kind"] in ("diagnostic","feed_error","end")],
-            "limitations":"Paper only: periodic L2 snapshots, no verified full queue sequence, assumes fixed 500ms order/cancel lag; same-price/through prints consume original queue, cancellations never count. Hidden liquidity, intervening orders, and clock uncertainty remain. Ending liquidation is a valuation, not an executed order. Minimum CAD 5 assumed by existing adapter."}
+            "limitations":"Paper only: periodic L2 snapshots, no verified full queue sequence, assumes 500ms minimum order/cancel lag and requires a subsequent non-crossing snapshot at the order price; same-price/through prints consume original queue, cancellations never count. Hidden liquidity, intervening orders, and clock uncertainty remain. Ending liquidation is a valuation, not an executed order. Minimum CAD 5 assumed by existing adapter."}
 
 def main():
     p=argparse.ArgumentParser()
