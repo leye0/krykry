@@ -61,7 +61,7 @@ def compare_window(history,current,start,end,rest):
     # Last state at request start + every state received during request.
     before=[x for x in history if x[0]<=start]
     candidates=([before[-1][1]] if before else [])+[b for t,b in history if start<t<=end]
-    if not candidates and current is not None:candidates=[current]
+    
     b=([tuple(x) for x in rest["bids"][:5]],[tuple(x) for x in rest["asks"][:5]])
     return {"top5_match":any(equivalent(a,b) for a in candidates),
             "bbo_match":any(a is not None and a[0][0][0]==b[0][0][0] and a[1][0][0]==b[1][0][0] for a in candidates),
@@ -95,7 +95,7 @@ class Metrics:
                 if self.previous_price==p and self.previous_change is not None and t-self.previous_change<=1:self.reversals+=1
                 self.previous_price=old_p;self.previous_change=t;self.since=t
             elif (bid[1],ask[1])!=old_q:self.size_changes+=1
-        else:self.since=t
+        else:self.since=None  # initial spell is left-censored
         self.last=(t,p,(bid[1],ask[1]),spread)
     def report(self):
         return {"bbo_price_changes":self.price_changes,"bbo_size_only_changes":self.size_changes,
@@ -170,7 +170,7 @@ async def collect(symbol,seconds,rawpath):
             "reconstruction_gate":bool(len(valid)>=10 and ratio>=.9 and not errors and not b.gaps and not b.errors),
             "trade_count":trade_count,"trade_notional_cad":trade_cad,
             **metrics.report(),
-            "limitations":"L2 aggregated by side and price; no individual participant or queue identification. Snapshot match within request window is approximate. Completed quote spells exclude right-censored final spell. Trade count is received public prints, not guaranteed completeness. No simulated or real trades."}
+            "limitations":"L2 aggregated by side and price; no individual participant or queue identification. Snapshot match within request window is approximate. Completed quote spells exclude left-censored initial and right-censored final spells. Trade count is received public prints, not guaranteed completeness. No simulated or real trades."}
     return report
 
 def main():
