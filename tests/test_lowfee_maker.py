@@ -1,5 +1,5 @@
 import unittest
-from krykry.lowfee_maker import consume,decode,floor_step,replay
+from krykry.lowfee_maker import consume,decode,floor_step,replay,age_status
 class LowFeeTests(unittest.TestCase):
     def test_queue(self):
         o=dict(side="buy",price=100.,ahead=2.,left=1.)
@@ -17,3 +17,13 @@ class LowFeeTests(unittest.TestCase):
         r=decode("book",dict(type="SNAPSHOT",ts=1000,data=dict(m="X",b=[dict(p="1",c="3")],a=[dict(p="2",c="4")])),"X")[0]
         self.assertEqual(r["bq"],3)
         self.assertEqual(floor_step(.299999999,.1),.2)
+
+    def test_snapshot_quantity_variants(self):
+        r=decode("book",dict(type="SNAPSHOT",ts=1000,data=dict(m="X",b=[dict(p="1",q="3")],a=[dict(p="2",q="4")])),"X")[0]
+        self.assertEqual((r["bq"],r["aq"]),(3,4))
+    def test_startup_history_not_live(self):
+        self.assertEqual(age_status("trade",1000,10000,False,1),"startup_history")
+        self.assertEqual(age_status("trade",1000,10000,True,1),"invalid")
+        self.assertEqual(age_status("trade",1000,10000,False,31),"invalid")
+        self.assertEqual(age_status("book",1000,10000,False,1),"invalid")
+        self.assertEqual(age_status("trade",9500,10000,False,1),"fresh")

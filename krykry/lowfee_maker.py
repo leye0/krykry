@@ -38,7 +38,7 @@ def decode(kind,msg,name):
         d=msg["data"]
         if d["m"]!=name:raise ValueError("wrong market")
         b,a=d["b"][0],d["a"][0]
-        p,q,r,s=map(float,(b["p"],b["c"],a["p"],a["c"]))
+        p,q,r,s=map(float,(b["p"],b.get("c",b.get("q")),a["p"],a.get("c",a.get("q"))))
         if not all(math.isfinite(x) and x>0 for x in (p,q,r,s)) or p>=r:raise ValueError("invalid BBO")
         return [dict(kind="book",bid=p,bq=q,ask=r,aq=s,exchange_ms=int(msg["ts"]))]
     out=[]
@@ -50,11 +50,17 @@ def decode(kind,msg,name):
         out.append(dict(kind="trade",price=p,qty=q,side=d["S"],id=str(d["i"]),exchange_ms=int(d["T"])))
     return out
 
+def age_status(kind,exchange_ms,recv_ms,started,elapsed):
+    lag=recv_ms-exchange_ms
+    if -1000<=lag<=5000:return "fresh"
+    if kind=="trade" and not started and elapsed<=30 and lag>5000:return "startup_history"
+    return "invalid"
+
 async def collect(m,seconds):
     from websockets.asyncio.client import connect
-    name=m["name"];start=time.monotonic();end=start+seconds;events=[];errors=[];seen=set();counts=Counter()
+    name=m["name"];start=time.monotonic();end=start+seconds;events=[];errors=[];seen=set();counts=Counter();diagnostics=[]
     async def stream(kind,path):
-        seq=None
+        seq=None;started=False
         try:
             async with connect("wss://"+HOST+"/stream.extended.exchange/v1/"+path,open_timeout=15,additional_headers={"User-Agent":"KryKry-paper-research"},max_size=2**22) as ws:
                 while time.monotonic()<end:
@@ -64,15 +70,22 @@ async def collect(m,seconds):
                     n=int(msg["seq"])
                     if seq is not None and n!=seq+1:raise ValueError("sequence gap")
                     seq=n
+                    if counts[kind+"_messages"]<2:
+                        diagnostics.append(dict(kind=kind,recv_ms=unix,message=msg))
+                    counts[kind+"_messages"]+=1
                     for e in decode(kind,msg,name):
+                        status=age_status(kind,e["exchange_ms"],unix,started,now)
+                        if status=="startup_history":
+                            counts["startup_history_skipped"]+=1;continue
+                        if status!="fresh":raise ValueError("stale or skewed exchange time: lag_ms="+str(unix-e["exchange_ms"]))
+                        started=True
                         if kind=="trade":
                             if e["id"] in seen:raise ValueError("duplicate trade")
                             seen.add(e["id"])
-                        if abs(unix-e["exchange_ms"])>5000:raise ValueError("stale or skewed exchange time")
                         e.update(t=now,recv_ms=unix);events.append(e);counts[kind]+=1
         except Exception as e:errors.append(kind+": "+str(e))
     await asyncio.gather(stream("book","orderbooks/"+name+"?depth=1"),stream("trade","publicTrades/"+name))
-    return dict(market=m,events=events,errors=errors,counts=dict(counts),duration_s=time.monotonic()-start)
+    return dict(market=m,events=events,errors=errors,diagnostics=diagnostics,counts=dict(counts),duration_s=time.monotonic()-start)
 
 def floor_step(q,step):
     return float((Decimal(str(q))/Decimal(str(step))).to_integral_value(rounding=ROUND_DOWN)*Decimal(str(step)))
@@ -141,7 +154,7 @@ def evaluate(tape):
     e=tape["events"];m=tape["market"]
     b=[r for r in e if r["kind"]=="book"];t=[r for r in e if r["kind"]=="trade"]
     valid=not tape["errors"] and len(b)>=100 and len(t)>=20 and b[-1]["t"]-b[0]["t"]>=.85*tape["duration_s"]
-    report=dict(market=m,counts=tape["counts"],errors=tape["errors"],duration_s=tape["duration_s"],valid=valid,
+    report=dict(market=m,counts=tape["counts"],errors=tape["errors"],diagnostics=tape.get("diagnostics",[]),duration_s=tape["duration_s"],valid=valid,
        median_spread_bps=statistics.median([20000*(x["ask"]-x["bid"])/(x["ask"]+x["bid"]) for x in b]) if b else None)
     if not valid:return report
     split=e[0]["t"]+.6*(e[-1]["t"]-e[0]["t"]);train=[x for x in e if x["t"]<split];test=[x for x in e if x["t"]>=split]

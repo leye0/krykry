@@ -22,3 +22,10 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_lowfee_maker.py' -v
       - run: python -m krykry.lowfee_maker --seconds 600
       - run: python scripts/results_store.py write site/lowfee-maker-v1*.json
+      - name: Require usable public tape
+        run: |
+          python - <<'PY'
+          import json
+          d=json.load(open('site/lowfee-maker-v1.json'))
+          assert any(r['valid'] for r in d['results']), 'No validated tape; diagnostics persisted'
+          PY
