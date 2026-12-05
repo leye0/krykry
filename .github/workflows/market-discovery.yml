@@ -1,0 +1,29 @@
+name: Market inefficiency discovery (read only)
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths:
+      - '.github/workflows/market-discovery.yml'
+      - 'krykry/market_discovery.py'
+      - 'tests/test_market_discovery.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p test_market_discovery.py -v
+      - run: python -m krykry.market_discovery --capital 50 --limit 40 --output market-discovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: market-discovery
+          path: market-discovery.json
+          retention-days: 30
