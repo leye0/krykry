@@ -1,0 +1,69 @@
+name: Validated NDAX L2 churn research
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths:
+      - '.github/workflows/market-l2-live.yml'
+      - 'krykry/market_l2_live.py'
+      - 'tests/test_market_l2_live.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 websockets==15.0.1
+      - run: python -m unittest discover -s tests -p 'test_market_*.py' -v
+  smoke:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTC, PEPE]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 websockets==15.0.1
+      - run: python -m krykry.market_l2_live --symbol ${{ matrix.symbol }} --seconds 360
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-l2-${{ matrix.symbol }}
+          path: |
+            l2-live.jsonl.gz
+            l2-live-report.json
+          retention-days: 30
+  observation:
+    needs: smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        symbol: [BTC, XRP, SOL, PEPE, GALA, CELO]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 websockets==15.0.1
+      - run: python -m krykry.market_l2_live --symbol ${{ matrix.symbol }} --seconds 7200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validated-l2-${{ matrix.symbol }}
+          path: |
+            l2-live.jsonl.gz
+            l2-live-report.json
+          retention-days: 30
