@@ -23,7 +23,7 @@ jobs:
   pilot:
     needs: tests
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 22
     strategy:
       fail-fast: false
       matrix:
@@ -35,7 +35,7 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy==2.2.6
       - name: Collect and evaluate matched CAD books
-        run: python -m krykry.market_lag --symbol ${{ matrix.symbol }} --seconds 300 --interval 5 --capital 50
+        run: python -m krykry.market_lag --symbol ${{ matrix.symbol }} --seconds 900 --interval 5 --capital 50
       - uses: actions/upload-artifact@v4
         if: always()
         with:
