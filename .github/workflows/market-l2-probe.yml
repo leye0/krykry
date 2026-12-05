@@ -1,0 +1,33 @@
+name: NDAX L2 event diagnostics
+on:
+  push:
+    branches: ['research/market-inefficiencies']
+    paths:
+      - '.github/workflows/market-l2-probe.yml'
+      - 'krykry/market_l2_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        symbol: [BTC, PEPE]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 websockets==15.0.1
+      - run: python -m krykry.market_l2_probe --symbol ${{ matrix.symbol }} --seconds 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l2-${{ matrix.symbol }}
+          path: |
+            l2-events.jsonl
+            l2-report.json
+          retention-days: 30
