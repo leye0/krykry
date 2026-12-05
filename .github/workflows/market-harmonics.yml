@@ -1,0 +1,37 @@
+name: Market harmonics atlas
+on:
+  push:
+    branches: [research-market-harmonics]
+    paths: ['krykry/market_harmonics.py', '.github/workflows/market-harmonics.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 matplotlib==3.10.3
+      - run: python -m krykry.market_harmonics --self-test
+      - name: Restore existing minute data
+        run: |
+          git fetch --depth=1 origin 8ab8416dd18d9f4198183965de764f263f6dec89
+          mkdir -p micro-data
+          git archive FETCH_HEAD:2026-11-04--2026-12-03 | tar -x -C micro-data
+      - run: python -m krykry.market_harmonics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-harmonics-atlas
+          path: harmonics-results/
+      - name: Persist report and charts
+        run: |
+          cat harmonics-results/summary.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f harmonics-results/
+          git commit -m "Persist market harmonics atlas" || exit 0
+          git push origin HEAD:research-market-harmonics
