@@ -1,0 +1,37 @@
+name: Market harmonics wavelet atlas
+on:
+  push:
+    branches: [research-market-harmonics]
+    paths: ['krykry/market_harmonics_wavelet.py', '.github/workflows/market-harmonics-wavelet.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  wavelets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.2.6 scipy==1.15.3 matplotlib==3.10.3
+      - run: python -m krykry.market_harmonics_wavelet --self-test
+      - name: Restore existing minute data
+        run: |
+          git fetch --depth=1 origin 8ab8416dd18d9f4198183965de764f263f6dec89
+          mkdir -p micro-data
+          git archive FETCH_HEAD:2026-11-04--2026-12-03 | tar -x -C micro-data
+      - run: python -m krykry.market_harmonics_wavelet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-harmonics-wavelets
+          path: harmonics-wavelet-results/
+      - name: Persist results
+        run: |
+          cat harmonics-wavelet-results/summary.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f harmonics-wavelet-results/
+          git commit -m "Persist time-frequency harmonic atlas" || exit 0
+          git push origin HEAD:research-market-harmonics
