@@ -1,0 +1,2018 @@
+{
+  "method": "Complex Morlet bank 4\u2013256 min; locally demodulated power normalized by local variance; joint max across scales,time,four factors; two common sign nulls (1 and 5 minute blocks); same month reused, not external validation; centered wavelets are retrospective, not forecasts.",
+  "surrogates_per_null": 199,
+  "halves": [
+    {
+      "half": 1,
+      "thresholds": [
+        25.47161102294922,
+        28.0880184173584
+      ],
+      "maxima": {
+        "spot": 14.835296630859375,
+        "perpetual": 10.28077507019043,
+        "spot_ex_btc": 13.637276649475098,
+        "perpetual_ex_btc": 9.386655807495117
+      },
+      "episodes": [],
+      "coherence": [
+        {
+          "pair": "spot/perpetual",
+          "period_min": 4.0,
+          "median_coherence": 0.9775722622871399,
+          "high_power_median_coherence": 0.9935904741287231,
+          "high_power_phase_concentration": 0.9939845204353333,
+          "high_power_phase_lag_minutes": -0.09585447638425737
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 4.756828460010884,
+          "median_coherence": 0.9830261468887329,
+          "high_power_median_coherence": 0.9949665069580078,
+          "high_power_phase_concentration": 0.9954105615615845,
+          "high_power_phase_lag_minutes": -0.1281529283918798
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 5.656854249492381,
+          "median_coherence": 0.9862315654754639,
+          "high_power_median_coherence": 0.9964209198951721,
+          "high_power_phase_concentration": 0.996599018573761,
+          "high_power_phase_lag_minutes": -0.15068555857811758
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 6.727171322029716,
+          "median_coherence": 0.9882392883300781,
+          "high_power_median_coherence": 0.9970011711120605,
+          "high_power_phase_concentration": 0.9969685077667236,
+          "high_power_phase_lag_minutes": -0.17710819993303947
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 8.0,
+          "median_coherence": 0.9899667501449585,
+          "high_power_median_coherence": 0.9970178008079529,
+          "high_power_phase_concentration": 0.9965019226074219,
+          "high_power_phase_lag_minutes": -0.19495881369384988
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 9.513656920021768,
+          "median_coherence": 0.9909993410110474,
+          "high_power_median_coherence": 0.9973801374435425,
+          "high_power_phase_concentration": 0.9975141882896423,
+          "high_power_phase_lag_minutes": -0.23571892762152707
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 11.313708498984761,
+          "median_coherence": 0.9917986392974854,
+          "high_power_median_coherence": 0.9967588186264038,
+          "high_power_phase_concentration": 0.9978182911872864,
+          "high_power_phase_lag_minutes": -0.2510739357779242
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 13.454342644059432,
+          "median_coherence": 0.9924572706222534,
+          "high_power_median_coherence": 0.9977701902389526,
+          "high_power_phase_concentration": 0.9973915815353394,
+          "high_power_phase_lag_minutes": -0.27353771399145776
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 16.0,
+          "median_coherence": 0.9930417537689209,
+          "high_power_median_coherence": 0.9980748891830444,
+          "high_power_phase_concentration": 0.9982357025146484,
+          "high_power_phase_lag_minutes": -0.3005427427688088
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 19.027313840043536,
+          "median_coherence": 0.9947864413261414,
+          "high_power_median_coherence": 0.9985485672950745,
+          "high_power_phase_concentration": 0.998367190361023,
+          "high_power_phase_lag_minutes": -0.31502607306760344
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 22.627416997969522,
+          "median_coherence": 0.9946370124816895,
+          "high_power_median_coherence": 0.9980901479721069,
+          "high_power_phase_concentration": 0.9983353018760681,
+          "high_power_phase_lag_minutes": -0.35616005548702845
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 26.908685288118864,
+          "median_coherence": 0.9932514429092407,
+          "high_power_median_coherence": 0.998430073261261,
+          "high_power_phase_concentration": 0.9986874461174011,
+          "high_power_phase_lag_minutes": -0.3130633013123614
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 32.0,
+          "median_coherence": 0.9942750930786133,
+          "high_power_median_coherence": 0.9989956021308899,
+          "high_power_phase_concentration": 0.9989877939224243,
+          "high_power_phase_lag_minutes": -0.30344037463319595
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 38.05462768008707,
+          "median_coherence": 0.9955246448516846,
+          "high_power_median_coherence": 0.9991251826286316,
+          "high_power_phase_concentration": 0.999088704586029,
+          "high_power_phase_lag_minutes": -0.4524324915043568
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 45.254833995939045,
+          "median_coherence": 0.9972697496414185,
+          "high_power_median_coherence": 0.9991251230239868,
+          "high_power_phase_concentration": 0.9991723895072937,
+          "high_power_phase_lag_minutes": -0.41434476379111546
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 53.81737057623773,
+          "median_coherence": 0.9969682693481445,
+          "high_power_median_coherence": 0.9990693926811218,
+          "high_power_phase_concentration": 0.9988157749176025,
+          "high_power_phase_lag_minutes": -0.3717078220535227
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 64.0,
+          "median_coherence": 0.9962440729141235,
+          "high_power_median_coherence": 0.9989654421806335,
+          "high_power_phase_concentration": 0.9983934760093689,
+          "high_power_phase_lag_minutes": -0.5521638382069521
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 76.10925536017415,
+          "median_coherence": 0.993450939655304,
+          "high_power_median_coherence": 0.9979032278060913,
+          "high_power_phase_concentration": 0.9985135793685913,
+          "high_power_phase_lag_minutes": -0.5397337657321606
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 90.50966799187809,
+          "median_coherence": 0.9948065280914307,
+          "high_power_median_coherence": 0.999212384223938,
+          "high_power_phase_concentration": 0.9990779161453247,
+          "high_power_phase_lag_minutes": -0.6368380090324303
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 107.63474115247546,
+          "median_coherence": 0.9969178438186646,
+          "high_power_median_coherence": 0.9990717172622681,
+          "high_power_phase_concentration": 0.9985372424125671,
+          "high_power_phase_lag_minutes": -0.7204447171264902
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 128.0,
+          "median_coherence": 0.9976922273635864,
+          "high_power_median_coherence": 0.9998061656951904,
+          "high_power_phase_concentration": 0.9998728632926941,
+          "high_power_phase_lag_minutes": -0.3407140070807988
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 152.2185107203483,
+          "median_coherence": 0.9969438314437866,
+          "high_power_median_coherence": 0.9997566342353821,
+          "high_power_phase_concentration": 0.9994107484817505,
+          "high_power_phase_lag_minutes": -0.31532999030022424
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 181.01933598375618,
+          "median_coherence": 0.9976201057434082,
+          "high_power_median_coherence": 0.9993078112602234,
+          "high_power_phase_concentration": 0.9997650384902954,
+          "high_power_phase_lag_minutes": -0.3710512791651414
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 215.2694823049509,
+          "median_coherence": 0.9979843497276306,
+          "high_power_median_coherence": 0.9992746114730835,
+          "high_power_phase_concentration": 0.9999512434005737,
+          "high_power_phase_lag_minutes": -0.4933365424994747
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 256.0,
+          "median_coherence": 0.9970517754554749,
+          "high_power_median_coherence": 0.9996092915534973,
+          "high_power_phase_concentration": 0.9992132186889648,
+          "high_power_phase_lag_minutes": 0.6146446632414408
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 4.0,
+          "median_coherence": 0.92387455701828,
+          "high_power_median_coherence": 0.9809463620185852,
+          "high_power_phase_concentration": 0.9815006852149963,
+          "high_power_phase_lag_minutes": -0.10113780794836533
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 4.756828460010884,
+          "median_coherence": 0.9399583339691162,
+          "high_power_median_coherence": 0.9824662208557129,
+          "high_power_phase_concentration": 0.9848431348800659,
+          "high_power_phase_lag_minutes": -0.13131675867727322
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 5.656854249492381,
+          "median_coherence": 0.9438573122024536,
+          "high_power_median_coherence": 0.9860789179801941,
+          "high_power_phase_concentration": 0.987768828868866,
+          "high_power_phase_lag_minutes": -0.16340487827264794
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 6.727171322029716,
+          "median_coherence": 0.9470710754394531,
+          "high_power_median_coherence": 0.9893389344215393,
+          "high_power_phase_concentration": 0.9883080124855042,
+          "high_power_phase_lag_minutes": -0.19423719247812904
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 8.0,
+          "median_coherence": 0.9540520310401917,
+          "high_power_median_coherence": 0.988970160484314,
+          "high_power_phase_concentration": 0.9903544783592224,
+          "high_power_phase_lag_minutes": -0.19997600503967353
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 9.513656920021768,
+          "median_coherence": 0.962376058101654,
+          "high_power_median_coherence": 0.9914461374282837,
+          "high_power_phase_concentration": 0.9917729496955872,
+          "high_power_phase_lag_minutes": -0.24548978768144225
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 11.313708498984761,
+          "median_coherence": 0.9654990434646606,
+          "high_power_median_coherence": 0.9898487329483032,
+          "high_power_phase_concentration": 0.9923717379570007,
+          "high_power_phase_lag_minutes": -0.2652782994496659
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 13.454342644059432,
+          "median_coherence": 0.9688522815704346,
+          "high_power_median_coherence": 0.9927441477775574,
+          "high_power_phase_concentration": 0.9934080839157104,
+          "high_power_phase_lag_minutes": -0.3127696817702613
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 16.0,
+          "median_coherence": 0.9701228141784668,
+          "high_power_median_coherence": 0.9936328530311584,
+          "high_power_phase_concentration": 0.9954323768615723,
+          "high_power_phase_lag_minutes": -0.3258024139758177
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 19.027313840043536,
+          "median_coherence": 0.9706839323043823,
+          "high_power_median_coherence": 0.9929485321044922,
+          "high_power_phase_concentration": 0.9912587404251099,
+          "high_power_phase_lag_minutes": -0.3341795597930978
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 22.627416997969522,
+          "median_coherence": 0.9662930965423584,
+          "high_power_median_coherence": 0.9915629625320435,
+          "high_power_phase_concentration": 0.9952265024185181,
+          "high_power_phase_lag_minutes": -0.34192947742307517
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 26.908685288118864,
+          "median_coherence": 0.9670038223266602,
+          "high_power_median_coherence": 0.9912447333335876,
+          "high_power_phase_concentration": 0.9953982830047607,
+          "high_power_phase_lag_minutes": -0.5544497392603269
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 32.0,
+          "median_coherence": 0.9621210098266602,
+          "high_power_median_coherence": 0.9958853721618652,
+          "high_power_phase_concentration": 0.9935729503631592,
+          "high_power_phase_lag_minutes": -0.3252744782984711
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 38.05462768008707,
+          "median_coherence": 0.9743884801864624,
+          "high_power_median_coherence": 0.9956744313240051,
+          "high_power_phase_concentration": 0.9958071708679199,
+          "high_power_phase_lag_minutes": -0.6761721164047844
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 45.254833995939045,
+          "median_coherence": 0.9799299240112305,
+          "high_power_median_coherence": 0.9941115379333496,
+          "high_power_phase_concentration": 0.9948210120201111,
+          "high_power_phase_lag_minutes": -0.4411632139473017
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 53.81737057623773,
+          "median_coherence": 0.9790595173835754,
+          "high_power_median_coherence": 0.9939743280410767,
+          "high_power_phase_concentration": 0.99726402759552,
+          "high_power_phase_lag_minutes": -0.497042204912188
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 64.0,
+          "median_coherence": 0.97552490234375,
+          "high_power_median_coherence": 0.9918290376663208,
+          "high_power_phase_concentration": 0.9952993392944336,
+          "high_power_phase_lag_minutes": -1.0142371776974728
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 76.10925536017415,
+          "median_coherence": 0.9698426723480225,
+          "high_power_median_coherence": 0.9921438694000244,
+          "high_power_phase_concentration": 0.9954991936683655,
+          "high_power_phase_lag_minutes": -0.7000870407955838
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 90.50966799187809,
+          "median_coherence": 0.9751511812210083,
+          "high_power_median_coherence": 0.9931198954582214,
+          "high_power_phase_concentration": 0.9952114820480347,
+          "high_power_phase_lag_minutes": -0.57703184531817
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 107.63474115247546,
+          "median_coherence": 0.9723454117774963,
+          "high_power_median_coherence": 0.9947198033332825,
+          "high_power_phase_concentration": 0.9970629811286926,
+          "high_power_phase_lag_minutes": -0.7733629229073865
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 128.0,
+          "median_coherence": 0.9794560670852661,
+          "high_power_median_coherence": 0.9934718608856201,
+          "high_power_phase_concentration": 0.9945859909057617,
+          "high_power_phase_lag_minutes": 0.15664235365559384
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 152.2185107203483,
+          "median_coherence": 0.9823027849197388,
+          "high_power_median_coherence": 0.9920396208763123,
+          "high_power_phase_concentration": 0.9955337643623352,
+          "high_power_phase_lag_minutes": -0.0548624190881064
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 181.01933598375618,
+          "median_coherence": 0.9778361916542053,
+          "high_power_median_coherence": 0.9946013689041138,
+          "high_power_phase_concentration": 0.9969990849494934,
+          "high_power_phase_lag_minutes": -0.3534864557966162
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 215.2694823049509,
+          "median_coherence": 0.9777308702468872,
+          "high_power_median_coherence": 0.9942440390586853,
+          "high_power_phase_concentration": 0.9977006316184998,
+          "high_power_phase_lag_minutes": -1.649059244139236
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 256.0,
+          "median_coherence": 0.9816969633102417,
+          "high_power_median_coherence": 0.9943695068359375,
+          "high_power_phase_concentration": 0.9969292283058167,
+          "high_power_phase_lag_minutes": -3.378427397466079
+        }
+      ],
+      "octaves": [
+        {
+          "series": "spot",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.35722407698631287,
+          "high_power_median_lock": 0.40277355909347534
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.36805808544158936,
+          "high_power_median_lock": 0.4498123526573181
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.3431360125541687,
+          "high_power_median_lock": 0.4058202803134918
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.3542693257331848,
+          "high_power_median_lock": 0.4420299828052521
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.3584328293800354,
+          "high_power_median_lock": 0.407804399728775
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3883174657821655,
+          "high_power_median_lock": 0.4328341484069824
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.3488315939903259,
+          "high_power_median_lock": 0.3959800601005554
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.32599130272865295,
+          "high_power_median_lock": 0.4059324860572815
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.33716875314712524,
+          "high_power_median_lock": 0.33392444252967834
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.3622625470161438,
+          "high_power_median_lock": 0.4165944755077362
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.36998820304870605,
+          "high_power_median_lock": 0.4366925358772278
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.33244287967681885,
+          "high_power_median_lock": 0.39294159412384033
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.3546494245529175,
+          "high_power_median_lock": 0.36686867475509644
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.3342469334602356,
+          "high_power_median_lock": 0.3695429563522339
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.3733776807785034,
+          "high_power_median_lock": 0.3900798559188843
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.32131707668304443,
+          "high_power_median_lock": 0.46120670437812805
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.4168025553226471,
+          "high_power_median_lock": 0.40816015005111694
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.3203919529914856,
+          "high_power_median_lock": 0.43251070380210876
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.3656279444694519,
+          "high_power_median_lock": 0.32980647683143616
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.2812808156013489,
+          "high_power_median_lock": 0.2831072211265564
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.35763734579086304,
+          "high_power_median_lock": 0.45373794436454773
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.3639806807041168,
+          "high_power_median_lock": 0.42011260986328125
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.3776392340660095,
+          "high_power_median_lock": 0.44425493478775024
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.3448449969291687,
+          "high_power_median_lock": 0.40818101167678833
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.36289650201797485,
+          "high_power_median_lock": 0.41676065325737
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.3661203384399414,
+          "high_power_median_lock": 0.4358862638473511
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.37738460302352905,
+          "high_power_median_lock": 0.4357479214668274
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.35145723819732666,
+          "high_power_median_lock": 0.4167570471763611
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.32946377992630005,
+          "high_power_median_lock": 0.3869173228740692
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.3158012330532074,
+          "high_power_median_lock": 0.3060415983200073
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.37031030654907227,
+          "high_power_median_lock": 0.3751879930496216
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.3757176399230957,
+          "high_power_median_lock": 0.45437175035476685
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.3526405692100525,
+          "high_power_median_lock": 0.39571839570999146
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.35613977909088135,
+          "high_power_median_lock": 0.3707181513309479
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.32660675048828125,
+          "high_power_median_lock": 0.34588947892189026
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.3862345814704895,
+          "high_power_median_lock": 0.34846657514572144
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.3178572654724121,
+          "high_power_median_lock": 0.3593955338001251
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.4250383675098419,
+          "high_power_median_lock": 0.42207181453704834
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.3394199311733246,
+          "high_power_median_lock": 0.380092054605484
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.3414567708969116,
+          "high_power_median_lock": 0.36772069334983826
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.2957262396812439,
+          "high_power_median_lock": 0.30228331685066223
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.37641966342926025,
+          "high_power_median_lock": 0.48917651176452637
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.3549516201019287,
+          "high_power_median_lock": 0.4072681665420532
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.36052894592285156,
+          "high_power_median_lock": 0.4160890579223633
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.35672831535339355,
+          "high_power_median_lock": 0.4472201466560364
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.35551828145980835,
+          "high_power_median_lock": 0.41988062858581543
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.35910564661026,
+          "high_power_median_lock": 0.40492480993270874
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3632902204990387,
+          "high_power_median_lock": 0.39766037464141846
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.36448168754577637,
+          "high_power_median_lock": 0.49160337448120117
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.3282437324523926,
+          "high_power_median_lock": 0.3830451965332031
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.34455806016921997,
+          "high_power_median_lock": 0.33296525478363037
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.31402474641799927,
+          "high_power_median_lock": 0.3424082100391388
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.3238011598587036,
+          "high_power_median_lock": 0.353069007396698
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.36250609159469604,
+          "high_power_median_lock": 0.40756216645240784
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.3198203146457672,
+          "high_power_median_lock": 0.31770139932632446
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.36669284105300903,
+          "high_power_median_lock": 0.46888431906700134
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.3605256974697113,
+          "high_power_median_lock": 0.4372859001159668
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.3383691608905792,
+          "high_power_median_lock": 0.3774976432323456
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.33124905824661255,
+          "high_power_median_lock": 0.4365881085395813
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.3531821370124817,
+          "high_power_median_lock": 0.4570586383342743
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.39668184518814087,
+          "high_power_median_lock": 0.4293501377105713
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.3548109233379364,
+          "high_power_median_lock": 0.45725059509277344
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.34736692905426025,
+          "high_power_median_lock": 0.26481321454048157
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.35756802558898926,
+          "high_power_median_lock": 0.41337156295776367
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.3561582565307617,
+          "high_power_median_lock": 0.3947193920612335
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.34336721897125244,
+          "high_power_median_lock": 0.41908198595046997
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.35345369577407837,
+          "high_power_median_lock": 0.38994157314300537
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.3526422083377838,
+          "high_power_median_lock": 0.45237696170806885
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3386631906032562,
+          "high_power_median_lock": 0.3861962556838989
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.35423848032951355,
+          "high_power_median_lock": 0.46951961517333984
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.3331512212753296,
+          "high_power_median_lock": 0.4074016809463501
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.3187811076641083,
+          "high_power_median_lock": 0.3434932231903076
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.3361974358558655,
+          "high_power_median_lock": 0.3278556168079376
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.3178805112838745,
+          "high_power_median_lock": 0.35706496238708496
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.36536118388175964,
+          "high_power_median_lock": 0.4319802522659302
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.30755868554115295,
+          "high_power_median_lock": 0.3289058804512024
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.32897964119911194,
+          "high_power_median_lock": 0.32614439725875854
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.3327059745788574,
+          "high_power_median_lock": 0.37324777245521545
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.3376026749610901,
+          "high_power_median_lock": 0.3636625409126282
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.32815754413604736,
+          "high_power_median_lock": 0.4462316334247589
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.38736918568611145,
+          "high_power_median_lock": 0.43066319823265076
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.35368072986602783,
+          "high_power_median_lock": 0.5037512183189392
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.3210672438144684,
+          "high_power_median_lock": 0.38519102334976196
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.34651678800582886,
+          "high_power_median_lock": 0.24866223335266113
+        }
+      ]
+    },
+    {
+      "half": 2,
+      "thresholds": [
+        60.20281219482422,
+        62.54648971557617
+      ],
+      "maxima": {
+        "spot": 37.31970977783203,
+        "perpetual": 24.073192596435547,
+        "spot_ex_btc": 7.932991981506348,
+        "perpetual_ex_btc": 8.452204704284668
+      },
+      "episodes": [],
+      "coherence": [
+        {
+          "pair": "spot/perpetual",
+          "period_min": 4.0,
+          "median_coherence": 0.9759117364883423,
+          "high_power_median_coherence": 0.992743730545044,
+          "high_power_phase_concentration": 0.993602454662323,
+          "high_power_phase_lag_minutes": -0.1096676991797096
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 4.756828460010884,
+          "median_coherence": 0.9799777865409851,
+          "high_power_median_coherence": 0.99395751953125,
+          "high_power_phase_concentration": 0.9938605427742004,
+          "high_power_phase_lag_minutes": -0.13966158809042167
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 5.656854249492381,
+          "median_coherence": 0.9831247329711914,
+          "high_power_median_coherence": 0.9952026605606079,
+          "high_power_phase_concentration": 0.9955989122390747,
+          "high_power_phase_lag_minutes": -0.16381544073163035
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 6.727171322029716,
+          "median_coherence": 0.9863863587379456,
+          "high_power_median_coherence": 0.9960763454437256,
+          "high_power_phase_concentration": 0.9957674145698547,
+          "high_power_phase_lag_minutes": -0.19592989222697332
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 8.0,
+          "median_coherence": 0.9878110885620117,
+          "high_power_median_coherence": 0.9965270161628723,
+          "high_power_phase_concentration": 0.9965874552726746,
+          "high_power_phase_lag_minutes": -0.23732404860373407
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 9.513656920021768,
+          "median_coherence": 0.9886857271194458,
+          "high_power_median_coherence": 0.9966208338737488,
+          "high_power_phase_concentration": 0.9966632723808289,
+          "high_power_phase_lag_minutes": -0.25828759117817546
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 11.313708498984761,
+          "median_coherence": 0.9899722337722778,
+          "high_power_median_coherence": 0.9975131154060364,
+          "high_power_phase_concentration": 0.9958053827285767,
+          "high_power_phase_lag_minutes": -0.271499455005635
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 13.454342644059432,
+          "median_coherence": 0.990531861782074,
+          "high_power_median_coherence": 0.9975045919418335,
+          "high_power_phase_concentration": 0.9971851110458374,
+          "high_power_phase_lag_minutes": -0.26351286573149957
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 16.0,
+          "median_coherence": 0.9918772578239441,
+          "high_power_median_coherence": 0.9986406564712524,
+          "high_power_phase_concentration": 0.9970803260803223,
+          "high_power_phase_lag_minutes": -0.288865358072315
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 19.027313840043536,
+          "median_coherence": 0.992627739906311,
+          "high_power_median_coherence": 0.9978203177452087,
+          "high_power_phase_concentration": 0.9976487755775452,
+          "high_power_phase_lag_minutes": -0.3554772536666904
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 22.627416997969522,
+          "median_coherence": 0.992967963218689,
+          "high_power_median_coherence": 0.998368501663208,
+          "high_power_phase_concentration": 0.9976168870925903,
+          "high_power_phase_lag_minutes": -0.4035397118529254
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 26.908685288118864,
+          "median_coherence": 0.9930024743080139,
+          "high_power_median_coherence": 0.9978317022323608,
+          "high_power_phase_concentration": 0.9989475607872009,
+          "high_power_phase_lag_minutes": -0.39633172303526815
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 32.0,
+          "median_coherence": 0.9941588640213013,
+          "high_power_median_coherence": 0.9982467889785767,
+          "high_power_phase_concentration": 0.9983872771263123,
+          "high_power_phase_lag_minutes": -0.39313343223092334
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 38.05462768008707,
+          "median_coherence": 0.9940661191940308,
+          "high_power_median_coherence": 0.9985430240631104,
+          "high_power_phase_concentration": 0.9980323314666748,
+          "high_power_phase_lag_minutes": -0.44806082148519294
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 45.254833995939045,
+          "median_coherence": 0.9957219958305359,
+          "high_power_median_coherence": 0.9990938901901245,
+          "high_power_phase_concentration": 0.999272346496582,
+          "high_power_phase_lag_minutes": -0.3898064559585136
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 53.81737057623773,
+          "median_coherence": 0.994706392288208,
+          "high_power_median_coherence": 0.9990194439888,
+          "high_power_phase_concentration": 0.9992458820343018,
+          "high_power_phase_lag_minutes": -0.3323798424074969
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 64.0,
+          "median_coherence": 0.9941898584365845,
+          "high_power_median_coherence": 0.9991867542266846,
+          "high_power_phase_concentration": 0.9983829259872437,
+          "high_power_phase_lag_minutes": -0.16350968197921853
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 76.10925536017415,
+          "median_coherence": 0.9931429028511047,
+          "high_power_median_coherence": 0.9990699887275696,
+          "high_power_phase_concentration": 0.9982144832611084,
+          "high_power_phase_lag_minutes": -0.3729398369649911
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 90.50966799187809,
+          "median_coherence": 0.9949705600738525,
+          "high_power_median_coherence": 0.9991751909255981,
+          "high_power_phase_concentration": 0.9991297721862793,
+          "high_power_phase_lag_minutes": -0.4633853447288472
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 107.63474115247546,
+          "median_coherence": 0.9973407983779907,
+          "high_power_median_coherence": 0.9994804263114929,
+          "high_power_phase_concentration": 0.9997361302375793,
+          "high_power_phase_lag_minutes": -0.04381190375663457
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 128.0,
+          "median_coherence": 0.9978646039962769,
+          "high_power_median_coherence": 0.9995644688606262,
+          "high_power_phase_concentration": 0.9993579387664795,
+          "high_power_phase_lag_minutes": -0.38834937800876945
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 152.2185107203483,
+          "median_coherence": 0.9965201616287231,
+          "high_power_median_coherence": 0.9991435408592224,
+          "high_power_phase_concentration": 0.9991395473480225,
+          "high_power_phase_lag_minutes": -0.5732665988153968
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 181.01933598375618,
+          "median_coherence": 0.9967766404151917,
+          "high_power_median_coherence": 0.9995037913322449,
+          "high_power_phase_concentration": 0.9998366236686707,
+          "high_power_phase_lag_minutes": 0.05154051698762137
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 215.2694823049509,
+          "median_coherence": 0.997802197933197,
+          "high_power_median_coherence": 0.9993404150009155,
+          "high_power_phase_concentration": 0.999803900718689,
+          "high_power_phase_lag_minutes": 0.2307231378929759
+        },
+        {
+          "pair": "spot/perpetual",
+          "period_min": 256.0,
+          "median_coherence": 0.9980096817016602,
+          "high_power_median_coherence": 0.9997107982635498,
+          "high_power_phase_concentration": 0.9995689988136292,
+          "high_power_phase_lag_minutes": -0.5806717197102467
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 4.0,
+          "median_coherence": 0.9125500917434692,
+          "high_power_median_coherence": 0.9767052531242371,
+          "high_power_phase_concentration": 0.9694917798042297,
+          "high_power_phase_lag_minutes": -0.0683591609390433
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 4.756828460010884,
+          "median_coherence": 0.9223848581314087,
+          "high_power_median_coherence": 0.9801284670829773,
+          "high_power_phase_concentration": 0.9743608236312866,
+          "high_power_phase_lag_minutes": -0.09236630760972647
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 5.656854249492381,
+          "median_coherence": 0.9270144104957581,
+          "high_power_median_coherence": 0.9818336963653564,
+          "high_power_phase_concentration": 0.9763699173927307,
+          "high_power_phase_lag_minutes": -0.08355709396953619
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 6.727171322029716,
+          "median_coherence": 0.9344698190689087,
+          "high_power_median_coherence": 0.9847601652145386,
+          "high_power_phase_concentration": 0.983008623123169,
+          "high_power_phase_lag_minutes": -0.13960024983185343
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 8.0,
+          "median_coherence": 0.9386287331581116,
+          "high_power_median_coherence": 0.9843318462371826,
+          "high_power_phase_concentration": 0.9862045049667358,
+          "high_power_phase_lag_minutes": -0.1545866849020185
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 9.513656920021768,
+          "median_coherence": 0.9408022165298462,
+          "high_power_median_coherence": 0.9853885173797607,
+          "high_power_phase_concentration": 0.9859887361526489,
+          "high_power_phase_lag_minutes": -0.18098403193347803
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 11.313708498984761,
+          "median_coherence": 0.9419082403182983,
+          "high_power_median_coherence": 0.9879511594772339,
+          "high_power_phase_concentration": 0.9887591600418091,
+          "high_power_phase_lag_minutes": -0.21931819132772692
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 13.454342644059432,
+          "median_coherence": 0.9493314027786255,
+          "high_power_median_coherence": 0.986386775970459,
+          "high_power_phase_concentration": 0.9882818460464478,
+          "high_power_phase_lag_minutes": -0.22035554736921995
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 16.0,
+          "median_coherence": 0.9494234323501587,
+          "high_power_median_coherence": 0.9888648986816406,
+          "high_power_phase_concentration": 0.985960841178894,
+          "high_power_phase_lag_minutes": -0.1871130133397516
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 19.027313840043536,
+          "median_coherence": 0.9565820097923279,
+          "high_power_median_coherence": 0.9879412651062012,
+          "high_power_phase_concentration": 0.9872769117355347,
+          "high_power_phase_lag_minutes": -0.22774027673301253
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 22.627416997969522,
+          "median_coherence": 0.9554924964904785,
+          "high_power_median_coherence": 0.9883149862289429,
+          "high_power_phase_concentration": 0.9836392402648926,
+          "high_power_phase_lag_minutes": -0.28814953829301604
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 26.908685288118864,
+          "median_coherence": 0.9522973299026489,
+          "high_power_median_coherence": 0.9882471561431885,
+          "high_power_phase_concentration": 0.9920440316200256,
+          "high_power_phase_lag_minutes": -0.3308265178118686
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 32.0,
+          "median_coherence": 0.9562067985534668,
+          "high_power_median_coherence": 0.9907037019729614,
+          "high_power_phase_concentration": 0.9898552298545837,
+          "high_power_phase_lag_minutes": -0.3323458110916807
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 38.05462768008707,
+          "median_coherence": 0.9593359231948853,
+          "high_power_median_coherence": 0.9888763427734375,
+          "high_power_phase_concentration": 0.9921373128890991,
+          "high_power_phase_lag_minutes": -0.508277271717162
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 45.254833995939045,
+          "median_coherence": 0.9619113802909851,
+          "high_power_median_coherence": 0.9909958839416504,
+          "high_power_phase_concentration": 0.993256688117981,
+          "high_power_phase_lag_minutes": -0.288888692926225
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 53.81737057623773,
+          "median_coherence": 0.961389422416687,
+          "high_power_median_coherence": 0.9933741092681885,
+          "high_power_phase_concentration": 0.9939329624176025,
+          "high_power_phase_lag_minutes": -0.4897058644297232
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 64.0,
+          "median_coherence": 0.9643592834472656,
+          "high_power_median_coherence": 0.9904125332832336,
+          "high_power_phase_concentration": 0.9887019395828247,
+          "high_power_phase_lag_minutes": -0.5887232225948485
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 76.10925536017415,
+          "median_coherence": 0.9605953693389893,
+          "high_power_median_coherence": 0.9889869689941406,
+          "high_power_phase_concentration": 0.9913728833198547,
+          "high_power_phase_lag_minutes": -0.6026460317613083
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 90.50966799187809,
+          "median_coherence": 0.9643462896347046,
+          "high_power_median_coherence": 0.9914519786834717,
+          "high_power_phase_concentration": 0.9927341341972351,
+          "high_power_phase_lag_minutes": 0.43797393932964807
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 107.63474115247546,
+          "median_coherence": 0.9620721340179443,
+          "high_power_median_coherence": 0.9934923052787781,
+          "high_power_phase_concentration": 0.9986225366592407,
+          "high_power_phase_lag_minutes": 0.2592105034440806
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 128.0,
+          "median_coherence": 0.9653075933456421,
+          "high_power_median_coherence": 0.9920879602432251,
+          "high_power_phase_concentration": 0.9927148818969727,
+          "high_power_phase_lag_minutes": 0.8304040022244137
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 152.2185107203483,
+          "median_coherence": 0.9587274789810181,
+          "high_power_median_coherence": 0.9934498071670532,
+          "high_power_phase_concentration": 0.9939720630645752,
+          "high_power_phase_lag_minutes": -1.4316563871365389
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 181.01933598375618,
+          "median_coherence": 0.9611474871635437,
+          "high_power_median_coherence": 0.9900367856025696,
+          "high_power_phase_concentration": 0.9941772818565369,
+          "high_power_phase_lag_minutes": -1.4198207448457107
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 215.2694823049509,
+          "median_coherence": 0.9639455080032349,
+          "high_power_median_coherence": 0.9893630743026733,
+          "high_power_phase_concentration": 0.996679425239563,
+          "high_power_phase_lag_minutes": 1.1367905909122875
+        },
+        {
+          "pair": "spot_ex_btc/perpetual_ex_btc",
+          "period_min": 256.0,
+          "median_coherence": 0.9591543674468994,
+          "high_power_median_coherence": 0.9941783547401428,
+          "high_power_phase_concentration": 0.997612476348877,
+          "high_power_phase_lag_minutes": 2.434283366524065
+        }
+      ],
+      "octaves": [
+        {
+          "series": "spot",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.34377187490463257,
+          "high_power_median_lock": 0.3923128843307495
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.3635407090187073,
+          "high_power_median_lock": 0.41614875197410583
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.3506045937538147,
+          "high_power_median_lock": 0.4006381630897522
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.35125023126602173,
+          "high_power_median_lock": 0.4103822112083435
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.36134618520736694,
+          "high_power_median_lock": 0.4309360980987549
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3723785877227783,
+          "high_power_median_lock": 0.4132150411605835
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.34070923924446106,
+          "high_power_median_lock": 0.43042606115341187
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.34660598635673523,
+          "high_power_median_lock": 0.4341200888156891
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.35299962759017944,
+          "high_power_median_lock": 0.42363330721855164
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.3506929874420166,
+          "high_power_median_lock": 0.4273371994495392
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.35101908445358276,
+          "high_power_median_lock": 0.424796462059021
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.37630048394203186,
+          "high_power_median_lock": 0.4312223494052887
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.35942065715789795,
+          "high_power_median_lock": 0.4874252676963806
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.39156049489974976,
+          "high_power_median_lock": 0.4918319880962372
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.34792447090148926,
+          "high_power_median_lock": 0.4505261480808258
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.32422271370887756,
+          "high_power_median_lock": 0.3477765619754791
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.37369877099990845,
+          "high_power_median_lock": 0.3314912021160126
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.37161099910736084,
+          "high_power_median_lock": 0.44953152537345886
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.39096882939338684,
+          "high_power_median_lock": 0.5494941473007202
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.3806614875793457,
+          "high_power_median_lock": 0.5262057781219482
+        },
+        {
+          "series": "spot",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.3795308768749237,
+          "high_power_median_lock": 0.49356406927108765
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.3334454298019409,
+          "high_power_median_lock": 0.35912275314331055
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.3605247735977173,
+          "high_power_median_lock": 0.4169241189956665
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.345735102891922,
+          "high_power_median_lock": 0.38684195280075073
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.341265469789505,
+          "high_power_median_lock": 0.4239175617694855
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.3366812467575073,
+          "high_power_median_lock": 0.4081966280937195
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3696787357330322,
+          "high_power_median_lock": 0.3856317400932312
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.3433496654033661,
+          "high_power_median_lock": 0.3965919613838196
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.3556991219520569,
+          "high_power_median_lock": 0.4196716547012329
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.3586958646774292,
+          "high_power_median_lock": 0.4002652168273926
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.34610995650291443,
+          "high_power_median_lock": 0.39960265159606934
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.3531741499900818,
+          "high_power_median_lock": 0.4421788454055786
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.36675965785980225,
+          "high_power_median_lock": 0.515353262424469
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.3547919988632202,
+          "high_power_median_lock": 0.4031367897987366
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.3812602758407593,
+          "high_power_median_lock": 0.4640413522720337
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.32281023263931274,
+          "high_power_median_lock": 0.424949586391449
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.32782572507858276,
+          "high_power_median_lock": 0.36673587560653687
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.35185909271240234,
+          "high_power_median_lock": 0.3212639391422272
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.36602580547332764,
+          "high_power_median_lock": 0.447234570980072
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.37695813179016113,
+          "high_power_median_lock": 0.5396255850791931
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.3446792960166931,
+          "high_power_median_lock": 0.5595967769622803
+        },
+        {
+          "series": "perpetual",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.37828436493873596,
+          "high_power_median_lock": 0.47342154383659363
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.3509675860404968,
+          "high_power_median_lock": 0.39132165908813477
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.3545531928539276,
+          "high_power_median_lock": 0.42428791522979736
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.3431466221809387,
+          "high_power_median_lock": 0.39821815490722656
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.3442807197570801,
+          "high_power_median_lock": 0.3938806653022766
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.34676963090896606,
+          "high_power_median_lock": 0.38625502586364746
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3641086220741272,
+          "high_power_median_lock": 0.46854501962661743
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.3673934042453766,
+          "high_power_median_lock": 0.43814367055892944
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.3642464280128479,
+          "high_power_median_lock": 0.4250604510307312
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.34539443254470825,
+          "high_power_median_lock": 0.325689435005188
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.3567464053630829,
+          "high_power_median_lock": 0.4817851483821869
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.34150761365890503,
+          "high_power_median_lock": 0.35983240604400635
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.33951956033706665,
+          "high_power_median_lock": 0.43231669068336487
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.3485565781593323,
+          "high_power_median_lock": 0.43469464778900146
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.3542250394821167,
+          "high_power_median_lock": 0.33863067626953125
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.35209575295448303,
+          "high_power_median_lock": 0.3926880359649658
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.3600545823574066,
+          "high_power_median_lock": 0.34363895654678345
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.35634171962738037,
+          "high_power_median_lock": 0.403713583946228
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.3944462537765503,
+          "high_power_median_lock": 0.4509604573249817
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.31413453817367554,
+          "high_power_median_lock": 0.1700582206249237
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.3143727481365204,
+          "high_power_median_lock": 0.3885510563850403
+        },
+        {
+          "series": "spot_ex_btc",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.3152048885822296,
+          "high_power_median_lock": 0.19606247544288635
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 8.0,
+          "harmonic_min": 4.0,
+          "median_lock": 0.35013091564178467,
+          "high_power_median_lock": 0.40835487842559814
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 9.513656920021768,
+          "harmonic_min": 4.756828460010884,
+          "median_lock": 0.35108956694602966,
+          "high_power_median_lock": 0.4398888647556305
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 11.313708498984761,
+          "harmonic_min": 5.656854249492381,
+          "median_lock": 0.3374130129814148,
+          "high_power_median_lock": 0.4064764976501465
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 13.454342644059432,
+          "harmonic_min": 6.727171322029716,
+          "median_lock": 0.35485315322875977,
+          "high_power_median_lock": 0.4234442710876465
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 16.0,
+          "harmonic_min": 8.0,
+          "median_lock": 0.345922589302063,
+          "high_power_median_lock": 0.37665456533432007
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 19.027313840043536,
+          "harmonic_min": 9.513656920021768,
+          "median_lock": 0.3640807867050171,
+          "high_power_median_lock": 0.4432210922241211
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 22.627416997969522,
+          "harmonic_min": 11.313708498984761,
+          "median_lock": 0.35850784182548523,
+          "high_power_median_lock": 0.44589555263519287
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 26.908685288118864,
+          "harmonic_min": 13.454342644059432,
+          "median_lock": 0.3380689024925232,
+          "high_power_median_lock": 0.4355688691139221
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 32.0,
+          "harmonic_min": 16.0,
+          "median_lock": 0.32687073945999146,
+          "high_power_median_lock": 0.3423459529876709
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 38.05462768008707,
+          "harmonic_min": 19.027313840043536,
+          "median_lock": 0.34367311000823975,
+          "high_power_median_lock": 0.41225042939186096
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 45.254833995939045,
+          "harmonic_min": 22.627416997969522,
+          "median_lock": 0.354991614818573,
+          "high_power_median_lock": 0.3627680540084839
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 53.81737057623773,
+          "harmonic_min": 26.908685288118864,
+          "median_lock": 0.328116774559021,
+          "high_power_median_lock": 0.3248154819011688
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 64.0,
+          "harmonic_min": 32.0,
+          "median_lock": 0.34565794467926025,
+          "high_power_median_lock": 0.41598978638648987
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 76.10925536017415,
+          "harmonic_min": 38.05462768008707,
+          "median_lock": 0.3874852955341339,
+          "high_power_median_lock": 0.36081913113594055
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 90.50966799187809,
+          "harmonic_min": 45.254833995939045,
+          "median_lock": 0.3904756009578705,
+          "high_power_median_lock": 0.5080673098564148
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 107.63474115247546,
+          "harmonic_min": 53.81737057623773,
+          "median_lock": 0.35404661297798157,
+          "high_power_median_lock": 0.40236926078796387
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 128.0,
+          "harmonic_min": 64.0,
+          "median_lock": 0.3958556056022644,
+          "high_power_median_lock": 0.4579089283943176
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 152.2185107203483,
+          "harmonic_min": 76.10925536017415,
+          "median_lock": 0.35042452812194824,
+          "high_power_median_lock": 0.4134536683559418
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 181.01933598375618,
+          "harmonic_min": 90.50966799187809,
+          "median_lock": 0.3271227180957794,
+          "high_power_median_lock": 0.2260894477367401
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 215.2694823049509,
+          "harmonic_min": 107.63474115247546,
+          "median_lock": 0.2982404828071594,
+          "high_power_median_lock": 0.44113194942474365
+        },
+        {
+          "series": "perpetual_ex_btc",
+          "fundamental_min": 256.0,
+          "harmonic_min": 128.0,
+          "median_lock": 0.46222782135009766,
+          "high_power_median_lock": 0.4806998074054718
+        }
+      ]
+    }
+  ]
+}
