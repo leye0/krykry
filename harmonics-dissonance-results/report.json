@@ -1,0 +1,319 @@
+{
+  "method": "Causal 15-min sampling; trailing 60/240-min correlation eigenspectra, effective rank, mean correlation, dispersion, spectral entropy and changes, raw and discovery-frozen BTC residual. Baseline past factor/panel/BTC volatility, volume, trend and clock. Fit 10 days; calibrate next 5; final 15 scored with nonoverlapping target windows. Same historical month; intervals descriptive, not multiple-test corrected. Primary outcomes: 60-min factor volatility QLIKE, both markets.",
+  "markets": {
+    "spot": {
+      "assets": 96,
+      "experiments": {
+        "factor_15": {
+          "n_test": 1437,
+          "event_threshold": 0.8237167469247323,
+          "event_rate": 0.1544885177453027,
+          "models": {
+            "baseline": {
+              "qlike": 0.06307272287603778,
+              "brier": 0.0837074676767683,
+              "auc": 0.8788455121788455,
+              "average_precision": 0.6727602018503586,
+              "log_variance_corr": 0.7062435310967664,
+              "ridge_alpha": 100.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 0.06932847570556665,
+              "brier": 0.08572557282164862,
+              "auc": 0.8780929077225373,
+              "average_precision": 0.6578278924389623,
+              "log_variance_corr": 0.6990533333094061,
+              "ridge_alpha": 100.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.006255752829528816,
+            "qlike_gain_ci95": [
+              -0.01776906822712241,
+              0.004079574558205629
+            ],
+            "brier_gain": -0.0020181051448803122,
+            "brier_gain_ci95": [
+              -0.004828234690705196,
+              8.565928395117139e-05
+            ],
+            "positive_qlike_days": 7
+          }
+        },
+        "factor_60": {
+          "n_test": 360,
+          "event_threshold": 0.9518077743357992,
+          "event_rate": 0.16111111111111112,
+          "models": {
+            "baseline": {
+              "qlike": 0.1531163301199514,
+              "brier": 0.10116257726060432,
+              "auc": 0.8155971683032656,
+              "average_precision": 0.5902634710078407,
+              "log_variance_corr": 0.6923308111187194,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 0.16704195664396695,
+              "brier": 0.10451538761933675,
+              "auc": 0.8082895638273578,
+              "average_precision": 0.5477713111688675,
+              "log_variance_corr": 0.6865757342358515,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.013925626524015534,
+            "qlike_gain_ci95": [
+              -0.030862519193858687,
+              0.0014715758324600188
+            ],
+            "brier_gain": -0.0033528103587324265,
+            "brier_gain_ci95": [
+              -0.006272991133523028,
+              -0.0004471443321569479
+            ],
+            "positive_qlike_days": 6
+          }
+        },
+        "cross_section_15": {
+          "n_test": 1437,
+          "event_threshold": 1.7220821150537688,
+          "event_rate": 0.17536534446764093,
+          "models": {
+            "baseline": {
+              "qlike": 1.2910933862047287,
+              "brier": 0.08870499166787967,
+              "auc": 0.8775333199383832,
+              "average_precision": 0.724383708687289,
+              "log_variance_corr": 0.7108369441653677,
+              "ridge_alpha": 1.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 1.2854987043074355,
+              "brier": 0.09095895767490751,
+              "auc": 0.8747270778916348,
+              "average_precision": 0.7117768093357436,
+              "log_variance_corr": 0.6908188636134811,
+              "ridge_alpha": 1.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": 0.00559468189729323,
+            "qlike_gain_ci95": [
+              -0.00985596242780375,
+              0.017190825266138507
+            ],
+            "brier_gain": -0.002253966007027866,
+            "brier_gain_ci95": [
+              -0.0045770631470638,
+              -0.0004582030180502878
+            ],
+            "positive_qlike_days": 11
+          }
+        },
+        "cross_section_60": {
+          "n_test": 360,
+          "event_threshold": 1.8046944730643613,
+          "event_rate": 0.18611111111111112,
+          "models": {
+            "baseline": {
+              "qlike": 1.3092432001080208,
+              "brier": 0.11368869472184574,
+              "auc": 0.8200804849472773,
+              "average_precision": 0.6369082620221936,
+              "log_variance_corr": 0.699048236260013,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 1.3278729939578728,
+              "brier": 0.12332439825939952,
+              "auc": 0.8064286078141715,
+              "average_precision": 0.6381394411676464,
+              "log_variance_corr": 0.6820283378896098,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 1000.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.018629793849852336,
+            "qlike_gain_ci95": [
+              -0.02420281633849174,
+              -0.013566888175473501
+            ],
+            "brier_gain": -0.009635703537553776,
+            "brier_gain_ci95": [
+              -0.01799329003048657,
+              -0.0026269946676309415
+            ],
+            "positive_qlike_days": 0
+          }
+        }
+      }
+    },
+    "futures_um": {
+      "assets": 92,
+      "experiments": {
+        "factor_15": {
+          "n_test": 1437,
+          "event_threshold": 1.2270034357271025,
+          "event_rate": 0.15100904662491302,
+          "models": {
+            "baseline": {
+              "qlike": 0.46124445414065085,
+              "brier": 0.07793908844765482,
+              "auc": 0.8906096547556093,
+              "average_precision": 0.6969433182385302,
+              "log_variance_corr": 0.7174547141328946,
+              "ridge_alpha": 100.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 0.4662408492048801,
+              "brier": 0.08026387530458037,
+              "auc": 0.885619853441112,
+              "average_precision": 0.6746292503120942,
+              "log_variance_corr": 0.7099773233612207,
+              "ridge_alpha": 100.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.004996395064229292,
+            "qlike_gain_ci95": [
+              -0.013960714346261487,
+              0.0030080821222544163
+            ],
+            "brier_gain": -0.002324786856925554,
+            "brier_gain_ci95": [
+              -0.005207316670894416,
+              -0.0002192440053747852
+            ],
+            "positive_qlike_days": 7
+          }
+        },
+        "factor_60": {
+          "n_test": 360,
+          "event_threshold": 1.343286388363484,
+          "event_rate": 0.16111111111111112,
+          "models": {
+            "baseline": {
+              "qlike": 0.5312058972860718,
+              "brier": 0.10072655216903996,
+              "auc": 0.8176524320621147,
+              "average_precision": 0.5873207152584147,
+              "log_variance_corr": 0.7135247560110642,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 0.5364685179541543,
+              "brier": 0.10699957694100283,
+              "auc": 0.7981845170130166,
+              "average_precision": 0.5160253075505327,
+              "log_variance_corr": 0.7084431448527523,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.005262620668082474,
+            "qlike_gain_ci95": [
+              -0.02473015698343149,
+              0.012239786686915475
+            ],
+            "brier_gain": -0.0062730247719628585,
+            "brier_gain_ci95": [
+              -0.011557151820432186,
+              -0.0001702825354330644
+            ],
+            "positive_qlike_days": 9
+          }
+        },
+        "cross_section_15": {
+          "n_test": 1437,
+          "event_threshold": 1.7361998911076133,
+          "event_rate": 0.17606123869171886,
+          "models": {
+            "baseline": {
+              "qlike": 1.2691505278293844,
+              "brier": 0.08854491485420729,
+              "auc": 0.8786487821813909,
+              "average_precision": 0.7293765907103298,
+              "log_variance_corr": 0.7042467240226223,
+              "ridge_alpha": 1.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 1.287719784455863,
+              "brier": 0.08995472727752683,
+              "auc": 0.8742021418651853,
+              "average_precision": 0.7163580845305346,
+              "log_variance_corr": 0.6829484543119075,
+              "ridge_alpha": 10.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.018569256626478677,
+            "qlike_gain_ci95": [
+              -0.034520572194267254,
+              -0.004675719411238194
+            ],
+            "brier_gain": -0.0014098124233195438,
+            "brier_gain_ci95": [
+              -0.0027095717720920223,
+              -0.00021236118680943426
+            ],
+            "positive_qlike_days": 4
+          }
+        },
+        "cross_section_60": {
+          "n_test": 360,
+          "event_threshold": 1.8638333258560593,
+          "event_rate": 0.18888888888888888,
+          "models": {
+            "baseline": {
+              "qlike": 1.3026723952830304,
+              "brier": 0.11724168522359797,
+              "auc": 0.8170326349717969,
+              "average_precision": 0.6199703407660686,
+              "log_variance_corr": 0.694636202176698,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            },
+            "dissonance": {
+              "qlike": 1.316099762769139,
+              "brier": 0.12278141655083262,
+              "auc": 0.7937147461724415,
+              "average_precision": 0.5452996029221133,
+              "log_variance_corr": 0.6781110830449515,
+              "ridge_alpha": 1000.0,
+              "logistic_alpha": 100.0
+            }
+          },
+          "incremental": {
+            "qlike_gain": -0.013427367486108673,
+            "qlike_gain_ci95": [
+              -0.020895008017029582,
+              -0.0065963836449128175
+            ],
+            "brier_gain": -0.005539731327234634,
+            "brier_gain_ci95": [
+              -0.010185706719677515,
+              -0.0002030018423203188
+            ],
+            "positive_qlike_days": 1
+          }
+        }
+      }
+    }
+  }
+}
