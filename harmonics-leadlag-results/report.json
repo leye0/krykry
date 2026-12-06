@@ -1,0 +1,2781 @@
+{
+  "method": "Raw and BTC-residual standardized returns; 240-minute Welch segments; cross-spectrum phase slope 4\u201316 min; discovery-coherence mask; 1-minute directed correlation difference; jointly corrected day sign-flip of discovery-selected links; frozen incremental next-minute forecast. Same historical month reused, not fresh external validation.",
+  "panels": {
+    "spot_raw": {
+      "assets": 96,
+      "eligible_assets": 68,
+      "leader_rank_spearman": 0.8745276176661448,
+      "leaders": [
+        {
+          "symbol": "ETHUSDT",
+          "discovery_lag_sec": 7.378189340549622,
+          "holdout_lag_sec": 5.043548632365738,
+          "holdout_rank": 14,
+          "discovery_asym": 0.060903884692804375,
+          "holdout_asym": 0.05921280625286957,
+          "neighbors": 64
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "discovery_lag_sec": 6.292026802430833,
+          "holdout_lag_sec": 7.259860477426042,
+          "holdout_rank": 3,
+          "discovery_asym": 0.06958461271539164,
+          "holdout_asym": 0.07501623748987048,
+          "neighbors": 70
+        },
+        {
+          "symbol": "STRKUSDT",
+          "discovery_lag_sec": 5.8346577588092945,
+          "holdout_lag_sec": 11.880977613776206,
+          "holdout_rank": 1,
+          "discovery_asym": 0.060641904525124295,
+          "holdout_asym": 0.06441887077819529,
+          "neighbors": 61
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "discovery_lag_sec": 5.76512838755831,
+          "holdout_lag_sec": 5.362904607369897,
+          "holdout_rank": 11,
+          "discovery_asym": 0.06810477231320639,
+          "holdout_asym": 0.06625906760121704,
+          "neighbors": 61
+        },
+        {
+          "symbol": "LINKUSDT",
+          "discovery_lag_sec": 5.67772178568204,
+          "holdout_lag_sec": 5.360418725124436,
+          "holdout_rank": 12,
+          "discovery_asym": 0.0631091787368764,
+          "holdout_asym": 0.06726710443275284,
+          "neighbors": 66
+        },
+        {
+          "symbol": "INJUSDT",
+          "discovery_lag_sec": 5.393811415340246,
+          "holdout_lag_sec": 5.374618909554971,
+          "holdout_rank": 10,
+          "discovery_asym": 0.06713313244904018,
+          "holdout_asym": 0.05814946526850482,
+          "neighbors": 49
+        },
+        {
+          "symbol": "ZECUSDT",
+          "discovery_lag_sec": 5.270785491886369,
+          "holdout_lag_sec": 6.36092531658919,
+          "holdout_rank": 6,
+          "discovery_asym": 0.06767996852684637,
+          "holdout_asym": 0.06500724819806847,
+          "neighbors": 52
+        },
+        {
+          "symbol": "NEARUSDT",
+          "discovery_lag_sec": 5.232927545974483,
+          "holdout_lag_sec": 8.195837767545948,
+          "holdout_rank": 2,
+          "discovery_asym": 0.07966501355066295,
+          "holdout_asym": 0.07040229302267857,
+          "neighbors": 61
+        },
+        {
+          "symbol": "XRPUSDT",
+          "discovery_lag_sec": 5.150446124272473,
+          "holdout_lag_sec": 4.364399912916087,
+          "holdout_rank": 19,
+          "discovery_asym": 0.06497552798296952,
+          "holdout_asym": 0.062218767612269986,
+          "neighbors": 61
+        },
+        {
+          "symbol": "UNIUSDT",
+          "discovery_lag_sec": 5.074763127943484,
+          "holdout_lag_sec": 5.859845409082596,
+          "holdout_rank": 8,
+          "discovery_asym": 0.07617768321079182,
+          "holdout_asym": 0.06264916909335319,
+          "neighbors": 62
+        },
+        {
+          "symbol": "SUIUSDT",
+          "discovery_lag_sec": 4.707093234264131,
+          "holdout_lag_sec": 6.044601596822626,
+          "holdout_rank": 7,
+          "discovery_asym": 0.07249716388279208,
+          "holdout_asym": 0.07819481517044365,
+          "neighbors": 67
+        },
+        {
+          "symbol": "TAOUSDT",
+          "discovery_lag_sec": 4.564613473455914,
+          "holdout_lag_sec": 4.1890177282840515,
+          "holdout_rank": 22,
+          "discovery_asym": 0.050121684443947795,
+          "holdout_asym": 0.048361375982150845,
+          "neighbors": 65
+        },
+        {
+          "symbol": "WLDUSDT",
+          "discovery_lag_sec": 4.564434888649613,
+          "holdout_lag_sec": 4.219787514420503,
+          "holdout_rank": 21,
+          "discovery_asym": 0.06588632191299068,
+          "holdout_asym": 0.06399654966104257,
+          "neighbors": 62
+        },
+        {
+          "symbol": "FILUSDT",
+          "discovery_lag_sec": 4.498552795871187,
+          "holdout_lag_sec": 6.58097848495632,
+          "holdout_rank": 4,
+          "discovery_asym": 0.05555961674487131,
+          "holdout_asym": 0.06722032470069088,
+          "neighbors": 63
+        },
+        {
+          "symbol": "SOLUSDT",
+          "discovery_lag_sec": 4.247792316734915,
+          "holdout_lag_sec": 4.515915712915765,
+          "holdout_rank": 18,
+          "discovery_asym": 0.05542844737359299,
+          "holdout_asym": 0.0656848938922807,
+          "neighbors": 63
+        },
+        {
+          "symbol": "HBARUSDT",
+          "discovery_lag_sec": 4.026135799437245,
+          "holdout_lag_sec": 3.1401120560802362,
+          "holdout_rank": 29,
+          "discovery_asym": 0.04188894028400165,
+          "holdout_asym": 0.051785701264493306,
+          "neighbors": 65
+        },
+        {
+          "symbol": "LTCUSDT",
+          "discovery_lag_sec": 3.922786170968907,
+          "holdout_lag_sec": 5.770338970833398,
+          "holdout_rank": 9,
+          "discovery_asym": 0.05517497681847944,
+          "holdout_asym": 0.06751359161605251,
+          "neighbors": 66
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "discovery_lag_sec": 3.8694996073651615,
+          "holdout_lag_sec": 4.617046782272887,
+          "holdout_rank": 17,
+          "discovery_asym": 0.051887201421317114,
+          "holdout_asym": 0.059113662615631286,
+          "neighbors": 61
+        },
+        {
+          "symbol": "TIAUSDT",
+          "discovery_lag_sec": 3.467884698369512,
+          "holdout_lag_sec": 3.1831738016111784,
+          "holdout_rank": 28,
+          "discovery_asym": 0.05363090690807062,
+          "holdout_asym": 0.042348774792670046,
+          "neighbors": 58
+        },
+        {
+          "symbol": "APTUSDT",
+          "discovery_lag_sec": 3.3970406388427077,
+          "holdout_lag_sec": 3.583952837078746,
+          "holdout_rank": 26,
+          "discovery_asym": 0.055249945829259836,
+          "holdout_asym": 0.035895004189975876,
+          "neighbors": 68
+        },
+        {
+          "symbol": "XLMUSDT",
+          "discovery_lag_sec": 3.229135206727233,
+          "holdout_lag_sec": -0.7233107603398018,
+          "holdout_rank": 39,
+          "discovery_asym": 0.014577976174807637,
+          "holdout_asym": -0.0038781287909415672,
+          "neighbors": 61
+        },
+        {
+          "symbol": "QNTUSDT",
+          "discovery_lag_sec": 3.106517697801876,
+          "holdout_lag_sec": 4.845912380399525,
+          "holdout_rank": 15,
+          "discovery_asym": 0.02541505770692416,
+          "holdout_asym": 0.04985384481428795,
+          "neighbors": 46
+        },
+        {
+          "symbol": "ICPUSDT",
+          "discovery_lag_sec": 3.0303887580612066,
+          "holdout_lag_sec": 1.927091091888518,
+          "holdout_rank": 33,
+          "discovery_asym": 0.01662427249541689,
+          "holdout_asym": 0.01495927089756088,
+          "neighbors": 56
+        },
+        {
+          "symbol": "BTCUSDT",
+          "discovery_lag_sec": 2.9201457630003436,
+          "holdout_lag_sec": 3.009824581218145,
+          "holdout_rank": 30,
+          "discovery_asym": 0.026925962275749386,
+          "holdout_asym": 0.031719601986889924,
+          "neighbors": 61
+        },
+        {
+          "symbol": "ADAUSDT",
+          "discovery_lag_sec": 2.8526254382859713,
+          "holdout_lag_sec": 5.1256696750703075,
+          "holdout_rank": 13,
+          "discovery_asym": 0.03704475005134438,
+          "holdout_asym": 0.045030706717768744,
+          "neighbors": 66
+        },
+        {
+          "symbol": "PEPEUSDT",
+          "discovery_lag_sec": 2.747497949911529,
+          "holdout_lag_sec": -1.714101545758796,
+          "holdout_rank": 42,
+          "discovery_asym": 0.013852994992668547,
+          "holdout_asym": -0.01326435457830789,
+          "neighbors": 30
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "discovery_lag_sec": 2.5643655845430957,
+          "holdout_lag_sec": 4.349044823713545,
+          "holdout_rank": 20,
+          "discovery_asym": 0.051772319135938216,
+          "holdout_asym": 0.048818288519368334,
+          "neighbors": 64
+        },
+        {
+          "symbol": "ENAUSDT",
+          "discovery_lag_sec": 2.27376711103873,
+          "holdout_lag_sec": 3.8585790673293667,
+          "holdout_rank": 24,
+          "discovery_asym": 0.056527942871331276,
+          "holdout_asym": 0.03559456744632748,
+          "neighbors": 62
+        },
+        {
+          "symbol": "BNBUSDT",
+          "discovery_lag_sec": 1.9199417608776685,
+          "holdout_lag_sec": 3.5551129694852768,
+          "holdout_rank": 27,
+          "discovery_asym": 0.03716279062354708,
+          "holdout_asym": 0.04456642066056512,
+          "neighbors": 65
+        },
+        {
+          "symbol": "BCHUSDT",
+          "discovery_lag_sec": 1.7709695215306416,
+          "holdout_lag_sec": 1.2788927047596548,
+          "holdout_rank": 34,
+          "discovery_asym": 0.02588285902801862,
+          "holdout_asym": 0.02584919666170457,
+          "neighbors": 61
+        },
+        {
+          "symbol": "DASHUSDT",
+          "discovery_lag_sec": 1.5447654283472765,
+          "holdout_lag_sec": 3.9882720019322333,
+          "holdout_rank": 23,
+          "discovery_asym": 0.008189092826684822,
+          "holdout_asym": -0.0003738116378785873,
+          "neighbors": 60
+        },
+        {
+          "symbol": "PYTHUSDT",
+          "discovery_lag_sec": 1.41746318213702,
+          "holdout_lag_sec": -5.578973010373252,
+          "holdout_rank": 51,
+          "discovery_asym": -0.008174871265835031,
+          "holdout_asym": -0.049265378486417315,
+          "neighbors": 58
+        },
+        {
+          "symbol": "SEIUSDT",
+          "discovery_lag_sec": 1.403335111424477,
+          "holdout_lag_sec": 4.769464272343058,
+          "holdout_rank": 16,
+          "discovery_asym": 0.00640097506358719,
+          "holdout_asym": 0.04043331095637907,
+          "neighbors": 68
+        },
+        {
+          "symbol": "FETUSDT",
+          "discovery_lag_sec": 1.044156944132979,
+          "holdout_lag_sec": 2.799126524126253,
+          "holdout_rank": 31,
+          "discovery_asym": 0.013143417711568996,
+          "holdout_asym": 0.028287529096290776,
+          "neighbors": 63
+        },
+        {
+          "symbol": "ARBUSDT",
+          "discovery_lag_sec": 0.8225394574672942,
+          "holdout_lag_sec": 0.5861626962305045,
+          "holdout_rank": 35,
+          "discovery_asym": 0.02495341130222317,
+          "holdout_asym": 0.01311721390925647,
+          "neighbors": 55
+        },
+        {
+          "symbol": "LDOUSDT",
+          "discovery_lag_sec": 0.6794027518780491,
+          "holdout_lag_sec": -0.6594936669029737,
+          "holdout_rank": 37,
+          "discovery_asym": -0.014706025677559612,
+          "holdout_asym": -0.014627450031819991,
+          "neighbors": 67
+        },
+        {
+          "symbol": "WIFUSDT",
+          "discovery_lag_sec": 0.3714739181598017,
+          "holdout_lag_sec": -0.7209561637819322,
+          "holdout_rank": 38,
+          "discovery_asym": -0.009191612421643207,
+          "holdout_asym": -0.008647533049992493,
+          "neighbors": 68
+        },
+        {
+          "symbol": "RENDERUSDT",
+          "discovery_lag_sec": -0.2935337148101518,
+          "holdout_lag_sec": 2.002958121159355,
+          "holdout_rank": 32,
+          "discovery_asym": 0.004697069085399678,
+          "holdout_asym": 0.0038175712058496074,
+          "neighbors": 59
+        },
+        {
+          "symbol": "GALAUSDT",
+          "discovery_lag_sec": -0.6359465054849418,
+          "holdout_lag_sec": -1.6295521980646728,
+          "holdout_rank": 41,
+          "discovery_asym": -0.03887583224055683,
+          "holdout_asym": -0.03496372331234672,
+          "neighbors": 63
+        },
+        {
+          "symbol": "VETUSDT",
+          "discovery_lag_sec": -1.065324289174035,
+          "holdout_lag_sec": -6.111453475022852,
+          "holdout_rank": 54,
+          "discovery_asym": -0.0561513082205133,
+          "holdout_asym": -0.0725546386028275,
+          "neighbors": 61
+        },
+        {
+          "symbol": "CRVUSDT",
+          "discovery_lag_sec": -1.121335879316129,
+          "holdout_lag_sec": -0.3485489996646338,
+          "holdout_rank": 36,
+          "discovery_asym": -0.03160239032082187,
+          "holdout_asym": -0.005708602634657875,
+          "neighbors": 60
+        },
+        {
+          "symbol": "ZROUSDT",
+          "discovery_lag_sec": -1.3946145543629138,
+          "holdout_lag_sec": 3.833483902523511,
+          "holdout_rank": 25,
+          "discovery_asym": 0.008484504213753354,
+          "holdout_asym": 0.028052611402568213,
+          "neighbors": 47
+        },
+        {
+          "symbol": "JTOUSDT",
+          "discovery_lag_sec": -1.4020336143879866,
+          "holdout_lag_sec": -3.3498568849816883,
+          "holdout_rank": 45,
+          "discovery_asym": -0.03459839088165726,
+          "holdout_asym": -0.03675627488057209,
+          "neighbors": 62
+        },
+        {
+          "symbol": "DOTUSDT",
+          "discovery_lag_sec": -1.6658677937241173,
+          "holdout_lag_sec": -4.38163894049261,
+          "holdout_rank": 48,
+          "discovery_asym": -0.030491236570124175,
+          "holdout_asym": -0.04702022028086595,
+          "neighbors": 59
+        },
+        {
+          "symbol": "SANDUSDT",
+          "discovery_lag_sec": -1.8088388090855623,
+          "holdout_lag_sec": -6.168194967944569,
+          "holdout_rank": 55,
+          "discovery_asym": -0.03465834212125912,
+          "holdout_asym": -0.05603955473784182,
+          "neighbors": 64
+        },
+        {
+          "symbol": "FLOKIUSDT",
+          "discovery_lag_sec": -2.23092821546865,
+          "holdout_lag_sec": -3.440138460568539,
+          "holdout_rank": 46,
+          "discovery_asym": -0.03411382212957728,
+          "holdout_asym": -0.050062930401327914,
+          "neighbors": 64
+        },
+        {
+          "symbol": "GRTUSDT",
+          "discovery_lag_sec": -2.3195114169319706,
+          "holdout_lag_sec": -5.11937927004286,
+          "holdout_rank": 50,
+          "discovery_asym": -0.044247455338929216,
+          "holdout_asym": -0.048829660637676964,
+          "neighbors": 56
+        },
+        {
+          "symbol": "OPUSDT",
+          "discovery_lag_sec": -2.3575137665086854,
+          "holdout_lag_sec": -4.108509833357775,
+          "holdout_rank": 47,
+          "discovery_asym": -0.034155266305645755,
+          "holdout_asym": -0.037269814197467915,
+          "neighbors": 61
+        },
+        {
+          "symbol": "EIGENUSDT",
+          "discovery_lag_sec": -2.829635556509148,
+          "holdout_lag_sec": -5.7430676562372165,
+          "holdout_rank": 53,
+          "discovery_asym": -0.05898232301845839,
+          "holdout_asym": -0.06571686343504778,
+          "neighbors": 63
+        },
+        {
+          "symbol": "JUPUSDT",
+          "discovery_lag_sec": -3.035827210331703,
+          "holdout_lag_sec": -1.387662905012419,
+          "holdout_rank": 40,
+          "discovery_asym": -0.044814551978947244,
+          "holdout_asym": -0.01340609550267803,
+          "neighbors": 60
+        },
+        {
+          "symbol": "ZKUSDT",
+          "discovery_lag_sec": -3.5614170597674133,
+          "holdout_lag_sec": -4.858903633862322,
+          "holdout_rank": 49,
+          "discovery_asym": -0.05960980177271063,
+          "holdout_asym": -0.08860465375856462,
+          "neighbors": 60
+        },
+        {
+          "symbol": "ATOMUSDT",
+          "discovery_lag_sec": -3.8391870473917638,
+          "holdout_lag_sec": -2.102398851230052,
+          "holdout_rank": 43,
+          "discovery_asym": -0.05192719867426282,
+          "holdout_asym": -0.04369474001272087,
+          "neighbors": 51
+        },
+        {
+          "symbol": "PENDLEUSDT",
+          "discovery_lag_sec": -3.996038846647778,
+          "holdout_lag_sec": -2.264963949724367,
+          "holdout_rank": 44,
+          "discovery_asym": -0.0522324977648853,
+          "holdout_asym": -0.04618653617057154,
+          "neighbors": 61
+        },
+        {
+          "symbol": "API3USDT",
+          "discovery_lag_sec": -7.290238072060523,
+          "holdout_lag_sec": -14.73449799061205,
+          "holdout_rank": 62,
+          "discovery_asym": -0.07416943964493197,
+          "holdout_asym": -0.12385529424635286,
+          "neighbors": 57
+        },
+        {
+          "symbol": "CELOUSDT",
+          "discovery_lag_sec": -7.417978454647253,
+          "holdout_lag_sec": -15.05401130197954,
+          "holdout_rank": 63,
+          "discovery_asym": -0.08046168723600303,
+          "holdout_asym": -0.11888010335410126,
+          "neighbors": 51
+        },
+        {
+          "symbol": "ALGOUSDT",
+          "discovery_lag_sec": -7.514167279342175,
+          "holdout_lag_sec": 6.4252428588820125,
+          "holdout_rank": 5,
+          "discovery_asym": -0.08122817423261386,
+          "holdout_asym": -0.0254254403356393,
+          "neighbors": 49
+        },
+        {
+          "symbol": "COMPUSDT",
+          "discovery_lag_sec": -7.56274942236495,
+          "holdout_lag_sec": -5.618577276660325,
+          "holdout_rank": 52,
+          "discovery_asym": -0.06828748785203301,
+          "holdout_asym": -0.06938298668864591,
+          "neighbors": 49
+        },
+        {
+          "symbol": "AXSUSDT",
+          "discovery_lag_sec": -8.797711115999313,
+          "holdout_lag_sec": -10.974998528191406,
+          "holdout_rank": 58,
+          "discovery_asym": -0.107554825551392,
+          "holdout_asym": -0.0969809933031165,
+          "neighbors": 53
+        },
+        {
+          "symbol": "ETCUSDT",
+          "discovery_lag_sec": -11.14115431834535,
+          "holdout_lag_sec": -8.04144650434091,
+          "holdout_rank": 56,
+          "discovery_asym": -0.11067428466192297,
+          "holdout_asym": -0.08481027346659752,
+          "neighbors": 47
+        },
+        {
+          "symbol": "COTIUSDT",
+          "discovery_lag_sec": -11.681050652090079,
+          "holdout_lag_sec": -11.765376211085087,
+          "holdout_rank": 59,
+          "discovery_asym": -0.13699551966312803,
+          "holdout_asym": -0.1403302227241201,
+          "neighbors": 44
+        },
+        {
+          "symbol": "DYDXUSDT",
+          "discovery_lag_sec": -11.797245991678839,
+          "holdout_lag_sec": -12.86531712693957,
+          "holdout_rank": 60,
+          "discovery_asym": -0.12482636269123426,
+          "holdout_asym": -0.10692532996155339,
+          "neighbors": 48
+        },
+        {
+          "symbol": "MINAUSDT",
+          "discovery_lag_sec": -13.164911319172596,
+          "holdout_lag_sec": -8.401925732701947,
+          "holdout_rank": 57,
+          "discovery_asym": -0.11750881470711111,
+          "holdout_asym": -0.08032486111371677,
+          "neighbors": 41
+        },
+        {
+          "symbol": "MANAUSDT",
+          "discovery_lag_sec": -15.51647276403408,
+          "holdout_lag_sec": -22.84752335496873,
+          "holdout_rank": 67,
+          "discovery_asym": -0.1577420594896225,
+          "holdout_asym": -0.16003202795653992,
+          "neighbors": 18
+        },
+        {
+          "symbol": "CHZUSDT",
+          "discovery_lag_sec": -16.604366027224266,
+          "holdout_lag_sec": -13.540453651624796,
+          "holdout_rank": 61,
+          "discovery_asym": -0.1752043388717766,
+          "holdout_asym": -0.12713444984498656,
+          "neighbors": 13
+        },
+        {
+          "symbol": "ENJUSDT",
+          "discovery_lag_sec": -17.82482237693405,
+          "holdout_lag_sec": -20.246158543891404,
+          "holdout_rank": 66,
+          "discovery_asym": -0.15634504949533645,
+          "holdout_asym": -0.16907329477874586,
+          "neighbors": 7
+        },
+        {
+          "symbol": "TRBUSDT",
+          "discovery_lag_sec": -18.544323310394038,
+          "holdout_lag_sec": -17.104447565452713,
+          "holdout_rank": 64,
+          "discovery_asym": -0.16194304456513411,
+          "holdout_asym": -0.13369139044048775,
+          "neighbors": 6
+        },
+        {
+          "symbol": "EGLDUSDT",
+          "discovery_lag_sec": -19.39588772509459,
+          "holdout_lag_sec": -18.2811030937608,
+          "holdout_rank": 65,
+          "discovery_asym": -0.1487811404653175,
+          "holdout_asym": -0.14588077114512102,
+          "neighbors": 28
+        },
+        {
+          "symbol": "NEOUSDT",
+          "discovery_lag_sec": -22.92020454585113,
+          "holdout_lag_sec": -25.424699052212674,
+          "holdout_rank": 68,
+          "discovery_asym": -0.19116734596232926,
+          "holdout_asym": -0.18111079772443264,
+          "neighbors": 21
+        }
+      ],
+      "links": [
+        {
+          "leader": "SUIUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.23003053760149933,
+          "holdout_asym": 0.22061737060155298,
+          "discovery_lag_sec": 25.08041075249314,
+          "holdout_lag_sec": 28.301690319083583,
+          "discovery_coherence": 0.41473319496626443,
+          "holdout_coherence": 0.31776510017481435,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.029345434087071957,
+            "positive_days": 15,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22402777777777777
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.762333582821525
+        },
+        {
+          "leader": "LINKUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.22573643042774602,
+          "holdout_asym": 0.21236826321674282,
+          "discovery_lag_sec": 26.435621679613433,
+          "holdout_lag_sec": 28.89741201473244,
+          "discovery_coherence": 0.38848192253518055,
+          "holdout_coherence": 0.30443987284722046,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.026234155020323783,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22199074074074074
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7349766876199877
+        },
+        {
+          "leader": "ONDOUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.21951180790086972,
+          "holdout_asym": 0.2019910290441354,
+          "discovery_lag_sec": 23.67794236164692,
+          "holdout_lag_sec": 28.720919509352846,
+          "discovery_coherence": 0.38348178982348746,
+          "holdout_coherence": 0.3129786813824396,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.02478372291454921,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22236111111111112
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7898065464863846
+        },
+        {
+          "leader": "DOGEUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.21716281178279345,
+          "holdout_asym": 0.21398314438591376,
+          "discovery_lag_sec": 24.534904494835146,
+          "holdout_lag_sec": 29.736764945883838,
+          "discovery_coherence": 0.4319108305091133,
+          "holdout_coherence": 0.3335999754616428,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.03017051377698549,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22212962962962962
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7613217741757206
+        },
+        {
+          "leader": "FILUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.21230209916247397,
+          "holdout_asym": 0.2006790242487481,
+          "discovery_lag_sec": 25.59826118194694,
+          "holdout_lag_sec": 28.95522103601641,
+          "discovery_coherence": 0.38944639719463536,
+          "holdout_coherence": 0.26872154527205966,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.01900268981202029,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22421296296296298
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7187162165163525
+        },
+        {
+          "leader": "APTUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.21064239898585277,
+          "holdout_asym": 0.18678503162653531,
+          "discovery_lag_sec": 22.96136208183928,
+          "holdout_lag_sec": 23.778310611507546,
+          "discovery_coherence": 0.422761036812095,
+          "holdout_coherence": 0.30929372046492987,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.024484557499934875,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22296296296296297
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7011694797468975
+        },
+        {
+          "leader": "SOLUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.21059336637974174,
+          "holdout_asym": 0.20132042369444514,
+          "discovery_lag_sec": 25.052317087403445,
+          "holdout_lag_sec": 27.783451716568795,
+          "discovery_coherence": 0.3743182645042886,
+          "holdout_coherence": 0.30095682730955914,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.02049028849362943,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22106481481481483
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7332401427751534
+        },
+        {
+          "leader": "TAOUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.20972192424079159,
+          "holdout_asym": 0.19956911942616168,
+          "discovery_lag_sec": 25.948804759291765,
+          "holdout_lag_sec": 27.492503513704087,
+          "discovery_coherence": 0.38376543357866416,
+          "holdout_coherence": 0.2997067536728961,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.019714943107407998,
+            "positive_days": 15,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.2200925925925926
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.727027926827217
+        },
+        {
+          "leader": "HBARUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.2090468786386527,
+          "holdout_asym": 0.19227009093442318,
+          "discovery_lag_sec": 26.195210451326464,
+          "holdout_lag_sec": 24.579378595197976,
+          "discovery_coherence": 0.3693738040178576,
+          "holdout_coherence": 0.2924401167234574,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.02293314913819864,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.2237037037037037
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.6923507785234486
+        },
+        {
+          "leader": "LTCUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.20797891968102938,
+          "holdout_asym": 0.2036961500531241,
+          "discovery_lag_sec": 23.494055885455726,
+          "holdout_lag_sec": 28.780680788138376,
+          "discovery_coherence": 0.40518303708837256,
+          "holdout_coherence": 0.2943480758803174,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.020383092544447926,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.21518518518518517,
+            "full_sign_accuracy": 0.22162037037037038
+          },
+          "joint_day_sign_p": 3.0517578125e-05,
+          "holdout_stat": 3.7115891992293815
+        }
+      ]
+    },
+    "spot_ex_btc": {
+      "assets": 95,
+      "eligible_assets": 17,
+      "leader_rank_spearman": 0.24754901960784317,
+      "leaders": [
+        {
+          "symbol": "TAOUSDT",
+          "discovery_lag_sec": 3.560349287371615,
+          "holdout_lag_sec": 1.0292259956750947,
+          "holdout_rank": 5,
+          "discovery_asym": 0.007154857806617257,
+          "holdout_asym": 0.0014274314130621002,
+          "neighbors": 12
+        },
+        {
+          "symbol": "WLDUSDT",
+          "discovery_lag_sec": 3.0724031023132814,
+          "holdout_lag_sec": 1.2616377710681643,
+          "holdout_rank": 2,
+          "discovery_asym": 0.02073475074389244,
+          "holdout_asym": 0.006904997612270104,
+          "neighbors": 14
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "discovery_lag_sec": 2.7108174263359244,
+          "holdout_lag_sec": -1.0612253255828812,
+          "holdout_rank": 14,
+          "discovery_asym": 0.005143015851018765,
+          "holdout_asym": 0.0029909628065180834,
+          "neighbors": 20
+        },
+        {
+          "symbol": "LTCUSDT",
+          "discovery_lag_sec": 2.368642789606969,
+          "holdout_lag_sec": -3.0006393065081567,
+          "holdout_rank": 17,
+          "discovery_asym": 0.02011527005602979,
+          "holdout_asym": 0.0055955107563583776,
+          "neighbors": 13
+        },
+        {
+          "symbol": "NEARUSDT",
+          "discovery_lag_sec": 2.201896618396746,
+          "holdout_lag_sec": 0.6959941743977951,
+          "holdout_rank": 7,
+          "discovery_asym": 0.024259222310997246,
+          "holdout_asym": 0.013306918038997707,
+          "neighbors": 7
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "discovery_lag_sec": 1.6010943468848529,
+          "holdout_lag_sec": 0.26405433003003337,
+          "holdout_rank": 9,
+          "discovery_asym": 0.021643412093053815,
+          "holdout_asym": 0.00987463355370907,
+          "neighbors": 16
+        },
+        {
+          "symbol": "HBARUSDT",
+          "discovery_lag_sec": 0.9413843776533517,
+          "holdout_lag_sec": 2.7803271159140808,
+          "holdout_rank": 1,
+          "discovery_asym": 0.008149449801108162,
+          "holdout_asym": 0.00046651887425999434,
+          "neighbors": 9
+        },
+        {
+          "symbol": "LINKUSDT",
+          "discovery_lag_sec": 0.7222280201268844,
+          "holdout_lag_sec": 1.0704623654102534,
+          "holdout_rank": 4,
+          "discovery_asym": 0.001790654245348444,
+          "holdout_asym": -0.005176465424417752,
+          "neighbors": 15
+        },
+        {
+          "symbol": "FILUSDT",
+          "discovery_lag_sec": 0.5380793424933645,
+          "holdout_lag_sec": 0.2598267210057396,
+          "holdout_rank": 10,
+          "discovery_asym": -0.003752387533544936,
+          "holdout_asym": 0.00900529511485497,
+          "neighbors": 11
+        },
+        {
+          "symbol": "SUIUSDT",
+          "discovery_lag_sec": 0.16948741206227477,
+          "holdout_lag_sec": 0.042541580338563895,
+          "holdout_rank": 11,
+          "discovery_asym": 0.024111942229535437,
+          "holdout_asym": 0.002893868236047074,
+          "neighbors": 23
+        },
+        {
+          "symbol": "APTUSDT",
+          "discovery_lag_sec": 0.022211606344021858,
+          "holdout_lag_sec": -2.154718691062557,
+          "holdout_rank": 16,
+          "discovery_asym": 0.012332147218281811,
+          "holdout_asym": -0.006997288386228367,
+          "neighbors": 19
+        },
+        {
+          "symbol": "FETUSDT",
+          "discovery_lag_sec": -1.0628918216289427,
+          "holdout_lag_sec": 1.0950967244962486,
+          "holdout_rank": 3,
+          "discovery_asym": -0.015138080722724125,
+          "holdout_asym": -0.0010170963174979198,
+          "neighbors": 9
+        },
+        {
+          "symbol": "ADAUSDT",
+          "discovery_lag_sec": -2.4782835063353446,
+          "holdout_lag_sec": -0.1626704063780971,
+          "holdout_rank": 12,
+          "discovery_asym": -0.01582969972138332,
+          "holdout_asym": -0.010264697549403052,
+          "neighbors": 17
+        },
+        {
+          "symbol": "SEIUSDT",
+          "discovery_lag_sec": -2.9762920544305547,
+          "holdout_lag_sec": 0.3157692381968436,
+          "holdout_rank": 8,
+          "discovery_asym": -0.028138761146973175,
+          "holdout_asym": 0.010129950462113436,
+          "neighbors": 16
+        },
+        {
+          "symbol": "ENAUSDT",
+          "discovery_lag_sec": -3.772802977994335,
+          "holdout_lag_sec": 0.7329548434491994,
+          "holdout_rank": 6,
+          "discovery_asym": -0.008683481740756834,
+          "holdout_asym": 0.0038736757444078106,
+          "neighbors": 11
+        },
+        {
+          "symbol": "LDOUSDT",
+          "discovery_lag_sec": -4.799985644756858,
+          "holdout_lag_sec": -1.8389011008668366,
+          "holdout_rank": 15,
+          "discovery_asym": -0.05150604195382551,
+          "holdout_asym": -0.028410113073466435,
+          "neighbors": 10
+        },
+        {
+          "symbol": "WIFUSDT",
+          "discovery_lag_sec": -5.66531034993521,
+          "holdout_lag_sec": -0.315850779256657,
+          "holdout_rank": 13,
+          "discovery_asym": -0.051771319186531904,
+          "holdout_asym": -0.020351876290986684,
+          "neighbors": 11
+        }
+      ],
+      "links": [
+        {
+          "leader": "SUIUSDT",
+          "follower": "LDOUSDT",
+          "discovery_asym": 0.09221013476020976,
+          "holdout_asym": 0.03786840738318138,
+          "discovery_lag_sec": 6.214952603309302,
+          "holdout_lag_sec": 1.8536092102430133,
+          "discovery_coherence": 0.42433142457123124,
+          "holdout_coherence": 0.3167823724456801,
+          "positive_holdout_days": 9,
+          "forecast": {
+            "incremental_r2": 0.02067885121867462,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.5452777777777778,
+            "full_sign_accuracy": 0.5674074074074074
+          },
+          "joint_day_sign_p": 0.08154296875,
+          "holdout_stat": 2.3555039201250128
+        },
+        {
+          "leader": "SUIUSDT",
+          "follower": "OPUSDT",
+          "discovery_asym": 0.090458912927639,
+          "holdout_asym": 0.04677382053855324,
+          "discovery_lag_sec": 7.9647606332755485,
+          "holdout_lag_sec": 6.33154393272053,
+          "discovery_coherence": 0.3739402673013644,
+          "holdout_coherence": 0.21898570004788326,
+          "positive_holdout_days": 13,
+          "forecast": {
+            "incremental_r2": 0.015916319396284427,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.5506944444444445,
+            "full_sign_accuracy": 0.5787962962962963
+          },
+          "joint_day_sign_p": 0.0029296875,
+          "holdout_stat": 3.0771032882565557
+        },
+        {
+          "leader": "SUIUSDT",
+          "follower": "WIFUSDT",
+          "discovery_asym": 0.0795588470003968,
+          "holdout_asym": 0.03484582951869131,
+          "discovery_lag_sec": 5.63836320259096,
+          "holdout_lag_sec": 0.6316084163911909,
+          "discovery_coherence": 0.4167582160146591,
+          "holdout_coherence": 0.3020684467792943,
+          "positive_holdout_days": 12,
+          "forecast": {
+            "incremental_r2": 0.008598975670144752,
+            "positive_days": 10,
+            "baseline_sign_accuracy": 0.536712962962963,
+            "full_sign_accuracy": 0.5562037037037038
+          },
+          "joint_day_sign_p": 0.141204833984375,
+          "holdout_stat": 2.151237334983722
+        },
+        {
+          "leader": "ONDOUSDT",
+          "follower": "WIFUSDT",
+          "discovery_asym": 0.07652030959664982,
+          "holdout_asym": 0.029820138198239685,
+          "discovery_lag_sec": 6.895602160351642,
+          "holdout_lag_sec": 0.1672690851507291,
+          "discovery_coherence": 0.347079588103014,
+          "holdout_coherence": 0.2826394106997866,
+          "positive_holdout_days": 13,
+          "forecast": {
+            "incremental_r2": 0.006685820264880643,
+            "positive_days": 10,
+            "baseline_sign_accuracy": 0.536712962962963,
+            "full_sign_accuracy": 0.5497685185185185
+          },
+          "joint_day_sign_p": 0.100128173828125,
+          "holdout_stat": 2.282541453878291
+        },
+        {
+          "leader": "ONDOUSDT",
+          "follower": "LDOUSDT",
+          "discovery_asym": 0.07568703724714389,
+          "holdout_asym": 0.034173746558201226,
+          "discovery_lag_sec": 4.982072422487877,
+          "holdout_lag_sec": 0.26588909625572965,
+          "discovery_coherence": 0.3544231113793703,
+          "holdout_coherence": 0.32818144846551434,
+          "positive_holdout_days": 12,
+          "forecast": {
+            "incremental_r2": 0.017912522111127635,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.5452777777777778,
+            "full_sign_accuracy": 0.5601851851851852
+          },
+          "joint_day_sign_p": 0.048614501953125,
+          "holdout_stat": 2.5166582665519357
+        },
+        {
+          "leader": "LTCUSDT",
+          "follower": "LDOUSDT",
+          "discovery_asym": 0.07070210312615223,
+          "holdout_asym": 0.036021373529786925,
+          "discovery_lag_sec": 7.406880816268865,
+          "holdout_lag_sec": 1.079721606891487,
+          "discovery_coherence": 0.34841713414354375,
+          "holdout_coherence": 0.24933723981854,
+          "positive_holdout_days": 10,
+          "forecast": {
+            "incremental_r2": 0.014302319085133134,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.5452777777777778,
+            "full_sign_accuracy": 0.5581481481481482
+          },
+          "joint_day_sign_p": 0.103607177734375,
+          "holdout_stat": 2.269724611030955
+        },
+        {
+          "leader": "WLDUSDT",
+          "follower": "WIFUSDT",
+          "discovery_asym": 0.06774000746440903,
+          "holdout_asym": 0.04015797116607922,
+          "discovery_lag_sec": 8.201466016263161,
+          "holdout_lag_sec": 2.8309969148001226,
+          "discovery_coherence": 0.34670237957866923,
+          "holdout_coherence": 0.29194325193321,
+          "positive_holdout_days": 13,
+          "forecast": {
+            "incremental_r2": 0.010578829340956594,
+            "positive_days": 11,
+            "baseline_sign_accuracy": 0.536712962962963,
+            "full_sign_accuracy": 0.5520833333333334
+          },
+          "joint_day_sign_p": 0.02740478515625,
+          "holdout_stat": 2.665203680439272
+        },
+        {
+          "leader": "APTUSDT",
+          "follower": "LDOUSDT",
+          "discovery_asym": 0.0656758135313886,
+          "holdout_asym": 0.021997436549933594,
+          "discovery_lag_sec": 4.407931149984342,
+          "holdout_lag_sec": 1.5692355027012823,
+          "discovery_coherence": 0.42067354870605705,
+          "holdout_coherence": 0.3499679155618436,
+          "positive_holdout_days": 10,
+          "forecast": {
+            "incremental_r2": 0.019229691830738714,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.5452777777777778,
+            "full_sign_accuracy": 0.5605092592592592
+          },
+          "joint_day_sign_p": 0.333038330078125,
+          "holdout_stat": 1.7321678805452592
+        },
+        {
+          "leader": "SUIUSDT",
+          "follower": "SEIUSDT",
+          "discovery_asym": 0.065394763501398,
+          "holdout_asym": -0.007869176595499794,
+          "discovery_lag_sec": 4.892933910226791,
+          "holdout_lag_sec": -0.2021362840663099,
+          "discovery_coherence": 0.49427210551238554,
+          "holdout_coherence": 0.2863397937339139,
+          "positive_holdout_days": 5,
+          "forecast": {
+            "incremental_r2": -0.014420350913410745,
+            "positive_days": 9,
+            "baseline_sign_accuracy": 0.5217592592592593,
+            "full_sign_accuracy": 0.5317592592592593
+          },
+          "joint_day_sign_p": 0.999237060546875,
+          "holdout_stat": -0.8086555253887763
+        },
+        {
+          "leader": "APTUSDT",
+          "follower": "WIFUSDT",
+          "discovery_asym": 0.0632222093364636,
+          "holdout_asym": 0.016138927025631623,
+          "discovery_lag_sec": 5.825204041873606,
+          "holdout_lag_sec": 0.8052789824525229,
+          "discovery_coherence": 0.3998399916188584,
+          "holdout_coherence": 0.2915295629951017,
+          "positive_holdout_days": 11,
+          "forecast": {
+            "incremental_r2": 0.006563843679653688,
+            "positive_days": 9,
+            "baseline_sign_accuracy": 0.536712962962963,
+            "full_sign_accuracy": 0.5512037037037038
+          },
+          "joint_day_sign_p": 0.606536865234375,
+          "holdout_stat": 1.2476656555036114
+        }
+      ]
+    },
+    "futures_um_raw": {
+      "assets": 92,
+      "eligible_assets": 88,
+      "leader_rank_spearman": 0.522190130675214,
+      "leaders": [
+        {
+          "symbol": "ETHUSDT",
+          "discovery_lag_sec": 4.207592970837307,
+          "holdout_lag_sec": 0.32132635999070397,
+          "holdout_rank": 42,
+          "discovery_asym": 0.024932411580874055,
+          "holdout_asym": 0.013942642652064161,
+          "neighbors": 87
+        },
+        {
+          "symbol": "INJUSDT",
+          "discovery_lag_sec": 3.381289591227479,
+          "holdout_lag_sec": 2.5053409881188307,
+          "holdout_rank": 9,
+          "discovery_asym": 0.04355503692515975,
+          "holdout_asym": 0.034689401445525216,
+          "neighbors": 78
+        },
+        {
+          "symbol": "STRKUSDT",
+          "discovery_lag_sec": 3.3059299858766393,
+          "holdout_lag_sec": 8.805110060071916,
+          "holdout_rank": 2,
+          "discovery_asym": 0.03578782430865855,
+          "holdout_asym": 0.042501387440090965,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ZECUSDT",
+          "discovery_lag_sec": 3.1610963774502,
+          "holdout_lag_sec": 3.0137389322224193,
+          "holdout_rank": 7,
+          "discovery_asym": 0.04492669061573447,
+          "holdout_asym": 0.036074291453188134,
+          "neighbors": 81
+        },
+        {
+          "symbol": "VETUSDT",
+          "discovery_lag_sec": 2.6866744450338964,
+          "holdout_lag_sec": -1.0230440530294034,
+          "holdout_rank": 65,
+          "discovery_asym": -0.0035921291379878493,
+          "holdout_asym": -0.000511859800225293,
+          "neighbors": 87
+        },
+        {
+          "symbol": "XLMUSDT",
+          "discovery_lag_sec": 2.681396337308802,
+          "holdout_lag_sec": -0.05745146565423723,
+          "holdout_rank": 48,
+          "discovery_asym": 0.0201046919306718,
+          "holdout_asym": 0.02338901131191451,
+          "neighbors": 87
+        },
+        {
+          "symbol": "AAVEUSDT",
+          "discovery_lag_sec": 2.6590540084804912,
+          "holdout_lag_sec": 1.8445534144421891,
+          "holdout_rank": 13,
+          "discovery_asym": 0.0347112904913433,
+          "holdout_asym": 0.02815963810567451,
+          "neighbors": 86
+        },
+        {
+          "symbol": "ATOMUSDT",
+          "discovery_lag_sec": 2.5651133119958622,
+          "holdout_lag_sec": 1.61906154024322,
+          "holdout_rank": 16,
+          "discovery_asym": 0.006026003983994898,
+          "holdout_asym": 0.0033869252292748923,
+          "neighbors": 82
+        },
+        {
+          "symbol": "ICPUSDT",
+          "discovery_lag_sec": 2.4509586903127016,
+          "holdout_lag_sec": 1.33902839352562,
+          "holdout_rank": 18,
+          "discovery_asym": 0.02342774649192947,
+          "holdout_asym": 0.021125771732505967,
+          "neighbors": 84
+        },
+        {
+          "symbol": "GALAUSDT",
+          "discovery_lag_sec": 2.4152225768014315,
+          "holdout_lag_sec": -0.21380393777731516,
+          "holdout_rank": 50,
+          "discovery_asym": 0.011346941669064723,
+          "holdout_asym": 0.008477732324762814,
+          "neighbors": 87
+        },
+        {
+          "symbol": "MANAUSDT",
+          "discovery_lag_sec": 2.3815823404939955,
+          "holdout_lag_sec": -0.9000164435979255,
+          "holdout_rank": 63,
+          "discovery_asym": -7.897158791501719e-05,
+          "holdout_asym": -0.0032591339026246517,
+          "neighbors": 87
+        },
+        {
+          "symbol": "RUNEUSDT",
+          "discovery_lag_sec": 2.1705873968522296,
+          "holdout_lag_sec": 1.6407130386128115,
+          "holdout_rank": 14,
+          "discovery_asym": -0.0074696487950883786,
+          "holdout_asym": 0.007127994787665101,
+          "neighbors": 65
+        },
+        {
+          "symbol": "WLDUSDT",
+          "discovery_lag_sec": 2.0602875111338723,
+          "holdout_lag_sec": 1.203998795029162,
+          "holdout_rank": 21,
+          "discovery_asym": 0.04318760217357006,
+          "holdout_asym": 0.040245237054739876,
+          "neighbors": 87
+        },
+        {
+          "symbol": "PYTHUSDT",
+          "discovery_lag_sec": 1.8688694053211825,
+          "holdout_lag_sec": -1.6423460141767774,
+          "holdout_rank": 68,
+          "discovery_asym": 0.007223072674191699,
+          "holdout_asym": 0.0050368605813128995,
+          "neighbors": 85
+        },
+        {
+          "symbol": "DOTUSDT",
+          "discovery_lag_sec": 1.7814118805214443,
+          "holdout_lag_sec": 0.4116423624297856,
+          "holdout_rank": 37,
+          "discovery_asym": 0.03566008896925272,
+          "holdout_asym": 0.016363746880709816,
+          "neighbors": 87
+        },
+        {
+          "symbol": "NEARUSDT",
+          "discovery_lag_sec": 1.7678309552847118,
+          "holdout_lag_sec": 4.185171005317467,
+          "holdout_rank": 5,
+          "discovery_asym": 0.046601417393637184,
+          "holdout_asym": 0.0320645417938689,
+          "neighbors": 87
+        },
+        {
+          "symbol": "UNIUSDT",
+          "discovery_lag_sec": 1.7445002659144158,
+          "holdout_lag_sec": 2.269384918027096,
+          "holdout_rank": 11,
+          "discovery_asym": 0.04172183903150755,
+          "holdout_asym": 0.027162861786697773,
+          "neighbors": 87
+        },
+        {
+          "symbol": "FILUSDT",
+          "discovery_lag_sec": 1.7188821293012846,
+          "holdout_lag_sec": 1.9349707014983828,
+          "holdout_rank": 12,
+          "discovery_asym": 0.02936010980943467,
+          "holdout_asym": 0.023295791985917313,
+          "neighbors": 87
+        },
+        {
+          "symbol": "XRPUSDT",
+          "discovery_lag_sec": 1.7155409531906989,
+          "holdout_lag_sec": 0.43438354551801517,
+          "holdout_rank": 35,
+          "discovery_asym": 0.033084899290079094,
+          "holdout_asym": 0.02381259188038802,
+          "neighbors": 86
+        },
+        {
+          "symbol": "TAOUSDT",
+          "discovery_lag_sec": 1.5404514372389542,
+          "holdout_lag_sec": 0.6011497212329403,
+          "holdout_rank": 31,
+          "discovery_asym": 0.03071047635384689,
+          "holdout_asym": 0.024596588647308806,
+          "neighbors": 87
+        },
+        {
+          "symbol": "LINKUSDT",
+          "discovery_lag_sec": 1.529310546556892,
+          "holdout_lag_sec": 0.5317275944499384,
+          "holdout_rank": 33,
+          "discovery_asym": 0.019360642414592587,
+          "holdout_asym": 0.0222495233278837,
+          "neighbors": 87
+        },
+        {
+          "symbol": "TIAUSDT",
+          "discovery_lag_sec": 1.5281099959721405,
+          "holdout_lag_sec": 1.0356659744676093,
+          "holdout_rank": 25,
+          "discovery_asym": 0.030594855835252486,
+          "holdout_asym": 0.018192256289992575,
+          "neighbors": 84
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "discovery_lag_sec": 1.5049399976281708,
+          "holdout_lag_sec": 1.629748621254889,
+          "holdout_rank": 15,
+          "discovery_asym": 0.015902218138570796,
+          "holdout_asym": 0.023952528914299467,
+          "neighbors": 87
+        },
+        {
+          "symbol": "QNTUSDT",
+          "discovery_lag_sec": 1.4191606377651085,
+          "holdout_lag_sec": 3.06497451271295,
+          "holdout_rank": 6,
+          "discovery_asym": 0.011589655943141269,
+          "holdout_asym": 0.0346567360472451,
+          "neighbors": 76
+        },
+        {
+          "symbol": "ANKRUSDT",
+          "discovery_lag_sec": 1.3780456291586014,
+          "holdout_lag_sec": -3.664408782904286,
+          "holdout_rank": 85,
+          "discovery_asym": -0.054864153116549776,
+          "holdout_asym": -0.05147258776262015,
+          "neighbors": 81
+        },
+        {
+          "symbol": "OPUSDT",
+          "discovery_lag_sec": 1.2526511258525326,
+          "holdout_lag_sec": 0.07742580709157504,
+          "holdout_rank": 47,
+          "discovery_asym": 0.020793931973397652,
+          "holdout_asym": 0.023826062418353323,
+          "neighbors": 87
+        },
+        {
+          "symbol": "BCHUSDT",
+          "discovery_lag_sec": 1.2519256085087778,
+          "holdout_lag_sec": 0.15771164186234216,
+          "holdout_rank": 45,
+          "discovery_asym": 0.027443847511347156,
+          "holdout_asym": 0.028136280990716852,
+          "neighbors": 86
+        },
+        {
+          "symbol": "ALGOUSDT",
+          "discovery_lag_sec": 1.2102529895664256,
+          "holdout_lag_sec": 9.723785451093292,
+          "holdout_rank": 1,
+          "discovery_asym": 0.02338365025040812,
+          "holdout_asym": 0.02618577985915945,
+          "neighbors": 86
+        },
+        {
+          "symbol": "CRVUSDT",
+          "discovery_lag_sec": 1.0801336104009098,
+          "holdout_lag_sec": 0.15142671369747698,
+          "holdout_rank": 46,
+          "discovery_asym": 0.012299599882553849,
+          "holdout_asym": 0.01057391121104973,
+          "neighbors": 86
+        },
+        {
+          "symbol": "AVAXUSDT",
+          "discovery_lag_sec": 1.067597316122617,
+          "holdout_lag_sec": 1.0886807440704365,
+          "holdout_rank": 24,
+          "discovery_asym": 0.023084198395576346,
+          "holdout_asym": 0.024993165972247267,
+          "neighbors": 87
+        },
+        {
+          "symbol": "TRBUSDT",
+          "discovery_lag_sec": 1.0202174106746793,
+          "holdout_lag_sec": 0.5665840237502426,
+          "holdout_rank": 32,
+          "discovery_asym": 0.0022436683192283728,
+          "holdout_asym": 0.01789636241090416,
+          "neighbors": 87
+        },
+        {
+          "symbol": "HBARUSDT",
+          "discovery_lag_sec": 0.9674234798396886,
+          "holdout_lag_sec": -0.5556721342137682,
+          "holdout_rank": 55,
+          "discovery_asym": 0.017400444170228943,
+          "holdout_asym": 0.018409483479722304,
+          "neighbors": 87
+        },
+        {
+          "symbol": "AXSUSDT",
+          "discovery_lag_sec": 0.9478281307493465,
+          "holdout_lag_sec": -0.802640700444848,
+          "holdout_rank": 58,
+          "discovery_asym": 0.006925963077175054,
+          "holdout_asym": 0.002039825600830666,
+          "neighbors": 87
+        },
+        {
+          "symbol": "SANDUSDT",
+          "discovery_lag_sec": 0.8323866951774369,
+          "holdout_lag_sec": -0.09166141828071091,
+          "holdout_rank": 49,
+          "discovery_asym": 0.019248716068336717,
+          "holdout_asym": 0.023603722644609994,
+          "neighbors": 87
+        },
+        {
+          "symbol": "MINAUSDT",
+          "discovery_lag_sec": 0.7727870710517002,
+          "holdout_lag_sec": 0.3969859421262735,
+          "holdout_rank": 38,
+          "discovery_asym": 0.0003881348365790315,
+          "holdout_asym": -0.0016128257089893332,
+          "neighbors": 87
+        },
+        {
+          "symbol": "SOLUSDT",
+          "discovery_lag_sec": 0.7366420703088343,
+          "holdout_lag_sec": -0.30477288969414534,
+          "holdout_rank": 54,
+          "discovery_asym": 0.017175924290299776,
+          "holdout_asym": 0.017666819947493244,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ENAUSDT",
+          "discovery_lag_sec": 0.7140873150512209,
+          "holdout_lag_sec": 2.2795088744274516,
+          "holdout_rank": 10,
+          "discovery_asym": 0.042719712443192184,
+          "holdout_asym": 0.030040184062592207,
+          "neighbors": 87
+        },
+        {
+          "symbol": "DASHUSDT",
+          "discovery_lag_sec": 0.6750276598408386,
+          "holdout_lag_sec": 4.263716819535179,
+          "holdout_rank": 4,
+          "discovery_asym": 0.017773547144750358,
+          "holdout_asym": 0.027569950798260526,
+          "neighbors": 86
+        },
+        {
+          "symbol": "1INCHUSDT",
+          "discovery_lag_sec": 0.5015775295667246,
+          "holdout_lag_sec": -2.1931782121939447,
+          "holdout_rank": 72,
+          "discovery_asym": -0.017131026508775977,
+          "holdout_asym": -0.02310149972126501,
+          "neighbors": 87
+        },
+        {
+          "symbol": "APTUSDT",
+          "discovery_lag_sec": 0.49730218947379384,
+          "holdout_lag_sec": 0.4130636745665147,
+          "holdout_rank": 36,
+          "discovery_asym": 0.030028366766461458,
+          "holdout_asym": 0.025008549362477785,
+          "neighbors": 87
+        },
+        {
+          "symbol": "SUIUSDT",
+          "discovery_lag_sec": 0.46288961455136446,
+          "holdout_lag_sec": 0.36646906486577874,
+          "holdout_rank": 39,
+          "discovery_asym": 0.024394232006700167,
+          "holdout_asym": 0.021758377642290338,
+          "neighbors": 87
+        },
+        {
+          "symbol": "PENDLEUSDT",
+          "discovery_lag_sec": 0.43972823307810976,
+          "holdout_lag_sec": 0.6841048109845096,
+          "holdout_rank": 29,
+          "discovery_asym": 0.01113706500846669,
+          "holdout_asym": 0.01499025890757456,
+          "neighbors": 87
+        },
+        {
+          "symbol": "LDOUSDT",
+          "discovery_lag_sec": 0.3054189290529508,
+          "holdout_lag_sec": -0.8833816563149309,
+          "holdout_rank": 62,
+          "discovery_asym": 0.004471953222571894,
+          "holdout_asym": -0.0002445716331673309,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ARBUSDT",
+          "discovery_lag_sec": 0.2802605062157111,
+          "holdout_lag_sec": 0.8264427002709507,
+          "holdout_rank": 26,
+          "discovery_asym": 0.03000700933256554,
+          "holdout_asym": 0.03185247459984636,
+          "neighbors": 83
+        },
+        {
+          "symbol": "STXUSDT",
+          "discovery_lag_sec": 0.09308798039386233,
+          "holdout_lag_sec": 0.36190677835726887,
+          "holdout_rank": 40,
+          "discovery_asym": -0.00944444350268604,
+          "holdout_asym": -0.012356002999053045,
+          "neighbors": 64
+        },
+        {
+          "symbol": "ZKUSDT",
+          "discovery_lag_sec": 0.06458629328219385,
+          "holdout_lag_sec": 2.5910646759124223,
+          "holdout_rank": 8,
+          "discovery_asym": 0.005001799238869621,
+          "holdout_asym": 0.010252039939043828,
+          "neighbors": 87
+        },
+        {
+          "symbol": "BATUSDT",
+          "discovery_lag_sec": -0.02461870383763022,
+          "holdout_lag_sec": -0.2597118627611867,
+          "holdout_rank": 52,
+          "discovery_asym": -0.005467791097102473,
+          "holdout_asym": -0.0047467746120835284,
+          "neighbors": 50
+        },
+        {
+          "symbol": "FETUSDT",
+          "discovery_lag_sec": -0.03415866312841398,
+          "holdout_lag_sec": 1.1457921432712044,
+          "holdout_rank": 22,
+          "discovery_asym": 0.014515816459630475,
+          "holdout_asym": 0.014752692221331255,
+          "neighbors": 87
+        },
+        {
+          "symbol": "BTCUSDT",
+          "discovery_lag_sec": -0.0842784043709225,
+          "holdout_lag_sec": -0.6633465049647947,
+          "holdout_rank": 57,
+          "discovery_asym": -0.003508821698589321,
+          "holdout_asym": -0.009003154140416135,
+          "neighbors": 86
+        },
+        {
+          "symbol": "LTCUSDT",
+          "discovery_lag_sec": -0.08914860938786369,
+          "holdout_lag_sec": 0.1632970952938383,
+          "holdout_rank": 44,
+          "discovery_asym": 0.008434619782519028,
+          "holdout_asym": 0.009727634813182432,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ADAUSDT",
+          "discovery_lag_sec": -0.13275414395566773,
+          "holdout_lag_sec": 0.8199696253314468,
+          "holdout_rank": 27,
+          "discovery_asym": 0.01180084709318435,
+          "holdout_asym": 0.019635526234078653,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ACHUSDT",
+          "discovery_lag_sec": -0.13644414721562628,
+          "holdout_lag_sec": -2.398413681740952,
+          "holdout_rank": 73,
+          "discovery_asym": -0.036711005885778324,
+          "holdout_asym": -0.05025687893348795,
+          "neighbors": 87
+        },
+        {
+          "symbol": "COTIUSDT",
+          "discovery_lag_sec": -0.15186403274759738,
+          "holdout_lag_sec": -0.5789647388525921,
+          "holdout_rank": 56,
+          "discovery_asym": -0.012915023120466754,
+          "holdout_asym": -0.02171646056503406,
+          "neighbors": 84
+        },
+        {
+          "symbol": "EIGENUSDT",
+          "discovery_lag_sec": -0.19366690186650376,
+          "holdout_lag_sec": -3.4915659070061746,
+          "holdout_rank": 82,
+          "discovery_asym": -0.008794042026695323,
+          "holdout_asym": -0.023925363349811057,
+          "neighbors": 87
+        },
+        {
+          "symbol": "WIFUSDT",
+          "discovery_lag_sec": -0.24681190893035643,
+          "holdout_lag_sec": -1.8663072285978946,
+          "holdout_rank": 70,
+          "discovery_asym": 0.004678204712965862,
+          "holdout_asym": -0.0021406029822616,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "discovery_lag_sec": -0.32667290741867383,
+          "holdout_lag_sec": 0.45170412657093223,
+          "holdout_rank": 34,
+          "discovery_asym": 0.026805611087474143,
+          "holdout_asym": 0.018549617804267764,
+          "neighbors": 87
+        },
+        {
+          "symbol": "CELOUSDT",
+          "discovery_lag_sec": -0.33665246573587504,
+          "holdout_lag_sec": -2.73545410625002,
+          "holdout_rank": 77,
+          "discovery_asym": -0.013855200925296214,
+          "holdout_asym": -0.029365546092268983,
+          "neighbors": 87
+        },
+        {
+          "symbol": "GRTUSDT",
+          "discovery_lag_sec": -0.3412493580126296,
+          "holdout_lag_sec": -4.026427110022907,
+          "holdout_rank": 86,
+          "discovery_asym": -0.014762465273706662,
+          "holdout_asym": -0.03623963501700941,
+          "neighbors": 85
+        },
+        {
+          "symbol": "JUPUSDT",
+          "discovery_lag_sec": -0.3482085443760865,
+          "holdout_lag_sec": 0.2335605951976439,
+          "holdout_rank": 43,
+          "discovery_asym": 0.006982554798297575,
+          "holdout_asym": 0.02363073480228511,
+          "neighbors": 86
+        },
+        {
+          "symbol": "ENSUSDT",
+          "discovery_lag_sec": -0.364557438382489,
+          "holdout_lag_sec": -0.8438079707751984,
+          "holdout_rank": 61,
+          "discovery_asym": 0.009916191673998652,
+          "holdout_asym": -0.0011948269444018345,
+          "neighbors": 87
+        },
+        {
+          "symbol": "IOTAUSDT",
+          "discovery_lag_sec": -0.3964779165941225,
+          "holdout_lag_sec": 0.7732209769963745,
+          "holdout_rank": 28,
+          "discovery_asym": -0.020907738268558195,
+          "holdout_asym": -0.016742281748091753,
+          "neighbors": 86
+        },
+        {
+          "symbol": "ETCUSDT",
+          "discovery_lag_sec": -0.43025614361760456,
+          "holdout_lag_sec": 1.1050163298109605,
+          "holdout_rank": 23,
+          "discovery_asym": 0.01406718104660251,
+          "holdout_asym": 0.019495629088747194,
+          "neighbors": 88
+        },
+        {
+          "symbol": "RENDERUSDT",
+          "discovery_lag_sec": -0.6237422890088155,
+          "holdout_lag_sec": 1.2079779178278829,
+          "holdout_rank": 20,
+          "discovery_asym": 0.002868758662692581,
+          "holdout_asym": 0.004228359059352318,
+          "neighbors": 87
+        },
+        {
+          "symbol": "JTOUSDT",
+          "discovery_lag_sec": -0.9766879896332854,
+          "holdout_lag_sec": -1.758648030484799,
+          "holdout_rank": 69,
+          "discovery_asym": -0.006902490541888227,
+          "holdout_asym": -0.007509509320897779,
+          "neighbors": 87
+        },
+        {
+          "symbol": "SEIUSDT",
+          "discovery_lag_sec": -1.0066463761665791,
+          "holdout_lag_sec": 1.2966352486348136,
+          "holdout_rank": 19,
+          "discovery_asym": -0.002758266941678337,
+          "holdout_asym": 0.02271595674988563,
+          "neighbors": 88
+        },
+        {
+          "symbol": "ZROUSDT",
+          "discovery_lag_sec": -1.049091219904636,
+          "holdout_lag_sec": 4.4118282577687795,
+          "holdout_rank": 3,
+          "discovery_asym": 0.02270660849111575,
+          "holdout_asym": 0.04177932100100364,
+          "neighbors": 76
+        },
+        {
+          "symbol": "CHZUSDT",
+          "discovery_lag_sec": -1.0924629437826805,
+          "holdout_lag_sec": -3.5812844773035297,
+          "holdout_rank": 84,
+          "discovery_asym": -0.044874622661828664,
+          "holdout_asym": -0.04213165698592603,
+          "neighbors": 85
+        },
+        {
+          "symbol": "COMPUSDT",
+          "discovery_lag_sec": -1.1504465876965346,
+          "holdout_lag_sec": 0.32401941131161116,
+          "holdout_rank": 41,
+          "discovery_asym": -0.010654484509611362,
+          "holdout_asym": -0.017969868561858886,
+          "neighbors": 84
+        },
+        {
+          "symbol": "YFIUSDT",
+          "discovery_lag_sec": -1.3775998810948924,
+          "holdout_lag_sec": -2.4097001916939833,
+          "holdout_rank": 74,
+          "discovery_asym": -0.021246745333537202,
+          "holdout_asym": -0.04416678836068441,
+          "neighbors": 85
+        },
+        {
+          "symbol": "SKLUSDT",
+          "discovery_lag_sec": -1.4203947423708714,
+          "holdout_lag_sec": -2.1064987421567367,
+          "holdout_rank": 71,
+          "discovery_asym": -0.03672233165456013,
+          "holdout_asym": -0.040863774443371775,
+          "neighbors": 79
+        },
+        {
+          "symbol": "BNBUSDT",
+          "discovery_lag_sec": -1.5468586388341288,
+          "holdout_lag_sec": -1.454781876663402,
+          "holdout_rank": 67,
+          "discovery_asym": -0.0007317517339855667,
+          "holdout_asym": -0.004115680023386266,
+          "neighbors": 87
+        },
+        {
+          "symbol": "API3USDT",
+          "discovery_lag_sec": -2.186591492285993,
+          "holdout_lag_sec": -0.8437158394263761,
+          "holdout_rank": 60,
+          "discovery_asym": -0.027489443200781526,
+          "holdout_asym": -0.044061784778578944,
+          "neighbors": 87
+        },
+        {
+          "symbol": "NEOUSDT",
+          "discovery_lag_sec": -2.196245619321739,
+          "holdout_lag_sec": -2.773324522199537,
+          "holdout_rank": 79,
+          "discovery_asym": -0.051150710803805344,
+          "holdout_asym": -0.03574638652644685,
+          "neighbors": 87
+        },
+        {
+          "symbol": "ENJUSDT",
+          "discovery_lag_sec": -2.34306138589573,
+          "holdout_lag_sec": -3.569069059846237,
+          "holdout_rank": 83,
+          "discovery_asym": -0.048358081132023584,
+          "holdout_asym": -0.06163247558609727,
+          "neighbors": 84
+        },
+        {
+          "symbol": "XTZUSDT",
+          "discovery_lag_sec": -2.3670062342954474,
+          "holdout_lag_sec": 0.6702350280078045,
+          "holdout_rank": 30,
+          "discovery_asym": -0.023703142642490647,
+          "holdout_asym": -0.009351651719926813,
+          "neighbors": 78
+        },
+        {
+          "symbol": "ILVUSDT",
+          "discovery_lag_sec": -2.5796402042398787,
+          "holdout_lag_sec": -2.578593191653407,
+          "holdout_rank": 76,
+          "discovery_asym": -0.06249976927334928,
+          "holdout_asym": -0.05361636088277468,
+          "neighbors": 86
+        },
+        {
+          "symbol": "SNXUSDT",
+          "discovery_lag_sec": -2.7428016800888355,
+          "holdout_lag_sec": -0.27681311829179833,
+          "holdout_rank": 53,
+          "discovery_asym": -0.02757780364804674,
+          "holdout_asym": -0.022605963763230073,
+          "neighbors": 83
+        },
+        {
+          "symbol": "NOTUSDT",
+          "discovery_lag_sec": -2.8187023889682763,
+          "holdout_lag_sec": -2.825579223632457,
+          "holdout_rank": 80,
+          "discovery_asym": -0.04280582220898731,
+          "holdout_asym": -0.029352845102030446,
+          "neighbors": 87
+        },
+        {
+          "symbol": "GMXUSDT",
+          "discovery_lag_sec": -2.891051836497714,
+          "holdout_lag_sec": 1.484251061465634,
+          "holdout_rank": 17,
+          "discovery_asym": -0.027110384096200223,
+          "holdout_asym": -0.0020412700454622524,
+          "neighbors": 75
+        },
+        {
+          "symbol": "ROSEUSDT",
+          "discovery_lag_sec": -2.9853693785952626,
+          "holdout_lag_sec": -2.746728950387145,
+          "holdout_rank": 78,
+          "discovery_asym": -0.041302475689704084,
+          "holdout_asym": -0.03194169878852138,
+          "neighbors": 87
+        },
+        {
+          "symbol": "KASUSDT",
+          "discovery_lag_sec": -3.0432484723641173,
+          "holdout_lag_sec": -0.8074598045003738,
+          "holdout_rank": 59,
+          "discovery_asym": -0.033175812600799624,
+          "holdout_asym": -0.026370544854529075,
+          "neighbors": 86
+        },
+        {
+          "symbol": "SUSHIUSDT",
+          "discovery_lag_sec": -3.286707360007835,
+          "holdout_lag_sec": -3.155372719548522,
+          "holdout_rank": 81,
+          "discovery_asym": -0.04122433831792479,
+          "holdout_asym": -0.038076356178741215,
+          "neighbors": 87
+        },
+        {
+          "symbol": "MASKUSDT",
+          "discovery_lag_sec": -3.936358597827863,
+          "holdout_lag_sec": -1.0974686311476087,
+          "holdout_rank": 66,
+          "discovery_asym": -0.04104841461975046,
+          "holdout_asym": -0.043196649860929845,
+          "neighbors": 87
+        },
+        {
+          "symbol": "EGLDUSDT",
+          "discovery_lag_sec": -3.94850542555976,
+          "holdout_lag_sec": -2.5350635968517867,
+          "holdout_rank": 75,
+          "discovery_asym": -0.020207860795299806,
+          "holdout_asym": -0.02661310561250014,
+          "neighbors": 86
+        },
+        {
+          "symbol": "THETAUSDT",
+          "discovery_lag_sec": -3.9831515207505026,
+          "holdout_lag_sec": -0.24524580384955158,
+          "holdout_rank": 51,
+          "discovery_asym": -0.046142069493172636,
+          "holdout_asym": -0.02921833907113174,
+          "neighbors": 87
+        },
+        {
+          "symbol": "FLOWUSDT",
+          "discovery_lag_sec": -4.708508258932797,
+          "holdout_lag_sec": -4.267734845436639,
+          "holdout_rank": 87,
+          "discovery_asym": -0.05766375168486519,
+          "holdout_asym": -0.061017907404874706,
+          "neighbors": 80
+        },
+        {
+          "symbol": "DYDXUSDT",
+          "discovery_lag_sec": -4.782760870135469,
+          "holdout_lag_sec": -1.0145931088707285,
+          "holdout_rank": 64,
+          "discovery_asym": -0.06318316404081875,
+          "holdout_asym": -0.0019996368308698668,
+          "neighbors": 84
+        },
+        {
+          "symbol": "BANDUSDT",
+          "discovery_lag_sec": -6.316984573023238,
+          "holdout_lag_sec": -6.0405908618015385,
+          "holdout_rank": 88,
+          "discovery_asym": -0.07774786158581792,
+          "holdout_asym": -0.0840488932594478,
+          "neighbors": 85
+        }
+      ],
+      "links": [
+        {
+          "leader": "ENAUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.11369049310043637,
+          "holdout_asym": 0.09563971798889531,
+          "discovery_lag_sec": 6.145292386637543,
+          "holdout_lag_sec": 8.00541997532872,
+          "discovery_coherence": 0.525666383040987,
+          "holdout_coherence": 0.4610356972425578,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.01311830571387577,
+            "positive_days": 11,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.41162037037037036
+          },
+          "joint_day_sign_p": 0.000762939453125,
+          "holdout_stat": 3.294680245026174
+        },
+        {
+          "leader": "WLDUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.1131854865722496,
+          "holdout_asym": 0.1141152710711961,
+          "discovery_lag_sec": 7.3550078417048494,
+          "holdout_lag_sec": 6.9858098761030245,
+          "discovery_coherence": 0.5262463034152821,
+          "holdout_coherence": 0.4989963239396532,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.01650719808131741,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.4121296296296296
+          },
+          "joint_day_sign_p": 0.000335693359375,
+          "holdout_stat": 3.438276780685194
+        },
+        {
+          "leader": "NEARUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10968567671196842,
+          "holdout_asym": 0.1022706864389695,
+          "discovery_lag_sec": 7.143233519653108,
+          "holdout_lag_sec": 10.56569794447561,
+          "discovery_coherence": 0.5022699613382101,
+          "holdout_coherence": 0.4130628574824332,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.008395251136401594,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.40675925925925926
+          },
+          "joint_day_sign_p": 0.000762939453125,
+          "holdout_stat": 3.296268485006223
+        },
+        {
+          "leader": "TAOUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10935509995985461,
+          "holdout_asym": 0.10557176513368995,
+          "discovery_lag_sec": 7.5642014997651446,
+          "holdout_lag_sec": 7.339555391455962,
+          "discovery_coherence": 0.5861940150696554,
+          "holdout_coherence": 0.5007299791005573,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.01428781570322933,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.41194444444444445
+          },
+          "joint_day_sign_p": 0.0006103515625,
+          "holdout_stat": 3.3382195346538723
+        },
+        {
+          "leader": "FILUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.1088964955790632,
+          "holdout_asym": 0.10014520049475825,
+          "discovery_lag_sec": 8.648414096554422,
+          "holdout_lag_sec": 6.645524148821177,
+          "discovery_coherence": 0.5530404686052646,
+          "holdout_coherence": 0.4669186815409459,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.014729046324439998,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.4121296296296296
+          },
+          "joint_day_sign_p": 0.00091552734375,
+          "holdout_stat": 3.2577652834841815
+        },
+        {
+          "leader": "AAVEUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10831744749587917,
+          "holdout_asym": 0.10635076911018897,
+          "discovery_lag_sec": 8.906032391304358,
+          "holdout_lag_sec": 7.567059454645994,
+          "discovery_coherence": 0.4782252238826521,
+          "holdout_coherence": 0.47758285793457905,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.012445432620938649,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.40791666666666665
+          },
+          "joint_day_sign_p": 0.00042724609375,
+          "holdout_stat": 3.398258994382398
+        },
+        {
+          "leader": "INJUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10787487613034143,
+          "holdout_asym": 0.1038069522975292,
+          "discovery_lag_sec": 9.96785323655265,
+          "holdout_lag_sec": 9.322949585925123,
+          "discovery_coherence": 0.37915128414141674,
+          "holdout_coherence": 0.36794963373550305,
+          "positive_holdout_days": 13,
+          "forecast": {
+            "incremental_r2": 0.009718587867816382,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.4072222222222222
+          },
+          "joint_day_sign_p": 0.000396728515625,
+          "holdout_stat": 3.4225623003495103
+        },
+        {
+          "leader": "TIAUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10696012342064938,
+          "holdout_asym": 0.10199251424643392,
+          "discovery_lag_sec": 7.495657831079659,
+          "holdout_lag_sec": 6.575281848752097,
+          "discovery_coherence": 0.4611268060738809,
+          "holdout_coherence": 0.45964658278264614,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.013041706985788437,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.4147222222222222
+          },
+          "joint_day_sign_p": 0.00042724609375,
+          "holdout_stat": 3.3953950385611145
+        },
+        {
+          "leader": "UNIUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10609400617640181,
+          "holdout_asym": 0.10184260476763894,
+          "discovery_lag_sec": 7.1592130031541865,
+          "holdout_lag_sec": 7.529208010288818,
+          "discovery_coherence": 0.5128133286359904,
+          "holdout_coherence": 0.4794243058580019,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.011729485671629158,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.40930555555555553
+          },
+          "joint_day_sign_p": 0.000701904296875,
+          "holdout_stat": 3.303472669412641
+        },
+        {
+          "leader": "XRPUSDT",
+          "follower": "BANDUSDT",
+          "discovery_asym": 0.10541932395179664,
+          "holdout_asym": 0.10260454801824287,
+          "discovery_lag_sec": 8.001479256382668,
+          "holdout_lag_sec": 6.2555474473111765,
+          "discovery_coherence": 0.5106666626939629,
+          "holdout_coherence": 0.48418850930575674,
+          "positive_holdout_days": 15,
+          "forecast": {
+            "incremental_r2": 0.012375071998557806,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.4023611111111111,
+            "full_sign_accuracy": 0.4100925925925926
+          },
+          "joint_day_sign_p": 0.000457763671875,
+          "holdout_stat": 3.3840083760890676
+        }
+      ]
+    },
+    "futures_um_ex_btc": {
+      "assets": 91,
+      "eligible_assets": 47,
+      "leader_rank_spearman": 0.34077243293246995,
+      "leaders": [
+        {
+          "symbol": "AXSUSDT",
+          "discovery_lag_sec": 3.1685114650610084,
+          "holdout_lag_sec": 2.340991233458977,
+          "holdout_rank": 6,
+          "discovery_asym": 0.0045145694016068185,
+          "holdout_asym": 0.0041089931812879985,
+          "neighbors": 39
+        },
+        {
+          "symbol": "VETUSDT",
+          "discovery_lag_sec": 3.152922068437474,
+          "holdout_lag_sec": 4.891151121640308,
+          "holdout_rank": 4,
+          "discovery_asym": 6.841022558122436e-05,
+          "holdout_asym": 0.01943820618245521,
+          "neighbors": 26
+        },
+        {
+          "symbol": "XLMUSDT",
+          "discovery_lag_sec": 3.02876647075672,
+          "holdout_lag_sec": 1.023656551111337,
+          "holdout_rank": 14,
+          "discovery_asym": -0.0016758725860782579,
+          "holdout_asym": 0.009574262530039115,
+          "neighbors": 11
+        },
+        {
+          "symbol": "TAOUSDT",
+          "discovery_lag_sec": 3.018512245354644,
+          "holdout_lag_sec": -0.01301900973811297,
+          "holdout_rank": 24,
+          "discovery_asym": 0.014901121846433003,
+          "holdout_asym": 0.002740578104785459,
+          "neighbors": 35
+        },
+        {
+          "symbol": "TIAUSDT",
+          "discovery_lag_sec": 2.5415469077331174,
+          "holdout_lag_sec": 5.0870689453028435,
+          "holdout_rank": 2,
+          "discovery_asym": 0.010199228789641995,
+          "holdout_asym": 0.013223058020433366,
+          "neighbors": 6
+        },
+        {
+          "symbol": "STRKUSDT",
+          "discovery_lag_sec": 2.5039623379931255,
+          "holdout_lag_sec": 13.260477089427157,
+          "holdout_rank": 1,
+          "discovery_asym": -0.0012803735095606244,
+          "holdout_asym": 0.008727891448146898,
+          "neighbors": 11
+        },
+        {
+          "symbol": "WLDUSDT",
+          "discovery_lag_sec": 2.146074477251928,
+          "holdout_lag_sec": 1.4030428692149643,
+          "holdout_rank": 12,
+          "discovery_asym": 0.01752938336271159,
+          "holdout_asym": 0.0075135184929852675,
+          "neighbors": 24
+        },
+        {
+          "symbol": "DOGEUSDT",
+          "discovery_lag_sec": 1.9321466436929708,
+          "holdout_lag_sec": -1.5298211089468121,
+          "holdout_rank": 38,
+          "discovery_asym": -0.001899310114828528,
+          "holdout_asym": -0.003949336245620474,
+          "neighbors": 42
+        },
+        {
+          "symbol": "ACHUSDT",
+          "discovery_lag_sec": 1.6330065213524185,
+          "holdout_lag_sec": -2.192470049168823,
+          "holdout_rank": 44,
+          "discovery_asym": -0.02696242059285761,
+          "holdout_asym": -0.019034469774703903,
+          "neighbors": 39
+        },
+        {
+          "symbol": "ZKUSDT",
+          "discovery_lag_sec": 1.5031934458705443,
+          "holdout_lag_sec": 0.22883690402876147,
+          "holdout_rank": 21,
+          "discovery_asym": 0.007542436192153941,
+          "holdout_asym": 0.007304673596737201,
+          "neighbors": 14
+        },
+        {
+          "symbol": "HBARUSDT",
+          "discovery_lag_sec": 1.5002438866568861,
+          "holdout_lag_sec": 3.1625514538236734,
+          "holdout_rank": 5,
+          "discovery_asym": 0.01874667675034169,
+          "holdout_asym": 0.0015680499277274079,
+          "neighbors": 24
+        },
+        {
+          "symbol": "LTCUSDT",
+          "discovery_lag_sec": 1.486629346758414,
+          "holdout_lag_sec": -1.8160154806571807,
+          "holdout_rank": 43,
+          "discovery_asym": 0.010020312990635834,
+          "holdout_asym": 0.00116456322656102,
+          "neighbors": 32
+        },
+        {
+          "symbol": "MANAUSDT",
+          "discovery_lag_sec": 1.3736452051116792,
+          "holdout_lag_sec": -0.3457414721366511,
+          "holdout_rank": 27,
+          "discovery_asym": -0.002448477229652194,
+          "holdout_asym": 0.001284208946047764,
+          "neighbors": 31
+        },
+        {
+          "symbol": "CRVUSDT",
+          "discovery_lag_sec": 1.245789119062704,
+          "holdout_lag_sec": -0.4017557216125136,
+          "holdout_rank": 29,
+          "discovery_asym": -0.006605334349395008,
+          "holdout_asym": -0.015188114760862093,
+          "neighbors": 6
+        },
+        {
+          "symbol": "ENSUSDT",
+          "discovery_lag_sec": 1.0607117535355994,
+          "holdout_lag_sec": 1.788627095386645,
+          "holdout_rank": 9,
+          "discovery_asym": 0.011906749794672046,
+          "holdout_asym": 0.009295957826546086,
+          "neighbors": 36
+        },
+        {
+          "symbol": "NEARUSDT",
+          "discovery_lag_sec": 1.0473500572799805,
+          "holdout_lag_sec": 1.5917392478608057,
+          "holdout_rank": 10,
+          "discovery_asym": 0.020188864901685005,
+          "holdout_asym": 0.011973727216472232,
+          "neighbors": 12
+        },
+        {
+          "symbol": "SOLUSDT",
+          "discovery_lag_sec": 0.949925243152978,
+          "holdout_lag_sec": -2.270388006644228,
+          "holdout_rank": 45,
+          "discovery_asym": 0.011944455281829145,
+          "holdout_asym": -0.009104165834101308,
+          "neighbors": 5
+        },
+        {
+          "symbol": "APTUSDT",
+          "discovery_lag_sec": 0.8902934649859356,
+          "holdout_lag_sec": -1.7351733263436693,
+          "holdout_rank": 42,
+          "discovery_asym": 0.013084582600760999,
+          "holdout_asym": 0.006585573062689077,
+          "neighbors": 49
+        },
+        {
+          "symbol": "ETCUSDT",
+          "discovery_lag_sec": 0.824058570661866,
+          "holdout_lag_sec": 0.19882415053734226,
+          "holdout_rank": 22,
+          "discovery_asym": 0.010179537859684513,
+          "holdout_asym": -0.005095519658431157,
+          "neighbors": 40
+        },
+        {
+          "symbol": "UNIUSDT",
+          "discovery_lag_sec": 0.7246720495945655,
+          "holdout_lag_sec": 1.8120240461971309,
+          "holdout_rank": 8,
+          "discovery_asym": 0.019897415353094073,
+          "holdout_asym": 0.011076183024327727,
+          "neighbors": 5
+        },
+        {
+          "symbol": "TRBUSDT",
+          "discovery_lag_sec": 0.24016454102130563,
+          "holdout_lag_sec": 0.8917327963078185,
+          "holdout_rank": 17,
+          "discovery_asym": -0.0019206466980544322,
+          "holdout_asym": 0.011343803063760849,
+          "neighbors": 28
+        },
+        {
+          "symbol": "SANDUSDT",
+          "discovery_lag_sec": 0.04208868517079521,
+          "holdout_lag_sec": -0.018274040189893235,
+          "holdout_rank": 25,
+          "discovery_asym": -7.057473486524817e-05,
+          "holdout_asym": 0.0038702618075330516,
+          "neighbors": 28
+        },
+        {
+          "symbol": "LINKUSDT",
+          "discovery_lag_sec": -0.007587742979192778,
+          "holdout_lag_sec": 1.5016005239657932,
+          "holdout_rank": 11,
+          "discovery_asym": -0.0008004096405231692,
+          "holdout_asym": -0.0020704776905831695,
+          "neighbors": 29
+        },
+        {
+          "symbol": "ONDOUSDT",
+          "discovery_lag_sec": -0.06086605103639322,
+          "holdout_lag_sec": -0.3471578463416966,
+          "holdout_rank": 28,
+          "discovery_asym": 0.02245619117881276,
+          "holdout_asym": 0.011767447562186052,
+          "neighbors": 32
+        },
+        {
+          "symbol": "MINAUSDT",
+          "discovery_lag_sec": -0.15123824798718552,
+          "holdout_lag_sec": 0.5020340638281051,
+          "holdout_rank": 19,
+          "discovery_asym": -0.011327380283052593,
+          "holdout_asym": -0.01069893057010365,
+          "neighbors": 23
+        },
+        {
+          "symbol": "DOTUSDT",
+          "discovery_lag_sec": -0.23587073642445353,
+          "holdout_lag_sec": 0.9972657149590581,
+          "holdout_rank": 15,
+          "discovery_asym": 0.014608866323446627,
+          "holdout_asym": 0.0016164367527518163,
+          "neighbors": 28
+        },
+        {
+          "symbol": "FILUSDT",
+          "discovery_lag_sec": -0.34152371717222246,
+          "holdout_lag_sec": -0.44211651196864765,
+          "holdout_rank": 30,
+          "discovery_asym": 0.0007271391427521361,
+          "holdout_asym": 0.00085526119416366,
+          "neighbors": 29
+        },
+        {
+          "symbol": "GALAUSDT",
+          "discovery_lag_sec": -0.37268065260832095,
+          "holdout_lag_sec": 0.5568697458482383,
+          "holdout_rank": 18,
+          "discovery_asym": -0.0007464950893400192,
+          "holdout_asym": -0.003009857267912632,
+          "neighbors": 23
+        },
+        {
+          "symbol": "JUPUSDT",
+          "discovery_lag_sec": -0.5009560341691909,
+          "holdout_lag_sec": -1.1833651989852474,
+          "holdout_rank": 36,
+          "discovery_asym": 0.0008022247969024846,
+          "holdout_asym": 0.010886279233025022,
+          "neighbors": 5
+        },
+        {
+          "symbol": "OPUSDT",
+          "discovery_lag_sec": -0.5053434520029596,
+          "holdout_lag_sec": -1.635586828113293,
+          "holdout_rank": 40,
+          "discovery_asym": 0.0032830692455419037,
+          "holdout_asym": 0.0007799231112100063,
+          "neighbors": 37
+        },
+        {
+          "symbol": "WIFUSDT",
+          "discovery_lag_sec": -0.5937778005753678,
+          "holdout_lag_sec": -0.2054804063213076,
+          "holdout_rank": 26,
+          "discovery_asym": -0.0019426385576981995,
+          "holdout_asym": -0.006579316799111506,
+          "neighbors": 31
+        },
+        {
+          "symbol": "FETUSDT",
+          "discovery_lag_sec": -0.8092973266363278,
+          "holdout_lag_sec": 0.4207127490561104,
+          "holdout_rank": 20,
+          "discovery_asym": -0.001111901281653717,
+          "holdout_asym": -0.005523668324473438,
+          "neighbors": 16
+        },
+        {
+          "symbol": "THETAUSDT",
+          "discovery_lag_sec": -0.8353006201817093,
+          "holdout_lag_sec": 0.980093519837326,
+          "holdout_rank": 16,
+          "discovery_asym": -0.0199694391759438,
+          "holdout_asym": -0.015277863567997032,
+          "neighbors": 7
+        },
+        {
+          "symbol": "PENDLEUSDT",
+          "discovery_lag_sec": -0.878065050106055,
+          "holdout_lag_sec": -1.7340264432599486,
+          "holdout_rank": 41,
+          "discovery_asym": -0.00886142730671003,
+          "holdout_asym": -0.00610351472626368,
+          "neighbors": 25
+        },
+        {
+          "symbol": "EIGENUSDT",
+          "discovery_lag_sec": -0.916846862371589,
+          "holdout_lag_sec": -3.670539254994684,
+          "holdout_rank": 47,
+          "discovery_asym": -0.012457557980577046,
+          "holdout_asym": -0.01653151005898709,
+          "neighbors": 33
+        },
+        {
+          "symbol": "SUIUSDT",
+          "discovery_lag_sec": -0.9179350207140513,
+          "holdout_lag_sec": -0.8510439774169746,
+          "holdout_rank": 34,
+          "discovery_asym": 0.009790336898030839,
+          "holdout_asym": -0.00969256044167856,
+          "neighbors": 48
+        },
+        {
+          "symbol": "ADAUSDT",
+          "discovery_lag_sec": -1.1403484509466633,
+          "holdout_lag_sec": 0.008839844555679412,
+          "holdout_rank": 23,
+          "discovery_asym": 0.008028234167264213,
+          "holdout_asym": 0.001913050494795976,
+          "neighbors": 33
+        },
+        {
+          "symbol": "CELOUSDT",
+          "discovery_lag_sec": -1.5458143719003452,
+          "holdout_lag_sec": 1.2901552168791968,
+          "holdout_rank": 13,
+          "discovery_asym": -0.02376582603129597,
+          "holdout_asym": -0.004020641120138399,
+          "neighbors": 15
+        },
+        {
+          "symbol": "API3USDT",
+          "discovery_lag_sec": -1.5996082424169458,
+          "holdout_lag_sec": -1.1650601890878636,
+          "holdout_rank": 35,
+          "discovery_asym": -0.00756472100981021,
+          "holdout_asym": -0.009991914187032484,
+          "neighbors": 8
+        },
+        {
+          "symbol": "LDOUSDT",
+          "discovery_lag_sec": -1.8148404179348012,
+          "holdout_lag_sec": -1.5924540406781096,
+          "holdout_rank": 39,
+          "discovery_asym": -0.0068597789214604995,
+          "holdout_asym": -0.006303506880364779,
+          "neighbors": 44
+        },
+        {
+          "symbol": "SEIUSDT",
+          "discovery_lag_sec": -1.8429468541187202,
+          "holdout_lag_sec": -0.8017435047940579,
+          "holdout_rank": 33,
+          "discovery_asym": -0.0011872634803271347,
+          "holdout_asym": 0.014410115397593092,
+          "neighbors": 47
+        },
+        {
+          "symbol": "JTOUSDT",
+          "discovery_lag_sec": -2.1728123253496987,
+          "holdout_lag_sec": -0.45267234945580875,
+          "holdout_rank": 31,
+          "discovery_asym": -0.005680664615975486,
+          "holdout_asym": 0.008717545928063947,
+          "neighbors": 33
+        },
+        {
+          "symbol": "ENAUSDT",
+          "discovery_lag_sec": -2.651332731642892,
+          "holdout_lag_sec": 1.9077245429100453,
+          "holdout_rank": 7,
+          "discovery_asym": 0.004539005895740414,
+          "holdout_asym": 0.013014289924879841,
+          "neighbors": 23
+        },
+        {
+          "symbol": "EGLDUSDT",
+          "discovery_lag_sec": -2.843323542199548,
+          "holdout_lag_sec": 4.94161266833025,
+          "holdout_rank": 3,
+          "discovery_asym": -0.0043645695239674055,
+          "holdout_asym": 0.003254159656341408,
+          "neighbors": 8
+        },
+        {
+          "symbol": "NEOUSDT",
+          "discovery_lag_sec": -3.0488041091468423,
+          "holdout_lag_sec": -1.2746627370921597,
+          "holdout_rank": 37,
+          "discovery_asym": -0.038872980348837446,
+          "holdout_asym": -0.012447742018198277,
+          "neighbors": 26
+        },
+        {
+          "symbol": "SUSHIUSDT",
+          "discovery_lag_sec": -4.808294610452813,
+          "holdout_lag_sec": -3.3037615556705995,
+          "holdout_rank": 46,
+          "discovery_asym": -0.03515233320004921,
+          "holdout_asym": -0.02377134430409462,
+          "neighbors": 30
+        },
+        {
+          "symbol": "ROSEUSDT",
+          "discovery_lag_sec": -5.7392484024364485,
+          "holdout_lag_sec": -0.6129432694457028,
+          "holdout_rank": 32,
+          "discovery_asym": -0.0386189712328961,
+          "holdout_asym": -0.0030711032899440214,
+          "neighbors": 11
+        }
+      ],
+      "links": [
+        {
+          "leader": "ONDOUSDT",
+          "follower": "SUSHIUSDT",
+          "discovery_asym": 0.0651339731560788,
+          "holdout_asym": 0.038531885572750016,
+          "discovery_lag_sec": 5.152300968913502,
+          "holdout_lag_sec": 1.2583668118458142,
+          "discovery_coherence": 0.36677340102495803,
+          "holdout_coherence": 0.2509883220755098,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.012596927451713407,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.5572685185185186,
+            "full_sign_accuracy": 0.5693055555555555
+          },
+          "joint_day_sign_p": 0.006317138671875,
+          "holdout_stat": 2.947810423937095
+        },
+        {
+          "leader": "DOTUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.06499645285210248,
+          "holdout_asym": 0.022259006648342315,
+          "discovery_lag_sec": 3.681433373245927,
+          "holdout_lag_sec": 2.2705343179937634,
+          "discovery_coherence": 0.31886744807080625,
+          "holdout_coherence": 0.2956265354927965,
+          "positive_holdout_days": 11,
+          "forecast": {
+            "incremental_r2": 0.014268055730835895,
+            "positive_days": 13,
+            "baseline_sign_accuracy": 0.5588425925925926,
+            "full_sign_accuracy": 0.575925925925926
+          },
+          "joint_day_sign_p": 0.244964599609375,
+          "holdout_stat": 1.9111011075625934
+        },
+        {
+          "leader": "SUIUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.06262156418333435,
+          "holdout_asym": 0.0033212607712195257,
+          "discovery_lag_sec": 3.248410544443428,
+          "holdout_lag_sec": -0.5898352588365924,
+          "discovery_coherence": 0.3714242993224697,
+          "holdout_coherence": 0.3172405971713133,
+          "positive_holdout_days": 6,
+          "forecast": {
+            "incremental_r2": 0.013726542910439938,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.5588425925925926,
+            "full_sign_accuracy": 0.5752777777777778
+          },
+          "joint_day_sign_p": 0.942047119140625,
+          "holdout_stat": 0.2934077648174787
+        },
+        {
+          "leader": "HBARUSDT",
+          "follower": "SUSHIUSDT",
+          "discovery_asym": 0.062085201878628773,
+          "holdout_asym": 0.03559221494507928,
+          "discovery_lag_sec": 8.324024872945943,
+          "holdout_lag_sec": 7.186374050938279,
+          "discovery_coherence": 0.3289971903415847,
+          "holdout_coherence": 0.21894524853638347,
+          "positive_holdout_days": 14,
+          "forecast": {
+            "incremental_r2": 0.010287833938590583,
+            "positive_days": 11,
+            "baseline_sign_accuracy": 0.5572685185185186,
+            "full_sign_accuracy": 0.5678703703703704
+          },
+          "joint_day_sign_p": 0.003021240234375,
+          "holdout_stat": 3.0649425128163306
+        },
+        {
+          "leader": "APTUSDT",
+          "follower": "ROSEUSDT",
+          "discovery_asym": 0.059433197238029305,
+          "holdout_asym": 0.011791210201780854,
+          "discovery_lag_sec": 6.733779526758491,
+          "holdout_lag_sec": 0.3730056858218326,
+          "discovery_coherence": 0.351246261231108,
+          "holdout_coherence": 0.38193036187980467,
+          "positive_holdout_days": 10,
+          "forecast": {
+            "incremental_r2": 0.012186333785193574,
+            "positive_days": 14,
+            "baseline_sign_accuracy": 0.541712962962963,
+            "full_sign_accuracy": 0.5606481481481481
+          },
+          "joint_day_sign_p": 0.66851806640625,
+          "holdout_stat": 1.1275193745678425
+        },
+        {
+          "leader": "LTCUSDT",
+          "follower": "SUSHIUSDT",
+          "discovery_asym": 0.057104460257729854,
+          "holdout_asym": 0.0258094952624774,
+          "discovery_lag_sec": 9.359092482544684,
+          "holdout_lag_sec": 6.007688662367378,
+          "discovery_coherence": 0.3704394663114391,
+          "holdout_coherence": 0.22801507633747775,
+          "positive_holdout_days": 12,
+          "forecast": {
+            "incremental_r2": 0.007949860437041786,
+            "positive_days": 10,
+            "baseline_sign_accuracy": 0.5572685185185186,
+            "full_sign_accuracy": 0.5628703703703704
+          },
+          "joint_day_sign_p": 0.161376953125,
+          "holdout_stat": 2.1001509208271294
+        },
+        {
+          "leader": "ENSUSDT",
+          "follower": "ROSEUSDT",
+          "discovery_asym": 0.05701149594746226,
+          "holdout_asym": 0.017863628090620382,
+          "discovery_lag_sec": 6.433274809853872,
+          "holdout_lag_sec": 2.873313130123364,
+          "discovery_coherence": 0.3589416204470858,
+          "holdout_coherence": 0.4026166025963619,
+          "positive_holdout_days": 10,
+          "forecast": {
+            "incremental_r2": 0.006874886426434767,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.541712962962963,
+            "full_sign_accuracy": 0.5557407407407408
+          },
+          "joint_day_sign_p": 0.29510498046875,
+          "holdout_stat": 1.807651466620645
+        },
+        {
+          "leader": "APTUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.05645166876355281,
+          "holdout_asym": 0.01749732281504507,
+          "discovery_lag_sec": 3.757166301572215,
+          "holdout_lag_sec": 0.09911692533029932,
+          "discovery_coherence": 0.38117290821892214,
+          "holdout_coherence": 0.31627794636927786,
+          "positive_holdout_days": 10,
+          "forecast": {
+            "incremental_r2": 0.018729767192636266,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.5588425925925926,
+            "full_sign_accuracy": 0.5788888888888889
+          },
+          "joint_day_sign_p": 0.594512939453125,
+          "holdout_stat": 1.2708718747583527
+        },
+        {
+          "leader": "AXSUSDT",
+          "follower": "ROSEUSDT",
+          "discovery_asym": 0.05633388843952824,
+          "holdout_asym": 0.009875733000902687,
+          "discovery_lag_sec": 9.2247268664704,
+          "holdout_lag_sec": 3.046777218560897,
+          "discovery_coherence": 0.3737914184583603,
+          "holdout_coherence": 0.37392325493125156,
+          "positive_holdout_days": 7,
+          "forecast": {
+            "incremental_r2": 0.009210709831174953,
+            "positive_days": 11,
+            "baseline_sign_accuracy": 0.541712962962963,
+            "full_sign_accuracy": 0.5565277777777777
+          },
+          "joint_day_sign_p": 0.801361083984375,
+          "holdout_stat": 0.8285732931546707
+        },
+        {
+          "leader": "ENSUSDT",
+          "follower": "NEOUSDT",
+          "discovery_asym": 0.05596366323515075,
+          "holdout_asym": 0.029315791172274664,
+          "discovery_lag_sec": 3.75056877054132,
+          "holdout_lag_sec": 3.7659068520934293,
+          "discovery_coherence": 0.38449399104722326,
+          "holdout_coherence": 0.3417820355049125,
+          "positive_holdout_days": 11,
+          "forecast": {
+            "incremental_r2": 0.014023506045153598,
+            "positive_days": 12,
+            "baseline_sign_accuracy": 0.5588425925925926,
+            "full_sign_accuracy": 0.5715740740740741
+          },
+          "joint_day_sign_p": 0.099029541015625,
+          "holdout_stat": 2.286701087083833
+        }
+      ]
+    }
+  }
+}
